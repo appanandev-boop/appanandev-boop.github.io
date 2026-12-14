@@ -83,8 +83,10 @@ h1 span{color:var(--mint);-webkit-text-fill-color:var(--mint);text-shadow:0 0 28
 p{color:var(--dim)}
 .intro p{max-width:470px;font-size:clamp(15px,1.15vw,17px);line-height:1.8;color:#a5b9cd}
 .actions{margin-top:28px;gap:12px}
-.primary,button.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:11px 20px;border-radius:10px;background:var(--mint);color:#06201d;font-weight:700;font-size:14.5px;box-shadow:0 8px 24px #79efd126}
-.primary:hover{background:#a9fce6;transform:translateY(-2px);box-shadow:0 12px 28px #79efd13d}
+.primary,button.primary{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:11px 20px;border-radius:11px;background:linear-gradient(135deg,#134347 0%,#0d2b3b 100%);color:#e6fff8;border:1px solid #79efd188;font-weight:600;font-size:14.5px;box-shadow:0 8px 24px #00000044,0 0 20px #79efd11c,inset 0 1px 0 #79efd144}
+.primary::after,button.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#79efd12e 50%,transparent 75%);transform:translateX(-120%);transition:transform .55s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.primary:hover,button.primary:hover{background:linear-gradient(135deg,#175357 0%,#11374a 100%);color:#ffffff;border-color:#79efd1cc;transform:translateY(-2px);box-shadow:0 12px 30px #00000055,0 0 26px #79efd133,inset 0 1px 0 #79efd166}
+.primary:hover::after,button.primary:hover::after{transform:translateX(120%)}
 .actions .outline{padding:11px 18px;font-size:14.5px;font-weight:500}
 .hero-stats{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,.95fr) minmax(0,1.25fr);gap:16px;margin-top:32px;padding-top:20px;border-top:1px solid #ffffff12}
 .hero-stats div{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -506,6 +508,162 @@ button:active,a.primary:active,a.outline:active,.contact-btn:active{transform:sc
  .learn-list li,.learn-list li.rust-chip{font-size:10px!important;padding:2px 7px!important;background:#f1f5f9!important;color:#0f172a!important;border:1px solid #cbd5e1!important;border-radius:4px!important}
 }
 
+
+/* === Flagship Dark-Glass Workspace Modal (#desk) === */
+dialog#desk{position:fixed;overflow:hidden;border-radius:20px;border:1px solid #79efd148;background:radial-gradient(480px circle at 85% 0%,#79efd116,transparent 62%),linear-gradient(160deg,#0c1d2ef7 0%,#07121efc 100%);box-shadow:0 32px 84px #000000aa,0 0 42px #79efd116,inset 0 1px 0 #ffffff14}
+dialog#desk::before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,#79efd1aa,#60a5fa88,transparent);pointer-events:none;z-index:2}
+dialog::backdrop{background:#020812cc;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+dialog[open]{animation:deskOpen .3s cubic-bezier(.22,1,.36,1)}
+@keyframes deskOpen{from{opacity:0;transform:translate3d(0,18px,0) scale(.965)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+#desk .bar{padding:14px 20px;background:#091725d9;border-bottom:1px solid #ffffff12;backdrop-filter:blur(10px)}
+#desk .bar b{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:700;letter-spacing:-.01em;color:#eef6ff}
+#desk .bar b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:dotPulse 2.2s ease-in-out infinite}
+#desk .bar .flex{gap:7px}
+#desk .bar button{width:32px;height:32px;padding:0;display:grid;place-items:center;border-radius:9px;font-size:16px;line-height:1;background:#0f2234;border:1px solid #243d54;color:#a9c2d8}
+#desk .bar button:hover{border-color:#79efd188;background:#133244;color:var(--mint);transform:translateY(-1px)}
+#desk .bar button:last-child:hover{border-color:#f8717188;background:#341720;color:#fca5a5}
+#desk .pane{padding:clamp(20px,3.6vw,34px);max-height:calc(90dvh - 122px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#desk .pane h2{font-size:clamp(22px,2.8vw,28px);font-weight:700;letter-spacing:-.025em;background:linear-gradient(180deg,#ffffff 30%,#c8e2f4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#desk .pane > p{color:#96afc6;font-size:14.5px;margin:6px 0 20px}
+#desk .controls button,#desk .controls select{border-radius:10px;padding:8px 14px;font-size:13.5px;font-weight:600;background:#0e2032;border:1px solid #243d54;color:#b8d0e6}
+#desk .controls button:hover,#desk .controls select:hover{border-color:#79efd166;color:#f0f7ff}
+#desk .controls button[aria-pressed=true]{background:linear-gradient(135deg,#123d42,#0e2c3d);border-color:#79efd188;color:var(--mint);box-shadow:0 0 16px #79efd11f}
+#desk .bars{gap:2.4%;height:152px;margin-top:22px;padding:12px 10px 0;border-radius:12px;background:#08152399;border:1px solid #1b3146}
+#desk .bars b{border-radius:7px 7px 0 0;padding-top:6px;background:linear-gradient(180deg,#2d526b,#1c364b);color:#cfe4f5;font-weight:700;transition:height .35s cubic-bezier(.22,1,.36,1),background .3s ease,box-shadow .3s ease}
+#desk .bars b.hot{background:linear-gradient(180deg,#8bf8dc,#4ad8be);color:#05221e;box-shadow:0 0 20px #79efd13d}
+#desk output{background:linear-gradient(135deg,#103339d9,#0c2233e6);border:1px solid #79efd148;color:#a8fce8;padding:14px 18px;border-radius:12px;font-size:15.5px;box-shadow:inset 0 1px 0 #79efd122}
+#desk .dock{padding:12px 16px;gap:6px;background:#081523e8;border-top:1px solid #ffffff12}
+#desk .dock button{padding:7px 13px;border-radius:9px;font-size:13px;font-weight:600;color:#8fa8bf;border:1px solid transparent;background:transparent}
+#desk .dock button:hover{color:#eef6ff;background:#102336;border-color:#233b52}
+#desk .dock button[aria-pressed=true]{background:linear-gradient(135deg,#113a40,#0d2a3a);border-color:#79efd177;color:var(--mint);box-shadow:0 0 14px #79efd122}
+#mini{border-radius:11px;padding:10px 16px;background:linear-gradient(135deg,#134347,#0d2b3b);color:#e6fff8;border:1px solid #79efd188;box-shadow:0 12px 30px #00000066,0 0 20px #79efd122}
+#mini:hover{border-color:#79efd1cc;color:#ffffff;transform:translateY(-2px)}
+
+
+/* === Upgraded Case Study Layout === */
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 20px}
+.cs-box{padding:16px 18px;border-radius:13px;background:linear-gradient(145deg,#0f2235d9,#091624e8);border:1px solid #223a52}
+.cs-box h3{margin:0 0 8px!important;font-size:14.5px!important;display:inline-flex;align-items:center;gap:7px;color:var(--mint)!important}
+.cs-box p{margin:0!important;font-size:13.8px!important;line-height:1.65;color:#b8d0e6}
+.cs-box.sol{border-color:#79efd144;background:linear-gradient(145deg,#102b3ad9,#091a28eb)}
+@media(max-width:680px){.cs-grid{grid-template-columns:1fr}}
+
+/* === Realistic Light-Mode Hospital Web App Simulators (.sim-app) === */
+.sim-app{border-radius:14px;overflow:hidden;border:1px solid #cbd5e133;background:#eef4fb;color:#1e293b;box-shadow:0 16px 40px #0000004d;margin:10px 0 16px;font-family:Manrope,'IBM Plex Sans Thai',sans-serif}
+.sim-app *{box-sizing:border-box}
+.sim-app button{font-family:inherit;cursor:pointer;transition:.18s ease}
+.sim-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#ffffff;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
+.sim-top.blue{background:linear-gradient(90deg,#1d4ed8,#2563eb);color:#ffffff;border-bottom:0}
+.sim-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;color:#0f172a}
+.sim-top.blue .sim-brand{color:#ffffff}
+.sim-brand i{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;background:#2563eb;color:#fff}
+.sim-top.blue .sim-brand i{background:#ffffff22;color:#fff}
+.sim-pills{display:inline-flex;gap:4px;background:#f1f5f9;padding:3px;border-radius:999px}
+.sim-pills button{border:0;background:transparent;color:#475569;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.sim-pills button.on{background:#2563eb;color:#ffffff;box-shadow:0 2px 8px #2563eb44}
+.sim-online{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#dcfce7;color:#15803d}
+.sim-online i{width:6px;height:6px;border-radius:50%;background:#16a34a}
+.sim-body{padding:14px}
+.sim-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.sim-kpi{background:#ffffff;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px;box-shadow:0 2px 6px #0f172a08}
+.sim-kpi small{display:block;font-size:11px;color:#64748b;font-weight:600}
+.sim-kpi strong{display:block;font-size:19px;font-weight:800;color:#0f172a;margin-top:2px;letter-spacing:-.02em}
+.sim-kpi.warn{background:#fef2f2;border-color:#fecaca}.sim-kpi.warn strong{color:#dc2626}
+.sim-kpi.ok{background:#f0fdf4;border-color:#bbf7d0}.sim-kpi.ok strong{color:#15803d}
+.sim-kpi.purp{background:#f5f3ff;border-color:#ddd6fe}.sim-kpi.purp strong{color:#6d28d9}
+.sim-kpi.blue{background:#eff6ff;border-color:#bfdbfe}.sim-kpi.blue strong{color:#1d4ed8}
+
+/* Room Booking Layout */
+.rb-layout{display:grid;grid-template-columns:175px minmax(0,1fr);gap:12px}
+.rb-side{background:#ffffff;border:1px solid #e2e8f0;border-radius:11px;padding:11px;display:flex;flex-direction:column;gap:7px}
+.rb-side h5{margin:0 0 3px;font-size:11.5px;color:#64748b;font-weight:700}
+.rb-room-btn{display:flex;align-items:center;gap:8px;width:100%;padding:7px 9px;border-radius:8px;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;font-size:12px;font-weight:700;text-align:left}
+.rb-room-btn.on{background:#eff6ff;border-color:#2563eb;color:#1d4ed8}
+.rb-room-btn i{width:9px;height:9px;border-radius:3px;flex:none}
+.rb-main{background:#ffffff;border:1px solid #e2e8f0;border-radius:11px;padding:12px}
+.rb-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.rb-slot{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:9px;border:1px solid #e2e8f0;border-left:4px solid #2563eb;background:#f8fafc;color:#0f172a;text-align:left;font-size:12px}
+.rb-slot:hover:not(:disabled){background:#eff6ff;border-color:#93c5fd;transform:translateY(-1px)}
+.rb-slot.booked{background:#f1f5f9;border-left-color:#94a3b8;color:#64748b;opacity:.78;cursor:not-allowed}
+.rb-slot.mine{background:#dcfce7;border-color:#86efac;border-left-color:#16a34a;color:#14532d}
+.rb-slot b{font-size:12.5px}
+.rb-slot small{font-size:11px;opacity:.85}
+
+/* Debt Financial Executive Portal */
+.sim-app.debt{background:#f3f1fa}
+.debt-banner{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 14px;background:#ffffff;border-bottom:1px solid #e9d5ff}
+.debt-banner span{font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 12px;border-radius:999px;background:linear-gradient(90deg,#1e3a8a,#2563eb);color:#fef08a;border:1px solid #eab30888}
+.debt-stages{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.debt-stage{border:1px solid #e2e8f0;background:#ffffff;color:#334155;padding:6px 11px;border-radius:9px;font-size:12px;font-weight:700}
+.debt-stage.on{color:#ffffff;border-color:transparent;box-shadow:0 4px 12px #0f172a22}
+.debt-stage.s0.on{background:#1e3a8a}.debt-stage.s1.on{background:#0d9488}.debt-stage.s2.on{background:#d97706}.debt-stage.s3.on{background:#e11d48}
+
+/* Clean Light Table */
+.sim-table{width:100%;border-collapse:collapse;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0;font-size:12.2px}
+.sim-table th{background:#1d4ed8;color:#ffffff;text-align:left;padding:8px 10px;font-weight:700;font-size:11.5px}
+.sim-table.green th{background:linear-gradient(90deg,#0f766e,#10b981)}
+.sim-table td{padding:8px 10px;border-bottom:1px solid #f1f5f9;color:#1e293b}
+.sim-table tr:last-child td{border-bottom:0}
+.sim-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.sim-pill.blue{background:#dbeafe;color:#1d4ed8}
+.sim-pill.amber{background:#fef3c7;color:#b45309}
+.sim-pill.green{background:#dcfce7;color:#15803d}
+.sim-pill.red{background:#fee2e2;color:#b91c1c}
+.sim-act{padding:4px 10px;border-radius:7px;border:0;background:#2563eb;color:#ffffff;font-size:11.5px;font-weight:700}
+.sim-act:hover:not(:disabled){background:#1d4ed8;color:#fff}
+.sim-act:disabled{background:#cbd5e1;color:#64748b;cursor:default}
+
+/* Health Check Lavender Theme */
+.sim-app.health{background:#f5f3ff}
+.hc-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-radius:12px;background:linear-gradient(135deg,#ede9fe,#e0e7ff);border:1px solid #c4b5fd;margin-bottom:12px;flex-wrap:wrap}
+.hc-hero b{display:block;font-size:15px;color:#4c1d95}
+.hc-hero small{color:#5b21b6;font-size:12px}
+.hc-cta{padding:7px 14px;border-radius:999px;border:0;background:linear-gradient(90deg,#7c3aed,#6366f1);color:#ffffff;font-size:12px;font-weight:700;box-shadow:0 4px 12px #7c3aed44}
+.hc-cta:hover:not(:disabled){background:#6d28d9;color:#fff}
+.hc-cta:disabled{background:#cbd5e1;color:#64748b;box-shadow:none}
+.hc-prog{height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:8px}
+.hc-prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#6366f1);transition:width .35s ease}
+
+/* Document X 4-Color Columns */
+.dx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:11px}
+.dx-col{background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.dx-head{padding:8px 9px;color:#ffffff;font-size:11.5px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.dx-head.c0{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}
+.dx-head.c1{background:linear-gradient(135deg,#c2410c,#f97316)}
+.dx-head.c2{background:linear-gradient(135deg,#15803d,#22c55e)}
+.dx-head.c3{background:linear-gradient(135deg,#6d28d9,#a855f7)}
+.dx-head span{font-size:10px;background:#ffffff2b;padding:2px 6px;border-radius:999px}
+.dx-item{width:100%;display:flex;align-items:center;gap:6px;padding:7px 8px;border:0;border-bottom:1px solid #f1f5f9;background:#ffffff;color:#1e293b;font-size:11.2px;font-weight:600;text-align:left}
+.dx-item:last-child{border-bottom:0}
+.dx-item:hover,.dx-item.on{background:#eff6ff;color:#1d4ed8}
+.dx-pdf{flex:none;font-size:9px;font-weight:800;padding:2px 4px;border-radius:4px;background:#fee2e2;color:#dc2626}
+.dx-preview{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:#ffffff;border:1px solid #bfdbfe}
+.dx-line-btn{padding:6px 12px;border-radius:8px;border:0;background:#16a34a;color:#ffffff;font-size:12px;font-weight:700}
+.dx-line-btn:hover{background:#15803d;color:#fff}
+
+/* Signature Floating Bottom Dock (IT / Health / DocX) */
+.sim-dock-wrap{display:flex;justify-content:center;padding:8px 0 4px}
+.sim-dock{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;background:#ffffff;border:1px solid #e2e8f0;box-shadow:0 6px 18px #0f172a18}
+.sim-dock span{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;color:#64748b}
+.sim-dock span.on{background:#2563eb;color:#ffffff}
+.sim-dock span.purp-center{background:linear-gradient(135deg,#7c3aed,#6366f1);color:#ffffff;box-shadow:0 3px 10px #7c3aed44}
+
+/* Light OPD Chart */
+.sim-bars{display:flex;align-items:flex-end;gap:8px;height:132px;padding:14px 12px 6px;background:#ffffff;border:1px solid #e2e8f0;border-radius:11px}
+.sim-bars b{flex:1;display:flex;align-items:flex-start;justify-content:center;padding-top:5px;border-radius:6px 6px 0 0;font-size:11.5px;font-weight:800;background:#cbd5e1;color:#334155;transition:all .3s ease}
+.sim-bars b.ok{background:linear-gradient(180deg,#2dd4bf,#0d9488);color:#ffffff}
+.sim-bars b.hot{background:linear-gradient(180deg,#fb7185,#e11d48);color:#ffffff;box-shadow:0 4px 12px #e11d4833}
+
+@media(max-width:720px){
+ .rb-layout{grid-template-columns:1fr}
+ .dx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sim-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .sim-kpi strong{font-size:15.5px}
+}
+@media(max-width:460px){
+ .dx-grid{grid-template-columns:1fr}
+}
+
 </style></head>
 <body>
 <div id="scroll-bar" aria-hidden="true"></div>
@@ -517,7 +675,7 @@ button:active,a.primary:active,a.outline:active,.contact-btn:active{transform:sc
 <div class="status-pill"><i></i><span>Web Developer &amp; Data Analyst · Healthcare Systems</span></div>
 <h1>Anan Dev<span>.</span></h1>
 <p data-i18n="heroLead">ไม่ใช่แค่เขียนโค้ดให้รันผ่าน แต่เปลี่ยนงานหลังบ้านที่ซับซ้อนและ Pain Point หน้างานโรงพยาบาล ให้เป็นระบบที่ลื่นไหล — ออกแบบครบตั้งแต่ Database, API, Automation ไปจนถึง Data Dashboard ที่วัดผลได้จริง</p>
-<div class="actions"><button class="primary" onclick="launch(0)"><span data-i18n="btnWorkspace">เปิด Workspace</span> <span>↗</span></button><a class="outline" href="#work" data-i18n="btnWork">ดูผลงาน ↓</a></div>
+<div class="actions"><button class="primary" onclick="launch(0)"><span data-i18n="btnWorkspace">ทดลองเล่นเดโม</span> <span>↗</span></button><a class="outline" href="#work" data-i18n="btnWork">ดูผลงาน ↓</a></div>
 <div class="print-contact"><span>Email: app.anan.dev@gmail.com</span><span>LINE ID: sauapp</span><span>GitHub: github.com/appanandev-boop</span><span>Portfolio: appanandev-boop.github.io</span></div>
 <!-- [AI-ANCHOR: HERO_STATS] Update stat2Val ('7 ระบบ') & i18nEN.stat2Val ('7 Systems') when adding projects -->
 <div class="hero-stats">
@@ -743,29 +901,151 @@ const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInters
 document.querySelectorAll('article').forEach(el=>reveal.observe(el))
 document.querySelectorAll('.profile-skill-group,.pillar,.exp-item').forEach((el,i)=>{el.dataset.delay=(i%5)*80;reveal.observe(el)})}
 let room,booking,jobs,seats,idx,study,choice
-function reset(){room=0;booking=[1,3,6,10,14];jobs=[0,1,2];seats=[7,10,4];choice=[1,0,0,0,0,0]}reset()
+let rbView=0,dxSent='';function reset(){room=0;rbView=0;dxSent='';booking=[1,3,6,10,14];jobs=[0,1,2];seats=[7,10,4];choice=[1,0,0,0,0,0,0]}reset()
 $('min').onclick=()=>{desk.close();mini.hidden=false}
 $('max').onclick=()=>desk.classList.toggle('big')
 mini.onclick=()=>launch(idx,study)
 function launch(i,details=false){
-if(i===6)details=true
 idx=i;study=details;mini.hidden=true
-$('caption').textContent=details?'Case Study':'Anan Workspace'
+$('caption').textContent=details?'Case Study':'Anan Workspace · Interactive Demo'
 $('heading').textContent=apps[i][0]
 $('dock').innerHTML=apps.map((a,k)=>'<button aria-pressed="'+(k===i)+'" onclick="launch('+k+','+details+')">'+a[1]+'</button>').join('')
 let panel=$('bodyPanel')
-if(details){const cd=caseDetails[i];panel.innerHTML='<p>'+apps[i][2]+'</p><div class="case-meta"><div class="case-tags">'+cd.stack.map(t=>'<span>'+t+'</span>').join('')+'</div><p class="case-impact"><b>ผลลัพธ์:</b>'+cd.impact+'</p></div><h3>โจทย์ของผู้ใช้งาน</h3><p>'+apps[i][7]+'</p><h3>วิธีออกแบบ</h3><p>'+apps[i][8]+'</p>'+(i===6?'':'<button class="primary" onclick="launch(idx)">ทดลองด้วยข้อมูลจำลอง ↗</button>')}
-else{
-panel.innerHTML='<p>'+apps[i][6]+'</p><div class="controls" id="controls"></div><output id="result"></output><div class="flex spread"><small>ข้อมูลจำลองในหน้านี้เท่านั้น · รีโหลดเพื่อล้างข้อมูล</small><button onclick="reset();launch(idx)">รีเซ็ตทุกเดโม</button></div>'
-let ctrl=$('controls'),out=$('result'),k=choice[i]
-function act(txt,fn){let b=document.createElement('button');b.textContent=txt;b.onclick=fn;ctrl.append(b);return b}
-function pick(items){items.forEach((v,j)=>act(v,()=>{choice[i]=j;launch(i);$('controls').children[j].focus()}).setAttribute('aria-pressed',j===k))}
-if(i===0){let t=[15,30,60][k];pick(['15 นาที','30 นาที','60 นาที']);ctrl.insertAdjacentHTML('beforeend','<div class="bars">'+waits.map(v=>'<b class="'+(v>t?'hot':'')+'" style="height:'+v+'%">'+v+'</b>').join('')+'</div>');out.textContent='รอเกิน '+t+' นาที จำนวน '+waits.filter(v=>v>t).length+' จาก 8 คน'}
-if(i===1){pick(['ห้อง A','ห้อง B','ห้อง C']);ctrl.append(document.createElement('br'));out.textContent='เลือกเวลาจอง 1 ชั่วโมง • กดรายการของฉันอีกครั้งเพื่อยกเลิก';hours.forEach((h,j)=>{let key=k*5+j,own=booking.includes(key)&&![1,3,6,10,14].includes(key);let b=act(h+':00 · '+(own?'ของฉัน':booking.includes(key)?'จองแล้ว':'ว่าง'),()=>{if(own)booking=booking.filter(x=>x!==key);else booking.push(key);launch(i);$('result').textContent=(own?'ยกเลิกแล้ว':'จองสำเร็จ')+' • ห้อง '+ 'ABC'[k]+' เวลา '+h+':00 น.'});b.disabled=booking.includes(key)&&!own})}
-if(i===2){pick(['ทั้งหมด','ไม่เกิน 30 วัน','31–60 วัน','เกิน 60 วัน']);let v=[25700,12000,5500,8200][k];out.textContent=v.toLocaleString('en-US')+' บาท • '+(v/257).toFixed(1)+'% ของยอดค้าง'}
-if(i===3){pick(tickets);ctrl.append(document.createElement('br'));act(steps[jobs[k]+1]||'เสร็จสิ้น',()=>{jobs[k]++;launch(i)}).disabled=jobs[k]===3;out.textContent=steps.slice(0,jobs[k]+1).join(' → ')}
-if(i===4){pick(rounds);ctrl.append(document.createElement('br'));act('ลงทะเบียนเพิ่ม 1 คน',()=>{seats[k]++;launch(i)}).disabled=seats[k]===10;out.textContent='ลงทะเบียน '+seats[k]+' / 10 คน • '+(seats[k]===10?'เต็มแล้ว':'ว่าง '+(10-seats[k])+' ที่')}
-if(i===5){pick(assets);out.textContent=equipment[k]}
+if(details){
+ const cd=caseDetails[i]
+ panel.innerHTML='<p>'+apps[i][2]+'</p>'
+  +'<div class="case-meta"><div class="case-tags">'+cd.stack.map(t=>'<span>'+t+'</span>').join('')+'</div>'
+  +'<p class="case-impact"><b>ผลลัพธ์:</b> '+cd.impact+'</p></div>'
+  +'<div class="cs-grid">'
+  +'<div class="cs-box"><h3>โจทย์ของผู้ใช้งาน</h3><p>'+apps[i][7]+'</p></div>'
+  +'<div class="cs-box sol"><h3>วิธีออกแบบ</h3><p>'+apps[i][8]+'</p></div>'
+  +'</div>'
+  +'<button class="primary" onclick="launch(idx,false)">ทดลองเล่นเดโมเสมือนจริง ↗</button>'
+}else{
+ const k=choice[i]||0
+ let ui='',summary=''
+ if(i===0){
+  const t=[15,30,60][k],over=waits.filter(v=>v>t).length,avg=(waits.reduce((a,b)=>a+b,0)/waits.length).toFixed(1)
+  ui='<div class="sim-app">'
+   +'<div class="sim-top"><span class="sim-brand"><i>+</i>OPD Waiting Time SLA</span>'
+   +'<div class="sim-pills">'+[15,30,60].map((m,j)=>'<button class="'+(j===k?'on':'')+'" onclick="choice[0]='+j+';launch(0)">เกณฑ์ '+m+' นาที</button>').join('')+'</div></div>'
+   +'<div class="sim-body">'
+   +'<div class="sim-kpis">'
+   +'<div class="sim-kpi"><small>ผู้รับบริการ (เคสตัวอย่าง)</small><strong>'+waits.length+' คน</strong></div>'
+   +'<div class="sim-kpi blue"><small>เวลารอเฉลี่ย</small><strong>'+avg+' นาที</strong></div>'
+   +'<div class="sim-kpi warn"><small>รอเกิน '+t+' นาที (SLA Breach)</small><strong>'+over+' / '+waits.length+' คน</strong></div>'
+   +'</div>'
+   +'<div class="sim-bars">'+waits.map(v=>'<b class="'+(v>t?'hot':'ok')+'" style="height:'+Math.max(22,v)+'%">'+v+'</b>').join('')+'</div>'
+   +'</div></div>'
+  summary='เกณฑ์ SLA '+t+' นาที • พบผู้ป่วยรอเกินเกณฑ์ '+over+' จาก '+waits.length+' คน (คลิกปุ่มเกณฑ์ด้านบนเพื่อจำลอง)'
+ }
+ if(i===1){
+  const rNames=['ห้องประชุม A (ชั้น 4)','ห้องประชุม B (VIP)','ห้องประชุม C (IT)'],rCols=['#2563eb','#f97316','#16a34a']
+  const listRows=hours.map((h,j)=>{const key=k*5+j,own=booking.includes(key)&&![1,3,6,10,14].includes(key),used=booking.includes(key);return{h,key,own,used}})
+  const mainContent=rbView===0
+   ?'<div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:#0f172a"><span>ปฏิทินการจอง · '+rNames[k]+'</span><span style="color:#64748b;font-weight:600">คลิกช่วงเวลาเพื่อจอง / ยกเลิก</span></div>'
+    +'<div class="rb-slots">'+listRows.map(r=>'<button class="rb-slot '+(r.own?'mine':r.used?'booked':'')+'" style="border-left-color:'+rCols[k]+'" '+(r.used&&!r.own?'disabled':'')+' onclick="if(booking.includes('+r.key+')){booking=booking.filter(x=>x!=='+r.key+')}else{booking.push('+r.key+')};launch(1)"><b>'+r.h+':00 – '+(r.h+1)+':00 น.</b><small>'+(r.own?'✓ จองโดยคุณ (กดยกเลิก)':r.used?'ไม่ว่าง · จองแล้ว':'+ ว่าง · กดจองห้อง')+'</small></button>').join('')+'</div>'
+   :'<table class="sim-table"><thead><tr><th>เวลา</th><th>ห้องประชุม</th><th>สถานะ</th></tr></thead><tbody>'+listRows.map(r=>'<tr><td><b>'+r.h+':00 น.</b></td><td>'+rNames[k]+'</td><td><span class="sim-pill '+(r.own?'green':r.used?'amber':'blue')+'">'+(r.own?'จองโดยคุณ':r.used?'จองแล้ว':'ว่าง')+'</span></td></tr>').join('')+'</tbody></table>'
+  ui='<div class="sim-app">'
+   +'<div class="sim-top"><span class="sim-brand"><i>R</i>ระบบจองห้องประชุม</span>'
+   +'<div class="sim-pills"><button class="'+(rbView===0?'on':'')+'" onclick="rbView=0;launch(1)">ปฏิทิน</button><button class="'+(rbView===1?'on':'')+'" onclick="rbView=1;launch(1)">ข้อมูลตาราง</button></div>'
+   +'<span class="sim-online"><i></i>Online Schedule</span></div>'
+   +'<div class="sim-body"><div class="rb-layout">'
+   +'<div class="rb-side"><h5>ห้องประชุม (เลือกสี)</h5>'+rNames.map((n,j)=>'<button class="rb-room-btn '+(j===k?'on':'')+'" onclick="choice[1]='+j+';launch(1)"><i style="background:'+rCols[j]+'"></i>'+n+'</button>').join('')+'</div>'
+   +'<div class="rb-main">'+mainContent+'</div>'
+   +'</div></div></div>'
+  summary='แสดงตาราง '+rNames[k]+' • กดสลับ ปฏิทิน / ข้อมูลตาราง หรือคลิกช่องว่างเพื่อจำลองการจองห้องได้ทันที'
+ }
+ if(i===2){
+  const labels=['ทั้งหมด','ไม่เกิน 30 วัน (ครั้ง 1–2)','31–60 วัน (ครั้ง 3–4)','เกิน 60 วัน (ครั้ง 5–6)']
+  const vals=[25700,12000,5500,8200],cases=[14,7,3,4]
+  const rows=[
+   ['HN-67-0412','ครั้งที่ 1 (ไม่เกิน 30 วัน)','4,500 ฿','green',1],
+   ['HN-67-0891','ครั้งที่ 2 (ไม่เกิน 30 วัน)','7,500 ฿','blue',1],
+   ['HN-67-0234','ครั้งที่ 3 (31–60 วัน)','5,500 ฿','amber',2],
+   ['HN-67-0118','ครั้งที่ 5 (เกิน 60 วัน)','8,200 ฿','red',3]
+  ].filter(r=>k===0||r[4]===k)
+  ui='<div class="sim-app debt">'
+   +'<div class="debt-banner"><span>★ FINANCIAL EXECUTIVE PORTAL · ระบบติดตามทวงหนี้</span></div>'
+   +'<div class="sim-body">'
+   +'<div class="debt-stages">'+labels.map((lb,j)=>'<button class="debt-stage s'+j+' '+(j===k?'on':'')+'" onclick="choice[2]='+j+';launch(2)">'+lb+'</button>').join('')+'</div>'
+   +'<div class="sim-kpis">'
+   +'<div class="sim-kpi blue"><small>ยอดค้างในกลุ่ม</small><strong>'+vals[k].toLocaleString('en-US')+' ฿</strong></div>'
+   +'<div class="sim-kpi"><small>สัดส่วนยอดค้างรวม</small><strong>'+(vals[k]/257).toFixed(1)+'%</strong></div>'
+   +'<div class="sim-kpi warn"><small>จำนวนเคสติดตาม</small><strong>'+cases[k]+' เคส</strong></div>'
+   +'</div>'
+   +'<table class="sim-table green"><thead><tr><th>รหัส HN (สมมติ)</th><th>กลุ่มติดตาม</th><th>ยอดค้าง</th></tr></thead><tbody>'
+   +rows.map(r=>'<tr><td><b>'+r[0]+'</b></td><td><span class="sim-pill '+r[3]+'">'+r[1]+'</span></td><td><b>'+r[2]+'</b></td></tr>').join('')
+   +'</tbody></table></div></div>'
+  summary='กลุ่ม '+labels[k]+' • ยอดค้าง '+vals[k].toLocaleString('en-US')+' บาท ('+(vals[k]/257).toFixed(1)+'% ของยอดรวม)'
+ }
+ if(i===3){
+  const doneCnt=jobs.filter(s=>s===3).length,activeCnt=jobs.length-doneCnt
+  const pCols=['amber','blue','blue','green']
+  ui='<div class="sim-app">'
+   +'<div class="sim-top"><span class="sim-brand"><i>IT</i>IT Service Desk &amp; Project Tracker</span><span class="sim-online"><i></i>SLA Active</span></div>'
+   +'<div class="sim-body">'
+   +'<div class="sim-kpis">'
+   +'<div class="sim-kpi blue"><small>งานทั้งหมด</small><strong>'+jobs.length+' งาน</strong></div>'
+   +'<div class="sim-kpi warn"><small>กำลังดำเนินการ</small><strong>'+activeCnt+' งาน</strong></div>'
+   +'<div class="sim-kpi ok"><small>ปิดงานแล้ว</small><strong>'+doneCnt+' งาน</strong></div>'
+   +'</div>'
+   +'<table class="sim-table"><thead><tr><th>รายการแจ้งงาน</th><th>สถานะปัจจุบัน</th><th>อัปเดตขั้นถัดไป</th></tr></thead><tbody>'
+   +tickets.map((t,j)=>'<tr><td><b>'+t+'</b></td><td><span class="sim-pill '+pCols[jobs[j]]+'">'+steps[jobs[j]]+'</span></td><td><button class="sim-act" '+(jobs[j]===3?'disabled':'')+' onclick="jobs['+j+']++;launch(3)">'+(steps[jobs[j]+1]?'→ '+steps[jobs[j]+1]:'✓ เสร็จสิ้น')+'</button></td></tr>').join('')
+   +'</tbody></table>'
+   +'<div class="sim-dock-wrap"><div class="sim-dock"><span>หน้าหลัก</span><span>แจ้งข้อมูล</span><span class="on">ติดตามงาน</span><span>สรุปผล</span></div></div>'
+   +'</div></div>'
+  summary='กดปุ่มสีน้ำเงินในตารางเพื่อจำลองการเลื่อนสถานะงาน (รับเรื่อง → กำลังทำ → ตรวจรับ → เสร็จสิ้น)'
+ }
+ if(i===4){
+  const pct=Math.round((seats[k]/10)*100)
+  ui='<div class="sim-app health">'
+   +'<div class="sim-top blue"><span class="sim-brand"><i>♥</i>ระบบตรวจสุขภาพประจำปี</span><span style="font-size:11.5px;opacity:.9">ปีงบประมาณ 2569</span></div>'
+   +'<div class="sim-body">'
+   +'<div class="hc-hero"><div><b>ตรวจสุขภาพประจำปี · '+rounds[k]+'</b><small>เลือกวันนัดและติดตามสิทธิ์ลงทะเบียนแบบเรียลไทม์</small></div>'
+   +'<button class="hc-cta" '+(seats[k]>=10?'disabled':'')+' onclick="seats['+k+']++;launch(4)">'+(seats[k]>=10?'รอบนี้เต็มแล้ว':'+ ลงทะเบียนเพิ่ม 1 คน')+'</button></div>'
+   +'<div class="sim-pills" style="margin-bottom:12px">'+rounds.map((r,j)=>'<button class="'+(j===k?'on':'')+'" onclick="choice[4]='+j+';launch(4)">'+r+' ('+seats[j]+'/10)</button>').join('')+'</div>'
+   +'<div class="sim-kpis">'
+   +'<div class="sim-kpi purp"><small>ลงทะเบียนแล้ว</small><strong>'+seats[k]+' / 10 คน</strong></div>'
+   +'<div class="sim-kpi ok"><small>โควตาคงเหลือ</small><strong>'+(10-seats[k])+' ที่นั่ง</strong></div>'
+   +'<div class="sim-kpi blue"><small>อัตราการจอง</small><strong>'+pct+'%</strong></div>'
+   +'</div>'
+   +'<div class="hc-prog"><i style="width:'+pct+'%"></i></div>'
+   +'<div class="sim-dock-wrap" style="margin-top:8px"><div class="sim-dock"><span>หน้าหลัก</span><span class="purp-center">เมนู</span><span>รายงาน</span></div></div>'
+   +'</div></div>'
+  summary=rounds[k]+' • ลงทะเบียนแล้ว '+seats[k]+'/10 คน ('+(seats[k]>=10?'เต็มโควตาแล้ว':'เหลือว่าง '+(10-seats[k])+' ที่นั่ง')+')'
+ }
+ if(i===5){
+  const codes=['IT-PC-042','IT-PRN-019','IT-NET-008'],depts=['OPD ชั้น 2','การเงิน','ห้อง Server']
+  ui='<div class="sim-app">'
+   +'<div class="sim-top"><span class="sim-brand"><i>A</i>ทะเบียนทรัพย์สินไอที (Asset Register)</span><span class="sim-online"><i></i>Inventory Sync</span></div>'
+   +'<div class="sim-body">'
+   +'<div class="sim-pills" style="margin-bottom:12px">'+assets.map((a,j)=>'<button class="'+(j===k?'on':'')+'" onclick="choice[5]='+j+';launch(5)">'+a+'</button>').join('')+'</div>'
+   +'<table class="sim-table"><thead><tr><th>รหัสครุภัณฑ์</th><th>รายการ</th><th>หน่วยงาน</th><th>รายละเอียด / สถานะ</th></tr></thead><tbody>'
+   +'<tr><td><b>'+codes[k]+'</b></td><td>'+assets[k]+'</td><td>'+depts[k]+'</td><td><span class="sim-pill green">'+equipment[k]+'</span></td></tr>'
+   +'</tbody></table></div></div>'
+  summary=assets[k]+' ('+codes[k]+') • '+equipment[k]
+ }
+ if(i===6){
+  const docs=[
+   {cat:0,t:'แนวทางควบคุมสิทธิ์ข้อมูลผู้ป่วย',no:'ว.01/2569'},
+   {cat:1,t:'ประกาศปรับเวลาเปิดคลินิกพิเศษ',no:'ว.14/2569'},
+   {cat:2,t:'คู่มือส่งเคลมและตรวจสอบสิทธิ์',no:'SOP-08'},
+   {cat:3,t:'แบบฟอร์มขออนุมัติใช้งานระบบ IT',no:'FM-IT-03'}
+  ]
+  const catNames=['หนังสือเวียนถาวร','หนังสือเวียนชั่วคราว','เอกสารหน่วยงาน','เอกสารเพิ่มเติม']
+  const curDoc=docs[k]||docs[0]
+  ui='<div class="sim-app">'
+   +'<div class="sim-top blue"><span class="sim-brand"><i>D</i>Document X · ศูนย์รวมเอกสารโรงพยาบาล</span><span style="font-size:11.5px;opacity:.9">RBAC + LINE Notify</span></div>'
+   +'<div class="sim-body">'
+   +'<div class="dx-grid">'+catNames.map((cn,ci)=>'<div class="dx-col"><div class="dx-head c'+ci+'">'+cn+'<span>• 1</span></div><button class="dx-item '+(k===ci?'on':'')+'" onclick="choice[6]='+ci+';dxSent=\'\';launch(6)"><span class="dx-pdf">PDF</span><span>'+docs[ci].t+'</span></button></div>').join('')+'</div>'
+   +'<div class="dx-preview"><div><b style="font-size:13px;color:#0f172a">📄 '+curDoc.t+'</b><div style="font-size:11.5px;color:#64748b">เลขที่ '+curDoc.no+' · หมวด '+catNames[curDoc.cat]+'</div></div>'
+   +'<button class="dx-line-btn" onclick="dxSent=\'✓ ส่งแจ้งเตือนเอกสาร '+curDoc.no+' เข้ากลุ่ม LINE เรียบร้อยแล้ว\';launch(6)">ส่งเข้า LINE ↗</button></div>'
+   +'<div class="sim-dock-wrap" style="margin-top:8px"><div class="sim-dock"><span class="on">หน้าหลัก</span><span>ดูเอกสาร</span><span>ตั้งค่า</span></div></div>'
+   +'</div></div>'
+  summary=dxSent||'คลิกเลือกไฟล์ PDF ใน 4 หมวดด้านบน หรือกดปุ่ม “ส่งเข้า LINE” เพื่อจำลองการแจ้งเตือน'
+ }
+ panel.innerHTML='<p style="margin-bottom:8px">'+apps[i][6]+'</p>'+ui+'<output id="result">'+summary+'</output><div class="flex spread"><small>ข้อมูลจำลองในหน้านี้เท่านั้น · รีโหลดเพื่อล้างข้อมูล</small><button onclick="reset();launch(idx,false)">รีเซ็ตทุกเดโม</button></div>'
 }
 desk.onkeydown=null
 if(details&&(i===1||i===2||i===3||i===4||i===6))mountGallery(panel,i)
@@ -1062,7 +1342,7 @@ document.querySelector('.profile-links').addEventListener('click',event=>{
 const i18nEN={
  navWork:'Work',navAbout:'About',navExp:'Experience',navContact:'Contact',navCmd:'Quick Search',
  heroLead:"I don't just write code that runs—I turn complex hospital back-office workflows and frontline pain points into seamless systems, engineered end-to-end from Database, API, and Automation to measurable Data Dashboards.",
- btnWorkspace:'Open Workspace',btnWork:'Explore Work ↓',
+ btnWorkspace:'Try Live Demos',btnWork:'Explore Work ↓',
  wfHead:'End-to-End Workflow',wf1Title:'On-Site Discovery & RQ',wf1Sub:'Understand workflows & uncover real pain points',wf2Title:'Scope & System Design',wf2Sub:'Define scope, workflow, DB schema & UI',wf3Title:'System Development',wf3Sub:'Build Web App, API, LINE & SAP',wf4Title:'Demo & Iterate',wf4Sub:'Run live demo & refine from feedback',wf5Title:'Deliver & Handover',wf5Sub:'Deploy to production with user manual',wfOwner:'5 Layers · Full Ownership',
  stat1Val:'8+ Years',stat1Sub:'Hospital IT & Dev',stat2Val:'7 Systems',stat2Sub:'Web Apps & Data',
  workTitle:'Selected Work',workSub:'Explore how each system solves real bottlenecks, or try the interactive simulations.',
