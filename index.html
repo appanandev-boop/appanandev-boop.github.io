@@ -94,10 +94,16 @@ return [tickets,rounds,assets][i-3].map((v,k)=>'<div class="ticket">'+v+'<b>'+[[
 $('grid').innerHTML=apps.map(([name,short,en,type,bg,c,desc,,,stats],i)=>{
 let s=stats.split('|')
 return '<article><button class="preview" aria-label="ทดลอง '+name+'" style="--bg:'+bg+';--c:'+c+'" onclick="launch('+i+')"><div class="screen" aria-hidden="true"><header><i></i>'+en+'<small>Anan Workspace</small></header><div class="mock"><div class="stats">'+[0,2,4].map(k=>'<span>'+s[k]+'<b>'+s[k+1]+'</b></span>').join('')+'</div><div class="plot">'+mock(i)+'</div></div></div></button><h3>'+name+'</h3><p>'+desc+'</p><button class="text accent" onclick="launch('+i+')">ทดลองใช้ ↗</button><button class="text" onclick="launch('+i+',true)">อ่านกรณีศึกษา →</button></article>'}).join('')
+const projectCards=Array.from($('grid').children)
 let cat='ทั้งหมด'
 function filter(){
 let count=0
-Array.from($('grid').children).forEach((el,i)=>{el.hidden=(cat!=='ทั้งหมด'&&cat!==apps[i][3])||!apps[i].join(' ').toLowerCase().includes(query.value.trim().toLowerCase());if(!el.hidden)count++})
+const term=query.value.trim().toLowerCase()
+for(const [index,card] of projectCards.entries()){
+ const project=apps[index]
+ card.hidden=(cat!=='ทั้งหมด'&&cat!==project[3])||!project.join(' ').toLowerCase().includes(term)
+ if(!card.hidden)count++
+}
 $('empty').hidden=count>0
 $('project-count').textContent=count+' ผลงาน'
 $('clear-query').hidden=!query.value
@@ -279,6 +285,7 @@ const documentCard=document.createElement('article')
 documentCard.id='document-x'
 documentCard.innerHTML='<button class="preview" style="--bg:#143452" aria-label="เปิดแกลเลอรี Document X"><img alt="เมนูหมวดเอกสาร Document X" src="DocumentX-Redacted/01-home.png"><span>ดูวิธีใช้ · 6 ภาพ ↗</span></button><h3>Document X</h3><p>ศูนย์รวมหนังสือเวียนและเอกสารองค์กร พร้อมสิทธิ์การมองเห็นและการแจ้งเตือนผ่าน LINE</p><button class="text accent">ดูวิธีใช้งาน ↗</button>'
 $('grid').append(documentCard)
+projectCards.push(documentCard)
 apps.push(['Document X','เอกสาร','Document Center · PDF · LINE','เว็บแอป','','','','เจ้าหน้าที่ต้องค้นเอกสารให้พบและเข้าถึงฉบับที่เผยแพร่ตามสิทธิ์','รวบรวมเอกสารตามหมวด มีหน้าดู PDF และเครื่องมือตั้งค่าทีมกับสิทธิ์ระดับประเภท'])
 documentCard.querySelectorAll('button').forEach(button=>button.onclick=()=>launch(6,true))
 filter()
@@ -350,6 +357,12 @@ debtCover.setAttribute('aria-label','เปิดแกลเลอรีติ�
 debtCover.style.background='#143452'
 debtCover.innerHTML='<img alt="เมนูระบบติดตามลูกหนี้" src="Debt-Redacted/01-home.png"><span>ดูวิธีใช้ · 10 ภาพ ↗</span>'
 debtCover.onclick=()=>launch(2,true)
+// Keep project indices stable for demos and galleries while ordering cards in the page.
+for(const category of ['เว็บแอป','งานข้อมูล']){
+ for(const [index,card] of projectCards.entries()){
+  if(apps[index][3]===category)$('grid').append(card)
+ }
+}
 function mountGallery(panel,project){
  const gallery=project===2?debtGallery:project===6?documentGallery:project===4?healthGallery:project===3?itGallery:bookingGallery
  const photoURL=i=>(project===2?'Debt-Redacted/':project===6?'DocumentX-Redacted/':project===4?'Health-Redacted/':project===3?'IT-Redacted/':'Room-Booking-Redacted/')+gallery[i][0]+'.png'
