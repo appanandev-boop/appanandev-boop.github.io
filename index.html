@@ -46,6 +46,23 @@ article .text:hover{transform:translateX(4px)}
 .skill-list li{background:#183246;color:#a5f2de;padding:5px 11px;border-radius:8px}
 @media(max-width:720px){.search-tools{width:100%}.search-tools input{flex:1;min-width:100px}.shots .rail button{min-width:80px}.shots .stage img{height:clamp(155px,35vh,350px)}.shots .stage.zoom img{height:auto}.tools #project-count{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.profile{position:relative;background:#102333;border-block:1px solid #294658;overflow:hidden}
+.profile::before{content:"ANAN";position:absolute;left:-.045em;bottom:-.27em;color:#1a3448;font-weight:800;letter-spacing:-.1em;font-size:clamp(155px,35vw,590px);line-height:1;pointer-events:none}
+.profile #about{position:relative;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,110px);padding-block:clamp(62px,8vw,125px);align-items:start}
+.profile .profile-name{font-size:14px;color:var(--mint);font-weight:800;letter-spacing:.08em;margin-bottom:17px}
+.profile-name span{padding-inline:6px;color:#6a95ab}
+.profile h2{font-size:clamp(46px,6.8vw,104px);line-height:1.16;margin-bottom:24px;letter-spacing:-.07em}
+.profile h2 em{font-style:normal;color:var(--mint)}
+.profile-lead>p:last-child{max-width:470px}
+.profile-links{display:grid;margin-top:24px;border-top:1px solid #3c566a}
+.profile-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 6px;border-bottom:1px solid #3c566a;transition:background .24s,padding .24s,color .24s}
+.profile-links a:hover,.profile-links a:focus-visible{background:#213e53;padding-inline:14px}
+.profile-links small{display:block;color:#bad0dc;font-size:14px}
+.profile-links a>span:last-child{color:var(--mint);font-size:23px;transition:transform .24s}
+.profile-links a:hover>span:last-child{transform:translate(3px,-3px)}
+@media(max-width:850px){.profile #about{grid-template-columns:1fr}.profile h2{font-size:clamp(46px,10vw,78px)}}
+@media print{.profile::before{display:none}.profile #about{display:block;padding-block:10px}.profile h2{font-size:30px}.profile-links a{padding:3px 0}}
 </style></head>
 <body><div class="sky"><nav><a class="logo" href="#"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#79efd1" d="M1 36L17 4H27L11 36ZM15 36L24 18L29 28L25 36Z"/><path fill="#fff" d="M29 7L44 36H33L24 17Z"/></svg>Anan Dev</a><a href="#work">ผลงาน</a><a class="aboutLink" href="#about">เกี่ยวกับผม</a><a class="outline" href="https://github.com/appanandev-boop">GitHub ↗</a></nav>
 <div class="hero"><div class="intro"><div class="role">Web Developer & Data Analyst</div><h1>Anan Dev<span>.</span></h1>
@@ -69,7 +86,14 @@ article .text:hover{transform:translateX(4px)}
 <g fill="#87ffec"><circle cx="100" cy="95" r="4"/><circle cx="500" cy="345" r="4"/><circle cx="45" cy="304" r="4"/><circle cx="555" cy="362" r="4"/></g></svg></div></div></div>
 <section id="work"><h2>ผลงานที่คัดสรร</h2><p>เลือกดูวิธีแก้ปัญหาของแต่ละระบบ หรือทดลองใช้งานด้วยข้อมูลจำลอง</p>
 <div class="flex spread tools"><div class="filters" id="filters"></div><div class="search-tools"><span id="project-count" role="status"></span><input type="search" id="query" aria-label="ค้นหาผลงาน" placeholder="ค้นหาผลงาน เช่น OPD"><button id="clear-query" hidden>ล้าง</button></div></div><div id="grid"></div><p id="empty" hidden>ไม่พบผลงาน ลองเปลี่ยนคำค้นหรือหมวดหมู่</p></section>
-<div class="about"><section id="about"><h2>เกี่ยวกับผม</h2><div><p>ผมออกแบบระบบจากคำถามที่เจ้าหน้าที่ต้องตอบระหว่างทำงาน เช่น รอบตรวจไหนยังว่าง หรือมีผู้รับบริการกี่คนที่รอเกินเกณฑ์ จากนั้นจึงออกแบบฟอร์ม ฐานข้อมูล และรายงานให้ตอบคำถามนั้นได้ในหน้าเดียว</p>
+<div class="about profile"><section id="about" aria-labelledby="profile-title">
+<div class="profile-lead"><p class="profile-name">เกี่ยวกับผม <span>／</span> ANAN DEV</p><h2 id="profile-title">งานหลังบ้าน<br><em>ผมเล่นใหญ่</em></h2><p>ตั้งแต่ห้องประชุมไปถึงคิวหน้าแผนก ผมชอบเอางานที่ต้องไล่เปิดหลายหน้า มาทำให้เจ้าหน้าที่เห็นคำตอบได้ในหน้าจอเดียว</p></div>
+<div class="profile-body"><p>ผมทำเว็บแอปและรายงานสำหรับงานโรงพยาบาล งานที่ผมชอบคือคุยกับคนใช้ให้รู้ว่าติดตรงไหน แล้วลงมือทำตั้งแต่ฟอร์ม ฐานข้อมูล ไปจนถึงรายงานที่ใช้ตัดสินใจได้</p>
+<div class="profile-links">
+<a href="#booking-gallery"><span><b>ทำให้งานประจำวันง่ายขึ้น</b><small>เช็กห้องว่างและเริ่มจองจากปฏิทิน</small></span><span aria-hidden="true">↗</span></a>
+<a href="#it-gallery"><span><b>ทำให้งานที่ค้างอยู่เห็นได้ชัด</b><small>ติดตามใบงานตั้งแต่รับเรื่องจนถึงสรุปผล</small></span><span aria-hidden="true">↗</span></a>
+<a href="#health-gallery"><span><b>ทำให้ข้อมูลพร้อมใช้หน้างาน</b><small>จัดรอบตรวจและดูความคืบหน้าการลงทะเบียน</small></span><span aria-hidden="true">↗</span></a>
+</div>
 <ul class="skill-list" aria-label="เทคโนโลยีที่ใช้"><li>PHP</li><li>JavaScript</li><li>jQuery</li><li>Python</li><li>MySQL</li><li>MongoDB</li></ul><button onclick="window.print()">พิมพ์โปรไฟล์ / บันทึก PDF ↓</button></div></section></div>
 <footer><b>Anan Dev</b><a href="https://github.com/appanandev-boop">github.com/appanandev-boop ↗</a><a class="back-top" href="#">กลับด้านบน ↑</a></footer>
 <button id="mini" hidden>กลับเข้า Workspace ↑</button>
@@ -399,4 +423,13 @@ if(location.hash==='#it-gallery')requestAnimationFrame(()=>{itCard.scrollIntoVie
 if(location.hash==='#health-gallery')requestAnimationFrame(()=>{healthCard.scrollIntoView();launch(4,true)})
 if(location.hash==='#document-gallery')requestAnimationFrame(()=>{documentCard.scrollIntoView();launch(6,true)})
 if(location.hash==='#debt-gallery')requestAnimationFrame(()=>{debtCard.scrollIntoView();launch(2,true)})
+const profileGalleries={'#booking-gallery':1,'#it-gallery':3,'#health-gallery':4}
+document.querySelector('.profile-links').addEventListener('click',event=>{
+ const link=event.target.closest('a')
+ if(!link||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
+ const galleryIndex=profileGalleries[link.hash]
+ if(galleryIndex===undefined)return
+ event.preventDefault()
+ launch(galleryIndex,true)
+})
 </script></body></html>
