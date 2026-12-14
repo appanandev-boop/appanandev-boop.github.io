@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anan Dev — เว็บแอปและงานข้อมูล</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eae9e3;color:#161715;font:17px/1.6 Arial,Tahoma,sans-serif}main,nav,footer{width:90%;max-width:1340px;margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav,footer{padding:25px 0}nav b{margin-right:auto;font-size:21px;letter-spacing:-1px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}h1{font:900 min(16.6vw,247px)/1 Arial;letter-spacing:-.088em;margin:4vw 0 2vw;display:flex;align-items:center;justify-content:space-between}h1 svg{width:15%;background:#174adf;border-radius:50%}p{max-width:620px}button,input,.cta,select{font:inherit;color:inherit;border:0;padding:11px 18px;border-radius:7px;background:white}button,.cta{cursor:pointer}.cta,button:hover,button[aria-pressed=true]{background:#171815;color:white}.cta:hover{background:#1644c8;text-decoration:none}h2{font-size:clamp(30px,4vw,60px);margin:0;letter-spacing:-.04em}section{padding:64px 0 32px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 22px}.work{background:none;text-align:left;padding:0;border-radius:0}.work:hover{background:none;color:#1644c8}.work b{display:block;font-size:21px;margin:12px 0 3px}.work svg{width:100%;display:block}.work g{transition:transform .4s;transform-origin:center}.work:hover g{transform:scale(1.08)}small{font-size:15px}dialog{border:0;width:min(550px,94%);padding:28px;border-radius:14px;color:inherit}dialog::backdrop{background:#101421aa}dialog button,select{background:#eae9e3;margin:4px}output{display:block;margin-top:20px;background:#1644c8;color:white;padding:22px;border-radius:8px;font-size:21px}dialog h2{font-size:26px}#about{background:#171815;color:white;margin-top:55px;padding:5%;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}#about p{margin-top:0}input{max-width:100%}footer a{font-weight:bold}label{display:block;margin-top:15px}
+@media(max-width:900px){#grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:610px){#grid{grid-template-columns:1fr}nav{font-size:14px;gap:12px}nav b{font-size:18px}section{padding-top:42px}.filters button{padding:8px 12px}h1{margin-top:32px}input{width:100%}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{nav,.filters,input,.cta,dialog,svg,.work svg,button:not(.work){display:none!important}#grid{grid-template-columns:1fr 1fr;gap:10px}h1{font-size:55px}#about{background:white;color:black;margin:0}section{padding:12px 0}}
+</style>
+<nav><b>Anan Dev</b><a href="#work">ผลงาน</a><a href="#about">เกี่ยวกับผม</a><a href="https://github.com/appanandev-boop">GitHub ↗</a></nav>
+<main><h1>ANAN<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 51H32L42 25L57 76L68 51H88" stroke="white" stroke-width="7" fill="none"/></svg>DEV</h1>
+<div class="row"><div><strong>Web Developer & Data Analyst</strong><p>ผมพัฒนาเว็บแอปสำหรับงานโรงพยาบาล ตั้งแต่การจองห้องประชุมและติดตามงานซ่อม ไปจนถึงการวิเคราะห์เวลารอรับบริการของผู้ป่วยนอก</p></div><a class="cta" href="#work">เลือกผลงานเพื่อทดลองใช้ ↓</a></div>
+<section id="work"><div class="row"><h2>คลังผลงาน</h2><input type="search" id="query" placeholder="ค้นหาชื่อหรือหัวข้องาน" aria-label="ค้นหาผลงาน"></div>
+<div class="filters" id="filters"></div><p>ทุกเดโมใช้ข้อมูลจำลองและรีเซ็ตเมื่อปิด ไม่มีการส่งข้อมูลเข้าระบบจริง</p><div id="grid"></div></section>
+<section id="about"><h2>เกี่ยวกับผม</h2><div><p>ผมเริ่มจากดูว่าเจ้าหน้าที่ต้องตัดสินใจอะไร เช่น ห้องไหนว่าง งานไหนค้างอยู่ หรือช่วงไหนมีคนรอนาน แล้วนำข้อมูลที่จำเป็นมาแสดงในหน้าจอเดียว</p><p>PHP · JavaScript · jQuery · Python · MySQL · MongoDB</p><button onclick="window.print()">พิมพ์โปรไฟล์ / บันทึก PDF</button></div></section>
+<footer><a href="https://github.com/appanandev-boop">github.com/appanandev-boop ↗</a><a href="#">กลับด้านบน ↑</a></footer></main>
+<dialog id="demo" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button onclick="demo.close()">ปิด ×</button></div><p id="desc"></p><small>ข้อมูลจำลอง · ทดลองได้โดยไม่มีผลกับระบบจริง</small><div id="controls"></div><output id="result"></output></dialog>
+<script>
+const types=['ทั้งหมด','เว็บแอป','งานข้อมูล'], projects=[
+['เวลารอผู้ป่วยนอก',2,'OPD · Dashboard','ตั้งเกณฑ์เพื่อดูจำนวนคนที่รอเกินกำหนด นับจากมาถึงแผนกจนเริ่มพบแพทย์','#174adf','<path d="M30 152L92 95L142 127L214 48L273 88L330 33" fill="none" stroke="white" stroke-width="12"/><circle cx="214" cy="48" r="17" fill="#e1fe73"/>'],
+['จองห้องประชุม',1,'ตารางเวลา · การจอง','เลือกช่วงเวลาสำหรับห้อง A แล้วลองจองซ้ำเพื่อดูการตรวจสอบเวลาชนกัน','#f6bb61',Array.from({length:15},(_,i)=>'<rect x="'+(60+i%5*50)+'" y="'+(40+Math.floor(i/5)*43)+'" width="42" height="35" rx="6" fill="'+([2,6,7,13].includes(i)?'#171815':'#fff6dd')+'"/>').join('')],
+['ติดตามยอดลูกหนี้',2,'การเงิน · อายุหนี้','เลือกช่วงอายุหนี้เพื่อสรุปยอดคงค้างจากรายการตัวอย่าง','#173e34','<circle cx="180" cy="100" r="65" fill="none" stroke="#578678" stroke-width="34"/><circle cx="180" cy="100" r="65" fill="none" stroke="#dcf985" stroke-width="34" stroke-dasharray="280 420"/>'],
+['แจ้งปัญหาไอที',1,'รับเรื่อง · ติดตามสถานะ','ลองเปลี่ยนสถานะใบงานเครื่องพิมพ์ไม่ตอบสนอง ตั้งแต่รับเรื่องจนปิดงาน','#bcd4fa','<path d="M70 42H290V158H70Z"/><path d="M102 88l20 20 38-42M185 82H262M185 115H238" fill="none" stroke="white" stroke-width="10"/>'],
+['ตรวจสุขภาพประจำปี',1,'จัดรอบ · จำนวนที่นั่ง','ทดลองเพิ่มผู้เข้าร่วมรอบเช้าจนเต็มจำนวนที่กำหนด','#fa9068','<path fill="white" d="M150 22H210V70H258V130H210V178H150V130H102V70H150Z"/>'],
+['ทะเบียนทรัพย์สิน',1,'อุปกรณ์ · สถานะการใช้งาน','ค้นดูว่าอุปกรณ์แต่ละชิ้นอยู่ที่ไหนและพร้อมใช้งานหรือไม่','#222323','<path fill="#eee" d="M180 18L272 62L180 107L88 62Z"/><path fill="#94b7ff" d="M88 70L176 114V185L88 141Z"/><path fill="#547aff" d="M184 114L272 70V141L184 185Z"/>']
+]
+let category=0
+function draw(){
+filters.replaceChildren();grid.replaceChildren()
+types.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',i===category);b.onclick=()=>{category=i;draw();filters.children[i].focus()};filters.append(b)})
+projects.forEach(([name,type,tags,description,color,art],i)=>{
+if(category&&category!==type||![name,tags,description].join(' ').toLowerCase().includes(query.value.trim().toLowerCase()))return
+let b=document.createElement('button');b.className='work';b.innerHTML='<svg aria-hidden="true" viewBox="0 0 360 200" style="background:'+color+'"><g>'+art+'</g></svg><b>'+name+' ↗</b><small>'+tags+'</small>';b.onclick=()=>openDemo(i);grid.append(b)})
+if(!grid.children.length)grid.textContent='ไม่พบผลงาน ลองเปลี่ยนคำค้นหรือหมวดหมู่'
+}
+query.oninput=draw;draw()
+function openDemo(i){
+document.getElementById('title').textContent=projects[i][0];desc.textContent=projects[i][3];controls.replaceChildren()
+const show=t=>result.textContent=t
+function action(t,fn){let b=document.createElement('button');b.textContent=t;b.onclick=fn;controls.append(b)}
+function choose(t,list,fn){let l=document.createElement('label'),s=document.createElement('select');l.textContent=t;list.forEach(v=>s.add(new Option(v)));l.append(s);controls.append(l);s.onchange=()=>fn(s.selectedIndex);s.onchange()}
+if(i===0){let a=[12,22,30,36,48,60,72,84];choose('เกณฑ์เวลารอ ',['15 นาที','30 นาที','60 นาที'],k=>show('เกินเกณฑ์ '+a.filter(v=>v>[15,30,60][k]).length+' จาก 8 คน • เวลารอ '+a.join(', ')+' นาที'))}
+if(i===1){let busy=new Set(['10:00']);show('ห้อง A จองแล้วเวลา 10:00 น.');for(let t of ['09:00','10:00','11:00'])action(t,()=>{show(t+(busy.has(t)?' มีผู้จองแล้ว':' จองสำเร็จ 1 ชั่วโมง'));busy.add(t)})}
+if(i===2)choose('อายุหนี้ ',['ทั้งหมด','ไม่เกิน 30 วัน','31–60 วัน','เกิน 60 วัน'],k=>{let a=[12000,5500,8200];show('คงค้าง '+(k?a[k-1]:a.reduce((x,y)=>x+y)).toLocaleString('en-US')+' บาท')})
+if(i===3){let k=0;show('รอรับเรื่อง');action('ดำเนินการขั้นถัดไป',e=>{show(['รับเรื่องแล้ว','กำลังแก้ไข','ปิดงานแล้ว'][k++]);e.target.disabled=k===3})}
+if(i===4){let n=7;show('มีผู้ลงทะเบียน 7 จาก 10 คน');action('เพิ่ม 1 คน',()=>show(n===10?'รอบเช้าเต็มแล้ว':'ลงทะเบียนแล้ว '+(++n)+' จาก 10 คน'))}
+if(i===5)choose('รหัสอุปกรณ์ ',['PC-01','PR-02','NB-03'],k=>show(['คอมพิวเตอร์ • ห้องประชุม • พร้อมใช้','เครื่องพิมพ์ • สำนักงาน • ส่งซ่อม','โน้ตบุ๊ก • ฝ่ายไอที • ถูกยืม'][k]))
+demo.showModal()
+}
+</script></html>
