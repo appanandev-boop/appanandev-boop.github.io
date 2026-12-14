@@ -110,6 +110,14 @@ article .text:hover{transform:translateX(4px)}
 @media(max-width:850px){.profile #about{grid-template-columns:1fr}.profile h2{font-size:clamp(38px,9.5vw,66px)}}
 @media print{.profile::before{display:none}.profile #about{display:block;padding-block:10px}.profile h2{font-size:30px}.profile-links a{padding:3px 0}}
 
+.privacy-pill{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:5px 12px;border-radius:999px;background:#0f2436;border:1px solid #2b4960;color:#9ed7c8;font-size:12.5px;font-weight:500}
+.privacy-pill svg{width:14px;height:14px;color:var(--mint);flex:none}
+.pillars{display:grid;gap:11px;margin-top:28px;max-width:470px}
+.pillar{padding:14px 16px;border-radius:11px;background:#0c1c2bcc;border:1px solid #263f54;border-left:2.5px solid var(--mint);transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .24s,background .24s}
+.pillar:hover{transform:translateX(4px);background:#12273a;border-color:#79efd166;border-left-color:var(--mint)}
+.pillar-head{display:flex;align-items:center;gap:9px;margin-bottom:5px;font-size:14.5px;font-weight:700;color:#ebf6ff}
+.pillar-head span{font:700 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mint);background:#12373d;padding:3px 7px;border-radius:5px;border:1px solid #79efd13a}
+.pillar p{font-size:13.5px!important;line-height:1.65;color:#9cb3c7;margin:0}
 .profile-skills{margin:26px 0 22px}
 .profile-skills h3{font-size:18px;margin-bottom:12px}
 .profile-skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -175,17 +183,22 @@ article .text:hover{transform:translateX(4px)}
 <path fill="#eafffa" d="M-3.5 -22H3.5V-3.5H22V3.5H3.5V22H-3.5V3.5H-22V-3.5H-3.5Z"/>
 </g></g></g>
 <g fill="#87ffec"><circle cx="120" cy="108" r="3"/><circle cx="480" cy="340" r="3"/><circle cx="72" cy="308" r="3"/><circle cx="528" cy="358" r="3"/></g></svg></div></div></div>
-<section id="work"><h2>ผลงานที่คัดสรร</h2><p>เลือกดูวิธีแก้ปัญหาของแต่ละระบบ หรือทดลองใช้งานด้วยข้อมูลจำลอง</p>
+<section id="work"><h2>ผลงานที่คัดสรร</h2><p>เลือกดูวิธีแก้ปัญหาของแต่ละระบบ หรือทดลองใช้งานด้วยข้อมูลจำลอง</p><div class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>ปกปิดข้อมูลภายในองค์กรทุกหน้าจอ (Data Redacted)</span></div>
 <div class="flex spread tools"><div class="filters" id="filters"></div><div class="search-tools"><span id="project-count" role="status"></span><input type="search" id="query" aria-label="ค้นหาผลงาน" placeholder="ค้นหาผลงาน เช่น OPD"><button id="clear-query" hidden>ล้าง</button></div></div><div id="grid"></div><p id="empty" hidden>ไม่พบผลงาน ลองเปลี่ยนคำค้นหรือหมวดหมู่</p></section>
 <div class="about profile"><section id="about" aria-labelledby="profile-title">
-<div class="profile-lead"><p class="profile-name">เกี่ยวกับผม <span>／</span> ANAN DEV</p><h2 id="profile-title">งานหลังบ้าน<br><em>ใช้ง่ายขึ้น</em></h2><p>ตั้งแต่ระบบจองห้องประชุมไปจนถึงคิวหน้าแผนก ผมโฟกัสที่การรวบงานที่ต้องไล่เปิดหลายหน้าจอ ให้จบได้ในคลิกเดียวและมองเห็นภาพรวมทันที</p></div>
+<div class="profile-lead"><p class="profile-name">เกี่ยวกับผม <span>／</span> ANAN DEV</p><h2 id="profile-title">งานหลังบ้าน<br><em>ใช้ง่ายขึ้น</em></h2><p>ตั้งแต่ระบบจองห้องประชุมไปจนถึงคิวหน้าแผนก ผมโฟกัสที่การรวบงานที่ต้องไล่เปิดหลายหน้าจอ ให้จบได้ในคลิกเดียวและมองเห็นภาพรวมทันที</p>
+<div class="pillars">
+<div class="pillar"><div class="pillar-head"><span>01</span>Domain-Driven Problem Solving</div><p>รับมือเงื่อนไขหน้างานโรงพยาบาลที่ซับซ้อน ตั้งแต่คิว OPD รอบตรวจสุขภาพ ไปจนถึงการนำเข้าข้อมูล SAP และสิทธิ์เอกสาร</p></div>
+<div class="pillar"><div class="pillar-head"><span>02</span>End-to-End Ownership &amp; Deploy</div><p>รับโจทย์แล้วทำจบได้เองตั้งแต่คุย Requirement ออกแบบฐานข้อมูล เขียนโค้ด ขึ้นเซิร์ฟเวอร์ (PHP/Python) ตั้งค่า Domain และ SSL</p></div>
+<div class="pillar"><div class="pillar-head"><span>03</span>Security &amp; Data Privacy First</div><p>ให้ความสำคัญกับสิทธิ์การเข้าถึงและความปลอดภัยข้อมูลเป็นหลัก ภาพตัวอย่างทุกหน้าจอในพอร์ตผ่านการ Redact ข้อมูลองค์กรแล้ว</p></div>
+</div></div>
 <div class="profile-body"><p>ผมออกแบบและพัฒนาระบบที่ใช้งานได้จริงในสภาพแวดล้อมโรงพยาบาล เริ่มตั้งแต่แกะคอขวดร่วมกับผู้ใช้งาน วางโครงสร้างฐานข้อมูลและ API ไปจนถึงสร้างหน้าจอและรายงานที่ช่วยให้ทีมตัดสินใจได้แม่นยำขึ้น</p>
 <div class="profile-links">
 <a href="#booking-gallery"><span><b>ทำให้งานประจำวันง่ายขึ้น</b><small>เช็กห้องว่างและเริ่มจองจากปฏิทิน</small></span><span aria-hidden="true">↗</span></a>
 <a href="#it-gallery"><span><b>ทำให้งานที่ค้างอยู่เห็นได้ชัด</b><small>ติดตามใบงานตั้งแต่รับเรื่องจนถึงสรุปผล</small></span><span aria-hidden="true">↗</span></a>
 <a href="#health-gallery"><span><b>ทำให้ข้อมูลพร้อมใช้หน้างาน</b><small>จัดรอบตรวจและดูความคืบหน้าการลงทะเบียน</small></span><span aria-hidden="true">↗</span></a>
 </div>
-<div class="profile-skills" aria-labelledby="profile-skills-title"><h3 id="profile-skills-title">ทักษะและเครื่องมือ</h3><div class="profile-skill-grid"><div class="profile-skill-group"><h4>พัฒนาเว็บ</h4><ul class="skill-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>jQuery</li><li>PHP</li></ul></div><div class="profile-skill-group"><h4>ฐานข้อมูลและสคริปต์</h4><ul class="skill-list"><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Python</li></ul></div><div class="profile-skill-group"><h4>วิเคราะห์ข้อมูลและรายงาน</h4><ul class="skill-list"><li>Dashboard</li><li>KPI</li><li>รายงาน Excel</li></ul></div><div class="profile-skill-group"><h4>เชื่อมต่อระบบและเผยแพร่</h4><ul class="skill-list"><li>LINE Messaging API</li><li>SMS</li><li>Omise</li><li>Git</li><li>GitHub Pages</li></ul></div><div class="profile-skill-group ai-card"><h4><span class="ai-title">AI Coding &amp; Workflow</span><span class="ai-badge">AI-NATIVE</span></h4><p class="ai-note">ใช้ AI Coding Agents เร่งรอบพัฒนา วางโครงสร้าง รีแฟกเตอร์ และตรวจจับบั๊กให้ส่งมอบงานได้ไวขึ้น</p><ul class="skill-list"><li>Codex</li><li>Antigravity</li><li>AI-Assisted Dev</li><li>Agentic Workflow</li></ul></div></div></div><div class="flex" style="gap:10px"><button class="contact-btn" onclick="copyContact()">คัดลอกอีเมลติดต่อ ⎘</button><button onclick="window.print()">พิมพ์โปรไฟล์ / บันทึก PDF ↓</button></div></div></section></div>
+<div class="profile-skills" aria-labelledby="profile-skills-title"><h3 id="profile-skills-title">ทักษะและเครื่องมือ</h3><div class="profile-skill-grid"><div class="profile-skill-group"><h4>พัฒนาเว็บ</h4><ul class="skill-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>jQuery</li><li>PHP</li></ul></div><div class="profile-skill-group"><h4>ฐานข้อมูลและสคริปต์</h4><ul class="skill-list"><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Python</li></ul></div><div class="profile-skill-group"><h4>วิเคราะห์ข้อมูลและรายงาน</h4><ul class="skill-list"><li>Dashboard</li><li>KPI</li><li>รายงาน Excel</li></ul></div><div class="profile-skill-group"><h4>เชื่อมต่อระบบ เซิร์ฟเวอร์ และเผยแพร่</h4><ul class="skill-list"><li>LINE Messaging API</li><li>SMS</li><li>Omise</li><li>Server Setup (PHP / Python)</li><li>Domain &amp; SSL</li><li>Git</li><li>GitHub Pages</li></ul></div><div class="profile-skill-group ai-card"><h4><span class="ai-title">AI Coding &amp; Workflow</span><span class="ai-badge">AI-NATIVE</span></h4><p class="ai-note">ใช้ AI Coding Agents เร่งรอบพัฒนา วางโครงสร้าง รีแฟกเตอร์ และตรวจจับบั๊กให้ส่งมอบงานได้ไวขึ้น</p><ul class="skill-list"><li>Codex</li><li>Antigravity</li><li>AI-Assisted Dev</li><li>Agentic Workflow</li></ul></div></div></div><div class="flex" style="gap:10px"><button class="contact-btn" onclick="copyContact()">คัดลอกอีเมลติดต่อ ⎘</button><button onclick="window.print()">พิมพ์โปรไฟล์ / บันทึก PDF ↓</button></div></div></section></div>
 <footer><b>Anan Dev</b><div class="flex" style="gap:14px"><button class="contact-btn" style="padding:7px 13px;font-size:13.5px" onclick="copyContact()">ติดต่อทางอีเมล ⎘</button><a href="https://github.com/appanandev-boop">github.com/appanandev-boop ↗</a><a class="back-top" href="#">กลับด้านบน ↑</a></div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <button id="mini" hidden>กลับเข้า Workspace ↑</button>
@@ -196,7 +209,7 @@ const $=id=>document.getElementById(id),desk=$('desk'),mini=$('mini'),query=$('q
 $('columns').innerHTML=[24,40,32,56,46,64].map((h,i)=>'<g transform="translate('+(232+i*27)+' '+(268-i*14)+')"><path fill="#53c5d6" fill-opacity=".85" d="M0 0v-'+h+'l10 -5.5v'+h+'Z"/><path fill="#2d6aa3" fill-opacity=".9" d="M0 0v-'+h+'l-10 -5.5v'+h+'Z"/><path fill="#b2ffec" d="M0 -'+h+'l10 -5.5 -10 -5.5 -10 5.5Z"/></g>').join('')
 const rotEl=$('stack-rotator')
 if(rotEl&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
- const stacks=['Web Apps · REST API','SQL · NoSQL · Python','Dashboard · Data Analytics','AI Workflow · Codex · Antigravity','LINE · Automation & More']
+ const stacks=['Web Apps · REST API','SQL · NoSQL · Python','Server · Domain & SSL','Dashboard · Data Analytics','AI Workflow · Codex · Antigravity']
  let ri=0
  setInterval(()=>{rotEl.classList.add('out');setTimeout(()=>{ri=(ri+1)%stacks.length;rotEl.textContent=stacks[ri];rotEl.classList.remove('out')},320)},2600)
 }
@@ -269,7 +282,7 @@ document.querySelectorAll('.profile-skill-group').forEach(card=>{
 if('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-preference)').matches){
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:.3,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:550,delay:Number(e.target.dataset.delay||0),easing:'ease-out',fill:'backwards'});reveal.unobserve(e.target)}}))
 document.querySelectorAll('article').forEach(el=>reveal.observe(el))
-document.querySelectorAll('.profile-skill-group').forEach((el,i)=>{el.dataset.delay=i*90;reveal.observe(el)})}
+document.querySelectorAll('.profile-skill-group,.pillar').forEach((el,i)=>{el.dataset.delay=(i%5)*80;reveal.observe(el)})}
 let room,booking,jobs,seats,idx,study,choice
 function reset(){room=0;booking=[1,3,6,10,14];jobs=[0,1,2];seats=[7,10,4];choice=[1,0,0,0,0,0]}reset()
 $('min').onclick=()=>{desk.close();mini.hidden=false}
