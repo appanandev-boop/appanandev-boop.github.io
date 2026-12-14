@@ -1,7 +1,14 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anan Dev — Healthcare Systems & Data</title>
-<meta name="description" content="ผลงานพัฒนาเว็บแอปและวิเคราะห์ข้อมูลโรงพยาบาลของ Anan Dev พร้อมเดโมแบบโต้ตอบ">
+<meta name="description" content="Anan Dev — เปลี่ยนงานหลังบ้านที่ซับซ้อนและ Pain Point หน้างานโรงพยาบาล ให้เป็นเว็บแอป ระบบ Automation และ Data Dashboard ที่วัดผลได้จริง">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://appanandev-boop.github.io/">
+<meta property="og:title" content="Anan Dev — Healthcare Systems & Data">
+<meta property="og:description" content="เปลี่ยนงานหลังบ้านที่ซับซ้อนและ Pain Point หน้างานโรงพยาบาล ให้เป็นระบบที่ลื่นไหล ครบตั้งแต่ Database, API, Automation ไปจนถึง Data Dashboard">
+<meta property="og:image" content="https://appanandev-boop.github.io/IT-Redacted/01-dashboard.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%2307111c'/%3E%3Cg transform='translate(2,4)'%3E%3Cpath fill='%2379efd1' d='M1 36L17 4H27L11 36ZM15 36L24 18L29 28L25 36Z'/%3E%3Cpath fill='%23fff' d='M29 7L44 36H33L24 17Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px;color-scheme:dark}body{margin:0;background:#07111c;color:#f2f7ff;font:15.5px/1.68 Manrope,'IBM Plex Sans Thai',Tahoma,sans-serif;--mint:#79efd1;--dim:#9eb2c6;--line:#1e3044;overflow-x:clip}a,button{color:inherit;cursor:pointer;text-decoration:none}button,input,select{font:inherit;border:0;border-radius:9px;padding:10px 15px;background:#152536;color:inherit}button,a{transition:.22s cubic-bezier(.22,1,.36,1)}button:hover,a:hover,.accent{color:var(--mint)}button:disabled{opacity:.52;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #68b9ff;outline-offset:2px}nav,section,footer,.hero{width:min(90%,1180px);margin:auto}.flex,nav,footer,.actions,.dock{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.spread,footer{justify-content:space-between}
@@ -79,7 +86,7 @@ article .text:hover{transform:translateX(4px)}
 .shots .timeline{height:4px;border-radius:6px;background:#24384c;overflow:hidden;margin:8px 0 16px}
 .shots .timeline span{display:block;height:100%;background:var(--mint);transform-origin:left;transition:transform .25s ease}
 .shots .stage:not(.zoom) img{object-fit:contain}
-.back-top{border:1px solid #34485c;border-radius:9px;padding:7px 13px}
+.back-top{border:1px solid #34485c;border-radius:9px;padding:7px 13px}.contact-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid #30495e;border-radius:9px;padding:9px 15px;background:#112436;color:#d6f5ec;font-size:14px;font-weight:600}.contact-btn:hover{border-color:var(--mint);background:#163348;color:var(--mint)}#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:40;padding:10px 18px;border-radius:999px;background:#133840;border:1px solid #79efd177;color:#c9fff0;font-size:13.5px;font-weight:600;box-shadow:0 12px 32px #00000077;transition:opacity .25s,transform .25s}#toast.show{opacity:1;transform:translate(-50%,0)}
 .skill-list{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 24px;padding:0;list-style:none}
 .skill-list li{background:#162e42;color:#a5f2de;padding:4px 10px;border-radius:7px}
 @media(max-width:720px){.search-tools{width:100%}.search-tools input{flex:1;min-width:100px}.shots .rail button{min-width:80px}.shots .stage img{height:clamp(155px,35vh,350px)}.shots .stage.zoom img{height:auto}.tools #project-count{margin-left:auto}}
@@ -117,6 +124,14 @@ article .text:hover{transform:translateX(4px)}
 .profile-skill-group li:hover{transform:translateY(-3px) scale(1.06);background:#1b4553;border-color:#79efd199;color:#e6fff8;box-shadow:0 4px 14px #79efd126;animation-play-state:paused}
 @keyframes dotPulse{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.25)}}
 @keyframes skillBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px);background:#1b384e}}
+.profile-skill-group.ai-card{grid-column:1/-1;background:linear-gradient(135deg,#102739 0%,#102033 55%,#122c3c 100%);border-color:#79efd155}
+.profile-skill-group.ai-card h4{justify-content:space-between}
+.ai-title{display:inline-flex;align-items:center;gap:8px}
+.ai-title::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:dotPulse 2.2s ease-in-out infinite}
+.profile-skill-group.ai-card h4::before{display:none}
+.ai-badge{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mint);background:#12383e;border:1px solid #79efd14d;padding:2px 9px;border-radius:999px}
+.ai-note{font-size:13px!important;color:#9eb5c9;margin:0 0 10px!important;line-height:1.55}
+.ai-card .skill-list li{background:#16394b;border-color:#79efd133;color:#d8fff5;font-weight:600}
 @media(max-width:460px){.profile-skill-grid{grid-template-columns:1fr}}
 </style></head>
 <body>
@@ -163,15 +178,16 @@ article .text:hover{transform:translateX(4px)}
 <section id="work"><h2>ผลงานที่คัดสรร</h2><p>เลือกดูวิธีแก้ปัญหาของแต่ละระบบ หรือทดลองใช้งานด้วยข้อมูลจำลอง</p>
 <div class="flex spread tools"><div class="filters" id="filters"></div><div class="search-tools"><span id="project-count" role="status"></span><input type="search" id="query" aria-label="ค้นหาผลงาน" placeholder="ค้นหาผลงาน เช่น OPD"><button id="clear-query" hidden>ล้าง</button></div></div><div id="grid"></div><p id="empty" hidden>ไม่พบผลงาน ลองเปลี่ยนคำค้นหรือหมวดหมู่</p></section>
 <div class="about profile"><section id="about" aria-labelledby="profile-title">
-<div class="profile-lead"><p class="profile-name">เกี่ยวกับผม <span>／</span> ANAN DEV</p><h2 id="profile-title">งานหลังบ้าน<br><em>ใช้ง่ายขึ้น</em></h2><p>ตั้งแต่ห้องประชุมไปถึงคิวหน้าแผนก ผมชอบเอางานที่ต้องไล่เปิดหลายหน้า มาทำให้เจ้าหน้าที่เห็นคำตอบได้ในหน้าจอเดียว</p></div>
-<div class="profile-body"><p>ผมทำเว็บแอปและรายงานสำหรับงานโรงพยาบาล งานที่ผมชอบคือคุยกับคนใช้ให้รู้ว่าติดตรงไหน แล้วลงมือทำตั้งแต่ฟอร์ม ฐานข้อมูล ไปจนถึงรายงานที่ใช้ตัดสินใจได้</p>
+<div class="profile-lead"><p class="profile-name">เกี่ยวกับผม <span>／</span> ANAN DEV</p><h2 id="profile-title">งานหลังบ้าน<br><em>ใช้ง่ายขึ้น</em></h2><p>ตั้งแต่ระบบจองห้องประชุมไปจนถึงคิวหน้าแผนก ผมโฟกัสที่การรวบงานที่ต้องไล่เปิดหลายหน้าจอ ให้จบได้ในคลิกเดียวและมองเห็นภาพรวมทันที</p></div>
+<div class="profile-body"><p>ผมออกแบบและพัฒนาระบบที่ใช้งานได้จริงในสภาพแวดล้อมโรงพยาบาล เริ่มตั้งแต่แกะคอขวดร่วมกับผู้ใช้งาน วางโครงสร้างฐานข้อมูลและ API ไปจนถึงสร้างหน้าจอและรายงานที่ช่วยให้ทีมตัดสินใจได้แม่นยำขึ้น</p>
 <div class="profile-links">
 <a href="#booking-gallery"><span><b>ทำให้งานประจำวันง่ายขึ้น</b><small>เช็กห้องว่างและเริ่มจองจากปฏิทิน</small></span><span aria-hidden="true">↗</span></a>
 <a href="#it-gallery"><span><b>ทำให้งานที่ค้างอยู่เห็นได้ชัด</b><small>ติดตามใบงานตั้งแต่รับเรื่องจนถึงสรุปผล</small></span><span aria-hidden="true">↗</span></a>
 <a href="#health-gallery"><span><b>ทำให้ข้อมูลพร้อมใช้หน้างาน</b><small>จัดรอบตรวจและดูความคืบหน้าการลงทะเบียน</small></span><span aria-hidden="true">↗</span></a>
 </div>
-<div class="profile-skills" aria-labelledby="profile-skills-title"><h3 id="profile-skills-title">ทักษะและเครื่องมือ</h3><div class="profile-skill-grid"><div class="profile-skill-group"><h4>พัฒนาเว็บ</h4><ul class="skill-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>jQuery</li><li>PHP</li></ul></div><div class="profile-skill-group"><h4>ฐานข้อมูลและสคริปต์</h4><ul class="skill-list"><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Python</li></ul></div><div class="profile-skill-group"><h4>วิเคราะห์ข้อมูลและรายงาน</h4><ul class="skill-list"><li>Dashboard</li><li>KPI</li><li>รายงาน Excel</li></ul></div><div class="profile-skill-group"><h4>เชื่อมต่อระบบและเผยแพร่</h4><ul class="skill-list"><li>LINE Messaging API</li><li>SMS</li><li>โอนิเสะ</li><li>Git</li><li>GitHub Pages</li></ul></div></div></div><button onclick="window.print()">พิมพ์โปรไฟล์ / บันทึก PDF ↓</button></div></section></div>
-<footer><b>Anan Dev</b><a href="https://github.com/appanandev-boop">github.com/appanandev-boop ↗</a><a class="back-top" href="#">กลับด้านบน ↑</a></footer>
+<div class="profile-skills" aria-labelledby="profile-skills-title"><h3 id="profile-skills-title">ทักษะและเครื่องมือ</h3><div class="profile-skill-grid"><div class="profile-skill-group"><h4>พัฒนาเว็บ</h4><ul class="skill-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>jQuery</li><li>PHP</li></ul></div><div class="profile-skill-group"><h4>ฐานข้อมูลและสคริปต์</h4><ul class="skill-list"><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Python</li></ul></div><div class="profile-skill-group"><h4>วิเคราะห์ข้อมูลและรายงาน</h4><ul class="skill-list"><li>Dashboard</li><li>KPI</li><li>รายงาน Excel</li></ul></div><div class="profile-skill-group"><h4>เชื่อมต่อระบบและเผยแพร่</h4><ul class="skill-list"><li>LINE Messaging API</li><li>SMS</li><li>Omise</li><li>Git</li><li>GitHub Pages</li></ul></div><div class="profile-skill-group ai-card"><h4><span class="ai-title">AI Coding &amp; Workflow</span><span class="ai-badge">AI-NATIVE</span></h4><p class="ai-note">ใช้ AI Coding Agents เร่งรอบพัฒนา วางโครงสร้าง รีแฟกเตอร์ และตรวจจับบั๊กให้ส่งมอบงานได้ไวขึ้น</p><ul class="skill-list"><li>Codex</li><li>Antigravity</li><li>AI-Assisted Dev</li><li>Agentic Workflow</li></ul></div></div></div><div class="flex" style="gap:10px"><button class="contact-btn" onclick="copyContact()">คัดลอกอีเมลติดต่อ ⎘</button><button onclick="window.print()">พิมพ์โปรไฟล์ / บันทึก PDF ↓</button></div></div></section></div>
+<footer><b>Anan Dev</b><div class="flex" style="gap:14px"><button class="contact-btn" style="padding:7px 13px;font-size:13.5px" onclick="copyContact()">ติดต่อทางอีเมล ⎘</button><a href="https://github.com/appanandev-boop">github.com/appanandev-boop ↗</a><a class="back-top" href="#">กลับด้านบน ↑</a></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
 <button id="mini" hidden>กลับเข้า Workspace ↑</button>
 <dialog id="desk" aria-labelledby="heading"><div class="bar flex spread"><b id="caption">Workspace</b><div class="flex"><button id="min" aria-label="ย่อหน้าต่าง">−</button><button id="max" aria-label="สลับขนาด">□</button><button aria-label="ปิด" onclick="desk.close()">×</button></div></div><div class="pane"><h2 id="heading"></h2><div id="bodyPanel"></div></div><div class="dock" id="dock"></div></dialog>
 <dialog id="cmd" aria-label="เมนูด่วน"><div class="cmd-head"><input id="cmd-input" placeholder="พิมพ์ชื่อระบบหรือคำสั่ง เช่น จองห้อง, OPD, พิมพ์ PDF..." autocomplete="off"><button style="padding:4px 9px;font-size:12px" onclick="cmd.close()">ESC</button></div><div class="cmd-list" id="cmd-list"></div></dialog>
@@ -180,7 +196,7 @@ const $=id=>document.getElementById(id),desk=$('desk'),mini=$('mini'),query=$('q
 $('columns').innerHTML=[24,40,32,56,46,64].map((h,i)=>'<g transform="translate('+(232+i*27)+' '+(268-i*14)+')"><path fill="#53c5d6" fill-opacity=".85" d="M0 0v-'+h+'l10 -5.5v'+h+'Z"/><path fill="#2d6aa3" fill-opacity=".9" d="M0 0v-'+h+'l-10 -5.5v'+h+'Z"/><path fill="#b2ffec" d="M0 -'+h+'l10 -5.5 -10 -5.5 -10 5.5Z"/></g>').join('')
 const rotEl=$('stack-rotator')
 if(rotEl&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
- const stacks=['Web Apps · REST API','SQL · NoSQL · Python','Dashboard · Data Analytics','LINE · Automation & More']
+ const stacks=['Web Apps · REST API','SQL · NoSQL · Python','Dashboard · Data Analytics','AI Workflow · Codex · Antigravity','LINE · Automation & More']
  let ri=0
  setInterval(()=>{rotEl.classList.add('out');setTimeout(()=>{ri=(ri+1)%stacks.length;rotEl.textContent=stacks[ri];rotEl.classList.remove('out')},320)},2600)
 }
@@ -550,6 +566,13 @@ if(location.hash==='#it-gallery')requestAnimationFrame(()=>{itCard.scrollIntoVie
 if(location.hash==='#health-gallery')requestAnimationFrame(()=>{healthCard.scrollIntoView();launch(4,true)})
 if(location.hash==='#document-gallery')requestAnimationFrame(()=>{documentCard.scrollIntoView();launch(6,true)})
 if(location.hash==='#debt-gallery')requestAnimationFrame(()=>{debtCard.scrollIntoView();launch(2,true)})
+const CONTACT_EMAIL='your.email@example.com'
+let toastTimer
+function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+function copyContact(){
+ if(navigator.clipboard)navigator.clipboard.writeText(CONTACT_EMAIL).then(()=>showToast('คัดลอกอีเมล '+CONTACT_EMAIL+' แล้ว ✓')).catch(()=>showToast('อีเมลติดต่อ: '+CONTACT_EMAIL))
+ else showToast('อีเมลติดต่อ: '+CONTACT_EMAIL)
+}
 const profileGalleries={'#booking-gallery':1,'#it-gallery':3,'#health-gallery':4}
 document.querySelector('.profile-links').addEventListener('click',event=>{
  const link=event.target.closest('a')
