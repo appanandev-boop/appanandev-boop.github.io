@@ -10,7 +10,7 @@ dialog{color:inherit;background:#0e1d2d;border:1px solid #354961;border-radius:1
 @media(max-width:720px){nav{height:70px;gap:15px;font-size:14px}.logo{font-size:18px;gap:6px}.logo svg{width:30px}nav .outline{padding:6px 9px}nav .aboutLink{display:none}.hero{display:flex;flex-direction:column;padding:44px 0 18px;align-items:start}h1{font-size:15vw}.art{width:min(95%,400px);align-self:center}.art svg{width:100%;margin:0}.actions{margin-top:24px;font-size:14px}.sky{background:#08121e}#grid{grid-template-columns:1fr;gap:34px}section{padding:38px 0}.tools input{width:100%}.filters button{padding:9px 13px}.about p{font-size:17px}.dock{padding:8px}.dock button{padding:6px 9px}.bar{padding:10px}.bar .flex{gap:5px}.bar b{font-size:14px}.preview{aspect-ratio:1.7}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{*{background:white!important;color:black!important}nav,.actions,.art,.preview,button,.tools,dialog,#work>p{display:none!important}.hero,section,.about section,footer{display:block;padding:10px 0;width:100%}h1,h2{font-size:30px}h3,.intro p,.about p{font-size:16px}body{font-size:13px}#grid{gap:5px}.meta{margin-top:8px}.skills{margin:6px 0}article[hidden]{display:block}}
-.shots{margin:14px 0 28px}.shots .stage{background:#071320;overflow:auto;border-radius:12px;touch-action:pan-y pinch-zoom}.stage img{width:100%;height:clamp(220px,43vh,440px);object-fit:contain;display:block;cursor:zoom-in}.stage.zoom{touch-action:auto}.stage.zoom img{width:auto;height:auto;min-width:100%;max-height:none;cursor:zoom-out}.shots .flex{gap:7px;margin:10px 0}.shots button{padding:7px 13px}.shots .rail{display:flex;gap:6px;margin:12px 0;overflow:auto}.rail button{white-space:nowrap;font-size:14px;flex:1}.rail button[aria-pressed=true]{color:#08121e;background:var(--mint)}.shots p{margin-bottom:8px}.shots h3{font-size:21px}:is(#room-booking,#it-projects) .preview img{width:94%;display:block;margin:auto;border-radius:9px;transition:transform .3s}:is(#room-booking,#it-projects) .preview:hover img{transform:scale(1.025)}:is(#room-booking,#it-projects) .preview span{position:absolute;bottom:4%;right:4%;padding:6px 14px;background:#0c223b;color:white;border-radius:9px;font-weight:600}#room-booking{scroll-margin-top:20px}
+.shots{margin:14px 0 28px}.shots .stage{background:#071320;overflow:auto;border-radius:12px;touch-action:pan-y pinch-zoom}.stage img{width:100%;height:clamp(220px,43vh,440px);object-fit:contain;display:block;cursor:zoom-in}.stage.zoom{touch-action:auto}.stage.zoom img{width:auto;height:auto;min-width:100%;max-height:none;cursor:zoom-out}.shots .flex{gap:7px;margin:10px 0}.shots button{padding:7px 13px}.shots .rail{display:flex;gap:6px;margin:12px 0;overflow:auto}.rail button{white-space:nowrap;font-size:14px;flex:1}.rail button[aria-pressed=true]{color:#08121e;background:var(--mint)}.shots p{margin-bottom:8px}.shots h3{font-size:21px}:is(#room-booking,#it-projects,#health-check) .preview img{width:94%;display:block;margin:auto;border-radius:9px;transition:transform .3s}:is(#room-booking,#it-projects,#health-check) .preview:hover img{transform:scale(1.025)}:is(#room-booking,#it-projects,#health-check) .preview span{position:absolute;bottom:4%;right:4%;padding:6px 14px;background:#0c223b;color:white;border-radius:9px;font-weight:600}#room-booking{scroll-margin-top:20px}
 </style></head>
 <body><div class="sky"><nav><a class="logo" href="#"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#79efd1" d="M1 36L17 4H27L11 36ZM15 36L24 18L29 28L25 36Z"/><path fill="#fff" d="M29 7L44 36H33L24 17Z"/></svg>Anan Dev</a><a href="#work">ผลงาน</a><a class="aboutLink" href="#about">เกี่ยวกับผม</a><a class="outline" href="https://github.com/appanandev-boop">GitHub ↗</a></nav>
 <div class="hero"><div class="intro"><div class="role">Web Developer & Data Analyst</div><h1>Anan Dev<span>.</span></h1>
@@ -95,7 +95,7 @@ if(i===4){pick(rounds);ctrl.append(document.createElement('br'));act('ลงท�
 if(i===5){pick(assets);out.textContent=equipment[k]}
 }
 desk.onkeydown=null
-if(details&&(i===1||i===3))mountGallery(panel,i)
+if(details&&(i===1||i===3||i===4))mountGallery(panel,i)
 if(!desk.open)desk.showModal()
 desk.scrollTop=0
 }
@@ -130,9 +130,65 @@ itCover.setAttribute('aria-label','เปิดแกลเลอรีแจ้
 itCover.style.background='#143452'
 itCover.innerHTML='<img alt="ภาพรวมงานของหัวหน้าแผนก" src="IT-Redacted/01-dashboard.png"><span>ดูวิธีใช้ · 8 ภาพ ↗</span>'
 itCover.onclick=()=>launch(3,true)
+const healthGallery=[
+  [
+    "01-menu",
+    "ภาพรวม",
+    "เปิดเมนูตรวจสุขภาพประจำปี",
+    "เลือกเมนูตามงานที่ต้องทำ เช่น ตั้งค่ารอบ ตรวจรายชื่อพนักงาน จัดรายการตรวจ หรือติดตามการลงทะเบียน"
+  ],
+  [
+    "02-rounds",
+    "รอบตรวจ",
+    "เลือกปีและรอบตรวจ",
+    "ดูช่วงเปิดและปิดลงทะเบียนกับสถานะของแต่ละรอบ กดเพิ่มรอบเพื่อสร้างรายการใหม่ หรือกดแก้ไขเพื่อปรับรอบเดิม"
+  ],
+  [
+    "03-slots",
+    "วันนัด",
+    "ตั้งวันนัดและจำนวนรับ",
+    "กำหนดวันนัด เคาน์เตอร์ เวลาเริ่ม เวลาสิ้นสุด และจำนวนรับ แล้วกดเพิ่ม ตรวจช่วงนัดในตารางและสถานะรอบก่อนเปิดใช้งาน"
+  ],
+  [
+    "04-roster",
+    "พนักงาน",
+    "จัดรายชื่อพนักงานในรอบ",
+    "เลือกรอบตรวจ ใช้ช่องค้นหาหรือตัวกรองสายงานและอายุงาน สลับไปที่แท็บทะเบียนพนักงานเมื่อต้องการเพิ่มผู้มีสิทธิ์เข้ารอบ"
+  ],
+  [
+    "05-tests",
+    "รายการตรวจ",
+    "จัดรายการตรวจสำหรับรอบ",
+    "เลือกรอบ สลับระหว่างรายการตรวจของรอบกับทะเบียนกลาง และใช้ตัวกรองประเภทหรือสถานะเพื่อค้นหารายการที่ต้องการแก้ไข"
+  ],
+  [
+    "06-eligibility",
+    "เงื่อนไข",
+    "กำหนดและทบทวนเงื่อนไขสิทธิ์",
+    "เลือกรอบแล้วเปิดเงื่อนไขรายการตรวจพิเศษเพื่อกำหนดตามเกณฑ์ขององค์กร ใช้แท็บตัวอย่างสิทธิ์เพื่อตรวจผลของกฎที่เปิดใช้งาน"
+  ],
+  [
+    "07-tracking",
+    "ติดตาม",
+    "ติดตามการลงทะเบียนและนัดตรวจ",
+    "เลือกรอบแล้วดูจำนวนผู้มีสิทธิ์ ผู้มีนัด และผู้รอดำเนินการ ค้นหาหรือกรองตามสายงาน และสลับระหว่างการ์ดกับตาราง"
+  ],
+  [
+    "08-reports",
+    "รายงาน",
+    "เลือกประเภทและส่งออกรายงาน",
+    "เลือกรอบและประเภทของรายงาน หน้าจอมีตัวเลือก Excel สำหรับสรุปการลงทะเบียน ยอดแยกหน่วยงาน และค่าใช้จ่าย รวมถึง PDF รายชื่อตามช่วงนัด ภาพนี้แสดงสถานะรอเติมเงื่อนไขรายงาน"
+  ]
+]
+const healthCard=$('grid').children[4],healthCover=healthCard.querySelector('.preview')
+healthCard.id='health-check'
+healthCover.setAttribute('aria-label','เปิดแกลเลอรีตรวจสุขภาพประจำปี 8 ภาพ')
+healthCover.style.background='#143452'
+healthCover.innerHTML='<img alt="เมนูจัดการตรวจสุขภาพประจำปี" src="Health-Redacted/01-menu.png"><span>ดูวิธีใช้ · 8 ภาพ ↗</span>'
+healthCover.onclick=()=>launch(4,true)
 function mountGallery(panel,project){
- const gallery=project===3?itGallery:bookingGallery
- const photoURL=i=>(project===3?'IT-Redacted/':'Room-Booking-Redacted/')+gallery[i][0]+'.png'
+ const gallery=project===4?healthGallery:project===3?itGallery:bookingGallery
+ const photoURL=i=>(project===4?'Health-Redacted/':project===3?'IT-Redacted/':'Room-Booking-Redacted/')+gallery[i][0]+'.png'
  const root=document.createElement('div')
  root.className='shots'
  root.innerHTML='<div class="rail"></div><div class="stage"><img tabindex="0" role="button" alt=""></div><div class="flex spread"><button aria-label="ภาพก่อนหน้า">←</button><b aria-live="polite"></b><button aria-label="ภาพถัดไป">→</button><button>ขยายภาพ</button></div><h3></h3><p></p><small>ภาพหน้าจอประกอบการใช้งาน · ปกปิดข้อมูลภายในแล้ว</small>'
@@ -162,4 +218,5 @@ function mountGallery(panel,project){
 if(location.hash==='#room-booking')requestAnimationFrame(()=>bookingCard.scrollIntoView())
 if(location.hash==='#booking-gallery')requestAnimationFrame(()=>{bookingCard.scrollIntoView();launch(1,true)})
 if(location.hash==='#it-gallery')requestAnimationFrame(()=>{itCard.scrollIntoView();launch(3,true)})
+if(location.hash==='#health-gallery')requestAnimationFrame(()=>{healthCard.scrollIntoView();launch(4,true)})
 </script></body></html>
