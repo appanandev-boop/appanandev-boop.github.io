@@ -1,4 +1,53 @@
 <!doctype html>
+<!--
+================================================================================
+  AI AGENT MAINTENANCE GUIDE — READ THIS FIRST BEFORE EDITING index.html
+================================================================================
+  Owner      : Anan Dev (https://appanandev-boop.github.io/)
+  Stack      : Single-file static HTML + CSS + Vanilla JS (zero build step)
+  Bilingual  : TH (default in HTML) / EN (driven by i18nEN + appsEN + data-i18n)
+
+  HOW TO ADD A NEW PROJECT / PROGRAM (MUST KEEP ALL 3 ARRAYS INDEX-ALIGNED):
+  1. [AI-ANCHOR: PROJECTS_TH] -> Append a new project array entry to `const apps = [...]`
+     Schema: [
+       0: Thai Title,
+       1: Short Badge (e.g. 'OPD', 'HR'),
+       2: Subtitle Tag (English),
+       3: Category — MUST be exact string 'เว็บแอป' OR 'งานข้อมูล',
+       4: Card Preview BG Hex (e.g. '#8bc8cf'),
+       5: Accent Hex (e.g. '#087d81'),
+       6: Short 1-line Description (TH),
+       7: Case Study Problem (TH),
+       8: Case Study Solution (TH),
+       9: Preview KPI string ('Label1|Val1|Label2|Val2|Label3|Val3'),
+      10: Mock preview type ('chart'|'slots'|'tickets'|'bars'|'table'|'cards'|'docs')
+     ]
+  2. [AI-ANCHOR: CASE_DETAILS] -> Append matching index object to `const caseDetails = [...]`
+     Schema: { stack: ['PHP','SQL','LINE Messaging API'], impact: 'Thai impact summary' }
+     Note: Keep `stack` labels aligned with Skills cards so skill-to-project filtering works.
+  3. [AI-ANCHOR: PROJECTS_EN] -> Append matching index object to `const appsEN = [...]`
+     Schema: { name: 'EN Title', desc: '...', problem: '...', solution: '...', impact: '...' }
+  4. [AI-ANCHOR: HERO_STATS] -> Update project count text ('7 ระบบ' & i18nEN.stat2Val '7 Systems')
+     to match the new total number of systems.
+  5. (Optional Screenshots) -> Place redacted PNGs in a folder beside index.html
+     (e.g. `MyApp-Redacted/01-home.png`) and attach a gallery following the
+     `Room-Booking-Redacted` / `mountGallery()` pattern in the main script block.
+
+  OTHER QUICK EDIT ANCHORS IN THIS FILE:
+  - [AI-ANCHOR: HERO_STATS]          : Top 3 summary metrics (8+ Years | N Systems | Full-Stack+)
+  - [AI-ANCHOR: WORKFLOW_5_LAYERS]   : Right-side 5-layer End-to-End workflow visual
+  - [AI-ANCHOR: SKILLS_GRID]         : Skills & Tools cards (About section)
+  - [AI-ANCHOR: EXPERIENCE_TIMELINE] : Career history timeline
+  - [AI-ANCHOR: CONTACT_CARD]        : Email, LINE ID, GitHub contact links
+  - [AI-ANCHOR: I18N_EN]             : All English UI translations (matches data-i18n keys)
+
+  SAFETY RULES FOR AI EDITORS:
+  - Keep `apps.length === caseDetails.length === appsEN.length`.
+  - Keep every `data-i18n` / `data-i18n-html` key present in `i18nEN`.
+  - Do NOT break `@media print` (Executive A4 PDF) or `@media(max-width:820px/640px)`.
+  - Always verify JS syntax (`node --check`) before handing back the file.
+================================================================================
+-->
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anan Dev — Healthcare Systems & Data</title>
 <meta name="description" content="Anan Dev — เปลี่ยนงานหลังบ้านที่ซับซ้อนและ Pain Point หน้างานโรงพยาบาล ให้เป็นเว็บแอป ระบบ Automation และ Data Dashboard ที่วัดผลได้จริง">
@@ -16,6 +65,9 @@
 /* Sleek Top Navigation */
 .nav-wrap{position:sticky;top:0;z-index:20;background:#07111cc8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #ffffff0d}
 nav{height:70px;gap:28px;font-size:14px;font-weight:500}nav a:not(.logo){color:#b2c5d8}nav a:hover{color:#fff}.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:18px;font-weight:700;letter-spacing:-.02em}.logo svg{width:28px}.outline{border:1px solid #30455a;border-radius:9px;padding:7px 14px;font-size:13.5px;background:#0c1a2980}.outline:hover{border-color:#79efd177;background:#12273a}.cmd-btn{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;font-size:12.5px;color:#9eb2c6;background:#0d1c2c;border:1px solid #283c50;border-radius:8px}.cmd-btn:hover{border-color:#79efd188;color:#e6fff8}.cmd-btn kbd{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:2px 5px;border-radius:4px;background:#172b3f;color:#79efd1;border:1px solid #2e4860}
+.lang-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8fa8be;background:#0d1c2c;border:1px solid #283c50;border-radius:8px;letter-spacing:.04em}
+.lang-btn:hover{border-color:#79efd188;color:#fff}
+.lang-btn span.on{color:var(--mint)}
 
 /* Sleek Modern Hero */
 .sky{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 72% 38%,#12375055,transparent 65%),radial-gradient(640px 440px at 18% 18%,#0f3b3a38,transparent 60%),#07111c}
@@ -34,16 +86,65 @@ p{color:var(--dim)}
 .primary,button.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:11px 20px;border-radius:10px;background:var(--mint);color:#06201d;font-weight:700;font-size:14.5px;box-shadow:0 8px 24px #79efd126}
 .primary:hover{background:#a9fce6;transform:translateY(-2px);box-shadow:0 12px 28px #79efd13d}
 .actions .outline{padding:11px 18px;font-size:14.5px;font-weight:500}
-.hero-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid #ffffff12}
-.hero-stats div{display:flex;flex-direction:column;gap:2px}
-.hero-stats strong{font-size:19px;font-weight:700;color:#f0f7ff;letter-spacing:-.02em}
-.hero-stats span{font-size:12.5px;color:#7f96ac}.hero-stats strong em{font-style:normal;color:var(--mint)}.stack-rotator{display:inline-block;min-width:168px;transition:opacity .32s ease,transform .32s ease}.stack-rotator.out{opacity:0;transform:translateY(-4px)}
+.hero-stats{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,.95fr) minmax(0,1.25fr);gap:16px;margin-top:32px;padding-top:20px;border-top:1px solid #ffffff12}
+.hero-stats div{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0}
+.hero-stats div:not(:first-child){padding-left:16px;border-left:1px solid #ffffff12}
+.hero-stats strong{font-size:19px;font-weight:700;color:#f0f7ff;letter-spacing:-.02em;line-height:1.2}
+.hero-stats span{font-size:12.2px;color:#8aa1b8;line-height:1.35}.hero-stats strong em{font-style:normal;color:var(--mint)}.stack-rotator{display:inline-block;min-width:0;transition:opacity .32s ease,transform .32s ease}.stack-rotator.out{opacity:0;transform:translateY(-4px)}
 
-/* Sleek Isometric Artwork */
-.art{position:relative;pointer-events:none;display:flex;justify-content:center;align-items:center}
-.art::before{content:"";position:absolute;width:78%;height:78%;border-radius:50%;background:radial-gradient(circle,#4ddcc924 0%,#3a86ff12 45%,transparent 72%);filter:blur(26px);z-index:0}
-.art svg{position:relative;z-index:1;width:100%;max-width:500px;display:block;overflow:visible}
-.float{animation:float 6.5s ease-in-out infinite}.pulse{stroke-dasharray:42 520;animation:signal 4.2s infinite linear}@keyframes signal{to{stroke-dashoffset:-562}}@keyframes float{50%{transform:translateY(-9px)}}
+/* End-to-End Layered Workflow Visual (Premium Interactive Edition) */
+.art{position:relative;display:flex;justify-content:center;align-items:center;perspective:1100px}
+.art::before{content:"";position:absolute;width:92%;height:92%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4ddcc92e 0%,#3a86ff1a 46%,transparent 72%);filter:blur(36px);z-index:0;pointer-events:none;animation:auraDrift 8s ease-in-out infinite alternate}
+.wf-shell{position:relative;z-index:1;width:100%;max-width:504px;padding:1.5px;border-radius:20px;overflow:hidden;box-shadow:0 28px 64px #00000066,0 0 40px #79efd112;transition:transform .28s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;will-change:transform}
+.wf-shell::before{content:"";position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0deg,#79efd1bb 48deg,#60a5faaa 92deg,transparent 145deg,transparent 240deg,#79efd155 290deg,transparent 360deg);animation:wfSpin 7s linear infinite;pointer-events:none}
+.wf-stage{position:relative;z-index:1;width:100%;padding:18px 18px 15px;border-radius:18.5px;background:radial-gradient(280px circle at var(--wx,70%) var(--wy,25%),#79efd116,transparent 65%),linear-gradient(160deg,#0c1e30f7,#071320fc);overflow:hidden;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.wf-stage::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#79efd1aa,#60a5fa88,transparent);pointer-events:none}
+.wf-stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#79efd112 1px,transparent 1px);background-size:20px 20px;mask-image:radial-gradient(ellipse 85% 75% at 85% 15%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 85% 75% at 85% 15%,#000 10%,transparent 75%);pointer-events:none}
+.wf-head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:13px;margin-bottom:13px;border-bottom:1px solid #ffffff12}
+.wf-head-l{display:inline-flex;align-items:center;gap:8px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;color:#b8d4ea;text-transform:uppercase}
+.wf-head-l i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:dotPulse 2s ease-in-out infinite}
+.wf-pill{display:inline-flex;align-items:center;gap:6px;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#10353b,#0e293d);color:var(--mint);border:1px solid #79efd155;box-shadow:0 0 16px #79efd11f}
+.wf-list{position:relative;z-index:1;display:flex;flex-direction:column;gap:9px;padding-left:26px}
+.wf-rail{position:absolute;left:8px;top:16px;bottom:16px;width:2px;border-radius:999px;background:#193046;overflow:visible}
+.wf-rail-fill{position:absolute;left:0;top:0;width:100%;height:0%;border-radius:999px;background:linear-gradient(180deg,#60a5fa,#79efd1);box-shadow:0 0 12px #79efd1aa;transition:height .55s cubic-bezier(.22,1,.36,1)}
+.wf-rail-fill::after{content:"";position:absolute;left:50%;bottom:-3px;width:6px;height:6px;border-radius:50%;transform:translateX(-50%);background:#ffffff;box-shadow:0 0 12px 3px #79efd1}
+.wf-layer{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:11px;padding:10px 12px;border-radius:13px;background:linear-gradient(145deg,#0f2336cc,#091726e6);border:1px solid #1e364c;box-shadow:0 6px 18px #0000002b,inset 0 1px 0 #ffffff0a;cursor:pointer;overflow:hidden;transition:transform .32s cubic-bezier(.22,1,.36,1),border-color .32s ease,background .32s ease,box-shadow .32s ease}
+.wf-layer .wf-shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#79efd11c 48%,#ffffff18 52%,transparent 75%);transform:translateX(-120%);pointer-events:none}
+.wf-layer.is-active .wf-shine{animation:wfShine 1.15s cubic-bezier(.22,1,.36,1) forwards}
+.wf-layer.is-done{border-color:#26465e;background:linear-gradient(145deg,#10273bd9,#0a1a2be8)}
+.wf-layer.is-active,.wf-layer:hover{transform:translateX(6px) scale(1.012);border-color:#79efd199;background:linear-gradient(145deg,#133046f0,#0b2033f7);box-shadow:0 12px 28px #00000048,0 0 22px #79efd11a,inset 0 1px 0 #79efd133}
+.wf-dot{position:absolute;left:-23px;top:50%;width:12px;height:12px;border-radius:50%;transform:translateY(-50%);background:#091726;border:2px solid #2b4a66;z-index:2;transition:all .3s ease}
+.wf-dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--mint);opacity:0;transform:scale(.6);pointer-events:none}
+.wf-layer.is-done .wf-dot{border-color:#60a5fa;background:#1a3d5c}
+.wf-layer.is-active .wf-dot,.wf-layer:hover .wf-dot{border-color:#ffffff;background:var(--mint);box-shadow:0 0 14px var(--mint)}
+.wf-layer.is-active .wf-dot::after{animation:wfRadar 1.8s ease-out infinite}
+.wf-conn{position:absolute;left:-11px;top:50%;width:11px;height:1.5px;background:#243f58;transition:background .3s ease}
+.wf-layer.is-active .wf-conn,.wf-layer:hover .wf-conn{background:linear-gradient(90deg,var(--mint),#79efd133)}
+.wf-icon{position:relative;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#10263b,#0a1a2b);border:1px solid #27445e;color:#8cc8ff;flex:none;transition:all .3s ease}
+.wf-icon svg{width:17px;height:17px}
+.wf-icon b{position:absolute;right:-4px;bottom:-4px;font:700 8.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:2px 4px;border-radius:5px;background:#091827;border:1px solid #2b4a66;color:#9cc3df}
+.wf-layer.is-active .wf-icon,.wf-layer:hover .wf-icon{background:linear-gradient(145deg,#133d42,#0d2a38);border-color:#79efd188;color:var(--mint);box-shadow:0 0 16px #79efd126}
+.wf-layer.is-active .wf-icon b,.wf-layer:hover .wf-icon b{background:var(--mint);border-color:var(--mint);color:#05211d}
+.wf-body{min-width:0}
+.wf-body strong{display:block;font-size:13.5px;font-weight:700;color:#eef6ff;line-height:1.3;letter-spacing:-.01em;transition:color .25s ease}
+.wf-layer.is-active .wf-body strong{color:#ffffff}
+.wf-body span{display:block;font-size:11.5px;color:#8ba5bd;line-height:1.4;margin-top:2px;transition:color .25s ease}
+.wf-layer.is-active .wf-body span{color:#b7d4e8}
+.wf-tag{font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:4px 8px;border-radius:7px;background:#0a1929;border:1px solid #223b52;color:#93b6d0;white-space:nowrap;transition:all .28s ease}
+.wf-layer.is-active .wf-tag,.wf-layer:hover .wf-tag{background:#10363b;border-color:#79efd166;color:var(--mint);box-shadow:0 0 12px #79efd11c}
+.wf-progress{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.wf-progress i{height:3px;border-radius:999px;background:#172b3e;overflow:hidden;position:relative;transition:background .3s ease}
+.wf-progress i.done{background:#3b82f688}
+.wf-progress i.active{background:linear-gradient(90deg,#60a5fa,var(--mint));box-shadow:0 0 10px #79efd1aa}
+.wf-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff10;font-size:11px;color:#839eb6}
+.wf-status{display:inline-flex;align-items:center;gap:7px;font:600 11px/1.2 Manrope,'IBM Plex Sans Thai',sans-serif;color:#cde4f5}
+.wf-status i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint);animation:dotPulse 1.6s ease-in-out infinite}
+.wf-foot-chips{display:flex;gap:5px;flex-wrap:wrap}
+.wf-foot-chips span{font:600 9.8px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:3.5px 7px;border-radius:6px;background:#091725;border:1px solid #1d3348;color:#9ab7d0}
+@keyframes wfSpin{to{transform:rotate(360deg)}}
+@keyframes auraDrift{0%{transform:translate(-10px,-6px) scale(.96)}100%{transform:translate(10px,8px) scale(1.05)}}
+@keyframes wfShine{0%{transform:translateX(-120%)}100%{transform:translateX(130%)}}
+@keyframes wfRadar{0%{opacity:.85;transform:scale(.75)}100%{opacity:0;transform:scale(2.1)}}
 
 section{padding:56px 0 80px}h2{font-size:clamp(28px,3vw,42px);letter-spacing:-.03em;line-height:1.3;font-weight:700}#work{border-top:1px solid var(--line)}#work p{margin-top:6px}.tools{margin:26px 0 24px}.filters{display:flex;gap:5px}.filters button,.dock button{background:none;color:#9eb2c6;font-size:14px}.filters button[aria-pressed=true],.dock button[aria-pressed=true]{background:#14363c;color:var(--mint)}input{background:#0c1a29;border:1px solid #2b3e52;width:245px;font-size:14px}input::placeholder{color:#8197ac}#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 26px}.preview{display:block;position:relative;width:100%;padding:0;overflow:hidden;border-radius:14px;aspect-ratio:1.88;background:var(--bg);container-type:inline-size}.screen{position:absolute;top:12%;left:6%;width:88%;height:100%;background:#f4f7fb;color:#17283d;border-radius:1.7cqw;overflow:hidden;text-align:left;font-size:2.25cqw;transition:transform .45s}.preview:hover .screen{transform:translateY(-3%) scale(1.035)}.screen header{display:flex;align-items:center;gap:2%;padding:2% 5%;background:white;font-weight:800}.screen header i{background:var(--c);width:2.3cqw;height:2.3cqw;border-radius:30%}.screen header small{margin-left:auto;color:#62748d}.mock{padding:4% 5%}.stats{display:flex;gap:3%;margin-bottom:4%}.stats span{background:white;border-radius:1cqw;flex:1;padding:2% 3%;font-size:2.2cqw;color:#536580}.stats b{display:block;font-size:3.5cqw;color:#152840}.plot{background:white;border-radius:1cqw;padding:3%}.plot svg{display:block;width:100%}.slot{display:grid;grid-template-columns:repeat(5,1fr);gap:1cqw}.slot span,.ticket{background:#eef3fa;padding:1cqw;border-radius:.7cqw;text-align:center;font-size:2.2cqw}.slot .on,.ticket b{background:var(--c);color:white}.ticket{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8cqw;padding:.65cqw 2cqw}.ticket b{padding:.3cqw 1cqw;border-radius:.5cqw}.meta{margin:20px 0 6px;color:var(--mint);font-weight:600;font-size:14px}article h3{margin-top:16px}h3{font-size:clamp(20px,1.75vw,25px);font-weight:700;letter-spacing:-.02em}article button.text{background:none;padding:10px 0 0;margin-right:20px;font-weight:600;font-size:14.5px}.about{background:#0e1d2c}.about section{display:grid;grid-template-columns:1fr 1.55fr;padding:74px 0;gap:26px}.about p{font-size:17px}.skills{margin:20px 0 26px;color:var(--mint)}footer{padding:32px 0;color:#9eb2c6;font-size:14.5px}
 dialog{color:inherit;background:#0d1b2a;border:1px solid #2e4359;border-radius:16px;padding:0;width:min(880px,95vw);max-width:none;max-height:94dvh;box-shadow:0 24px 64px #00000088}dialog::backdrop{background:#030a14d9;backdrop-filter:blur(8px)}dialog[open]{animation:open .22s ease-out}@keyframes open{from{opacity:0;transform:translateY(12px) scale(.98)}}.bar,.dock{padding:13px 20px;background:#122336}.bar button{padding:4px 11px;font-size:18px}.dock{gap:4px;justify-content:center}.dock button{padding:7px 12px;font-size:14px}.pane{padding:clamp(18px,4vw,38px)}.pane h2{font-size:26px}.pane p{margin:8px 0 20px}.pane h3{font-size:17px;color:var(--mint)}.pane small{color:#9eb2c6}output{display:block;background:#14353b;color:#96f5dd;padding:16px;margin:20px 0;border-radius:11px;font-weight:600;font-size:17px}.controls button,.controls select{margin:6px 6px 0 0}.controls button[aria-pressed=true]{background:#254b6d}.bars{display:flex;align-items:end;gap:3%;height:148px;margin-top:18px}.bars b{flex:1;text-align:center;background:#2a4d62;border-radius:6px 6px 0 0;font-size:13px}.bars b.hot{background:var(--mint);color:#102834}dialog.big{width:98vw;height:94dvh}.big .pane{max-width:980px;margin:auto}#mini{position:fixed;right:18px;bottom:18px;z-index:15;background:#79efd1;color:#09262a;font-weight:700;box-shadow:0 10px 28px #00000066}
@@ -51,7 +152,7 @@ dialog{color:inherit;background:#0d1b2a;border:1px solid #2e4359;border-radius:1
 /* Command Palette */
 #cmd{width:min(540px,92vw);overflow:hidden}#cmd .cmd-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #24384d;background:#102133}#cmd input{width:100%;background:none;border:0;padding:4px 0;font-size:15px;color:#f2f7ff}#cmd input:focus{outline:none}#cmd .cmd-list{max-height:52vh;overflow:auto;padding:8px}#cmd .cmd-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:9px;background:none;text-align:left;font-size:14px;color:#d6e4f2}#cmd .cmd-item:hover,#cmd .cmd-item:focus-visible{background:#183247;color:#79efd1}#cmd .cmd-item small{color:#7f97ae;font-size:12px}
 
-@media(max-width:850px){nav{gap:16px}.hero{grid-template-columns:1fr;gap:32px;padding:38px 0 54px}.art svg{max-width:400px}.about section{grid-template-columns:1fr}}
+@media(max-width:850px){nav{gap:16px}.hero{grid-template-columns:1fr;gap:32px;padding:38px 0 54px}.wf-shell{max-width:520px}.about section{grid-template-columns:1fr}}
 @media(max-width:720px){nav{height:64px;gap:12px;font-size:13.5px}.logo{font-size:17px;gap:7px}.logo svg{width:24px}nav .outline{padding:6px 10px}nav .aboutLink,.cmd-btn{display:none}h1{font-size:clamp(38px,11.5vw,52px)}.hero-stats{gap:20px;margin-top:26px}.actions{margin-top:22px}#grid{grid-template-columns:1fr;gap:34px}section{padding:38px 0}.tools input{width:100%}.filters button{padding:8px 12px}.about p{font-size:16px}.dock{padding:8px}.dock button{padding:6px 9px}.bar{padding:10px}.bar .flex{gap:5px}.bar b{font-size:14px}.preview{aspect-ratio:1.7}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .print-contact{display:none}
@@ -265,100 +366,270 @@ article .text:hover{transform:translateX(4px)}
 .ai-note{font-size:13px!important;color:#9eb5c9;margin:0 0 10px!important;line-height:1.55}
 .ai-card .skill-list li{background:#16394b;border-color:#79efd133;color:#d8fff5;font-weight:600}
 @media(max-width:460px){.profile-skill-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.wf-stage{padding:14px 13px}.wf-list{padding-left:22px}.wf-layer{grid-template-columns:34px minmax(0,1fr);gap:9px;padding:9px 10px}.wf-tag{display:none}.wf-icon{width:34px;height:34px}.wf-icon svg{width:15px;height:15px}.wf-body span{white-space:normal}.wf-foot-chips{display:none}}
+
+/* === 100% Mobile Responsive & 60fps Fluid Animation System === */
+html,body{max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active,a.primary:active,a.outline:active,.contact-btn:active{transform:scale(.97)}
+
+/* Top Reading Progress Bar (GPU scaleX) */
+#scroll-bar{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:80;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#60a5fa,#79efd1,#a7fff0);box-shadow:0 0 12px #79efd199;pointer-events:none;will-change:transform}
+
+/* Mobile Hamburger & Glass Drawer */
+.mob-btn{display:none;width:40px;height:40px;padding:0;border-radius:10px;background:#0e1f30;border:1px solid #2b445b;align-items:center;justify-content:center;flex-direction:column;gap:4.5px;flex:none}
+.mob-btn i{display:block;width:18px;height:2px;border-radius:2px;background:#dcebf7;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .2s ease,background .2s ease}
+.mob-btn[aria-expanded=true]{border-color:#79efd188;background:#122c3c}
+.mob-btn[aria-expanded=true] i:nth-child(1){transform:translateY(6.5px) rotate(45deg);background:var(--mint)}
+.mob-btn[aria-expanded=true] i:nth-child(2){opacity:0;transform:scaleX(0)}
+.mob-btn[aria-expanded=true] i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);background:var(--mint)}
+.mob-drawer{position:fixed;top:64px;left:0;right:0;z-index:55;padding:12px 5% 18px;background:#071320f2;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid #243d54;box-shadow:0 24px 48px #00000077;display:grid;gap:8px;opacity:0;visibility:hidden;transform:translate3d(0,-12px,0);transition:opacity .26s ease,transform .28s cubic-bezier(.22,1,.36,1),visibility .26s}
+.mob-drawer.open{opacity:1;visibility:visible;transform:translate3d(0,0,0)}
+.mob-drawer a,.mob-drawer button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:10px 14px;border-radius:11px;background:#0d1f31cc;border:1px solid #1f364c;color:#e6f2ff;font-size:15px;font-weight:600;text-align:left}
+.mob-drawer a:active,.mob-drawer button:active{border-color:#79efd188;background:#123042;color:var(--mint)}
+.mob-drawer .mob-gh{background:linear-gradient(135deg,#10353a,#0d2538);border-color:#79efd155;color:var(--mint)}
+.mob-backdrop{position:fixed;inset:0;z-index:50;background:#030a1499;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
+.mob-backdrop.open{opacity:1;visibility:visible}
+
+/* Back-to-Top Floating Button */
+#to-top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:#0d2134e6;border:1px solid #2e4d66;color:#d6ecff;box-shadow:0 10px 28px #00000055;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transform:translate3d(0,14px,0) scale(.92);transition:opacity .28s ease,transform .28s cubic-bezier(.22,1,.36,1),visibility .28s,border-color .22s ease,color .22s ease}
+#to-top.show{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1)}
+#to-top:hover{border-color:#79efd199;color:var(--mint);transform:translate3d(0,-2px,0)}
+#to-top svg{width:18px;height:18px}
+
+/* Instant Hero Entrance Cascade (60fps GPU) */
+@keyframes heroRise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.intro .status-pill{animation:heroRise .55s cubic-bezier(.22,1,.36,1) .04s both}
+.intro h1{animation:heroRise .62s cubic-bezier(.22,1,.36,1) .11s both}
+.intro p{animation:heroRise .62s cubic-bezier(.22,1,.36,1) .19s both}
+.intro .actions{animation:heroRise .62s cubic-bezier(.22,1,.36,1) .26s both}
+.intro .hero-stats{animation:heroRise .62s cubic-bezier(.22,1,.36,1) .33s both}
+.art .wf-shell{animation:heroRise .72s cubic-bezier(.22,1,.36,1) .20s both}
+
+/* Silky GPU Scroll Reveal */
+.sr-item{opacity:0;transform:translate3d(0,22px,0);transition:opacity .62s cubic-bezier(.22,1,.36,1),transform .62s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}
+.sr-item.sr-in{opacity:1;transform:translate3d(0,0,0);will-change:auto}
+
+/* Comprehensive Mobile & Tablet Breakpoints */
+@media(max-width:820px){
+ nav{height:64px;gap:10px}
+ nav > a:not(.logo),nav .cmd-btn{display:none!important}
+ .mob-btn{display:inline-flex}
+ .lang-btn{margin-left:auto;padding:7px 11px;min-height:38px}
+ .hero{padding:28px 0 46px;gap:28px}
+ .art::before{filter:blur(22px)}
+ .wf-shell{box-shadow:0 18px 38px #00000055}
+ .wf-stage{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .exp-head{flex-direction:column;align-items:flex-start;gap:6px}
+ .contact-card{padding:22px 18px;gap:18px}
+}
+@media(max-width:640px){
+ nav,section,footer,.hero,.contact-wrap{width:min(92%,1180px)}
+ body{font-size:15px}
+ .status-pill{font-size:12px;padding:5px 11px;margin-bottom:14px}
+ h1{font-size:clamp(34px,10.2vw,46px);line-height:1.09;margin-bottom:14px}
+ .intro p{font-size:15px;line-height:1.74}
+ .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;width:100%}
+ .actions .primary,.actions .outline{width:100%;min-height:46px;padding:11px 12px;font-size:14px;justify-content:center;text-align:center}
+ .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px;padding-top:18px}
+ .hero-stats div:not(:first-child){padding-left:10px}
+ .hero-stats strong{font-size:16px}
+ .hero-stats span{font-size:11.5px;line-height:1.35}
+ .stack-rotator{min-width:0;display:inline}
+ .privacy-pill{font-size:12px;padding:6px 11px}
+ .tools{gap:10px;margin:18px 0 20px}
+ .filters{width:100%;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+ .filters::-webkit-scrollbar{display:none}
+ .filters button{white-space:nowrap;min-height:38px;padding:7px 13px;font-size:13.5px;flex:none}
+ .search-tools{width:100%;gap:8px}
+ input,select{font-size:16px!important;min-height:42px}
+ #grid{gap:28px}
+ .card-head,.card-actions{gap:8px}
+ button.text{min-height:38px;padding:6px 10px}
+ .pillars{margin-top:20px;gap:10px}
+ .pillar{padding:12px 14px}
+ .exp-section{padding:42px 0 56px}
+ .timeline-list{padding-left:20px}
+ .exp-item{padding:16px 15px}
+ .exp-top{flex-direction:column;align-items:flex-start;gap:6px}
+ .exp-role{flex-wrap:wrap;gap:8px}
+ .exp-role h3{font-size:18px}
+ .exp-period{font-size:12px}
+ .exp-pipe{gap:6px}
+ .exp-pipe span{font-size:11px;padding:4px 8px}
+ .contact-wrap{margin-top:34px}
+ .contact-actions{display:grid;grid-template-columns:1fr;gap:9px;width:100%}
+ .contact-btn{width:100%;min-height:46px;justify-content:center}
+ footer{flex-direction:column;align-items:center;text-align:center;gap:10px;padding:24px 0 calc(28px + env(safe-area-inset-bottom,0px))}
+ dialog{width:min(96vw,880px);max-height:90dvh;border-radius:14px}
+ #cmd{width:min(94vw,540px)}
+ .dock{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;justify-content:flex-start}
+ .dock::-webkit-scrollbar{display:none}
+ .dock button{white-space:nowrap;flex:none;min-height:36px}
+ .bar{flex-wrap:wrap;gap:8px}
+ #to-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:42px;height:42px}
+}
+@media(max-width:380px){
+ .actions{grid-template-columns:1fr}
+ .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .hero-stats strong{font-size:14.5px}
+}
+@media(hover:none) and (pointer:coarse){
+ .wf-layer:hover{transform:none}
+ .wf-layer.is-active{transform:translateX(4px)}
+}
+@media print{
+ #scroll-bar,.mob-btn,.mob-drawer,.mob-backdrop,#to-top{display:none!important}
+ .sr-item{opacity:1!important;transform:none!important}
+}
+
+
+/* Currently Exploring / Learning Card */
+.learn-card{grid-column:1/-1;background:linear-gradient(135deg,#102136 0%,#0d1b2d 55%,#17243b 100%);border:1px dashed #60a5fa66}
+.learn-card:hover{border-color:#7dd3fc99}
+.profile-skill-group.learn-card h4{justify-content:space-between}
+.profile-skill-group.learn-card h4::before{display:none}
+.learn-title{display:inline-flex;align-items:center;gap:8px;color:#e8f4ff}
+.learn-title::before{content:"";width:7px;height:7px;border-radius:50%;background:#60a5fa;box-shadow:0 0 10px #60a5fa;animation:dotPulse 2.4s ease-in-out infinite}
+.learn-badge{font-size:11px;font-weight:700;letter-spacing:.06em;color:#7dd3fc;background:#132a46;border:1px solid #60a5fa55;padding:2px 9px;border-radius:999px}
+.learn-note{margin:0 0 12px!important;font-size:13px!important;line-height:1.55;color:#93aec7}
+.learn-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.learn-list li{display:inline-flex;align-items:center;gap:6px;background:#13273d;border:1px solid #60a5fa38;color:#d6ebff;padding:5px 11px;border-radius:8px;font-size:13px;font-weight:600;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.learn-list li:hover{transform:translateY(-2px);border-color:#7dd3fc88;background:#193452}
+.learn-list li.rust-chip{border-color:#fb923c66;background:linear-gradient(135deg,#2a1d1c,#192538);color:#ffedd5}
+.learn-list li.rust-chip i{width:6px;height:6px;border-radius:50%;background:#fb923c;box-shadow:0 0 8px #fb923c}
+@media print{
+ .learn-card{background:#f8fafc!important;border:1px dashed #64748b!important}
+ .learn-badge{background:#0284c7!important;color:#fff!important;border:0!important;font-size:9px!important}
+ .learn-note{font-size:10px!important;color:#334155!important;margin:0 0 6px!important}
+ .learn-list{gap:4px!important}
+ .learn-list li,.learn-list li.rust-chip{font-size:10px!important;padding:2px 7px!important;background:#f1f5f9!important;color:#0f172a!important;border:1px solid #cbd5e1!important;border-radius:4px!important}
+}
+
 </style></head>
 <body>
-<div class="nav-wrap"><nav><a class="logo" href="#"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#79efd1" d="M1 36L17 4H27L11 36ZM15 36L24 18L29 28L25 36Z"/><path fill="#fff" d="M29 7L44 36H33L24 17Z"/></svg>Anan Dev</a><a href="#work">ผลงาน</a><a class="aboutLink" href="#about">เกี่ยวกับผม</a><a class="aboutLink" href="#experience">ประสบการณ์</a><a href="#contact">ติดต่อ</a><button class="cmd-btn" id="open-cmd" aria-label="เปิดเมนูด่วน">ค้นหาด่วน <kbd>Ctrl K</kbd></button><a class="outline" href="https://github.com/appanandev-boop">GitHub ↗</a></nav></div>
+<div id="scroll-bar" aria-hidden="true"></div>
+<div class="nav-wrap"><nav><a class="logo" href="#"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#79efd1" d="M1 36L17 4H27L11 36ZM15 36L24 18L29 28L25 36Z"/><path fill="#fff" d="M29 7L44 36H33L24 17Z"/></svg>Anan Dev</a><a href="#work" data-i18n="navWork">ผลงาน</a><a class="aboutLink" href="#about" data-i18n="navAbout">เกี่ยวกับผม</a><a class="aboutLink" href="#experience" data-i18n="navExp">ประสบการณ์</a><a href="#contact" data-i18n="navContact">ติดต่อ</a><button class="cmd-btn" id="open-cmd" aria-label="เปิดเมนูด่วน"><span data-i18n="navCmd">ค้นหาด่วน</span> <kbd>Ctrl K</kbd></button><button class="lang-btn" id="lang-toggle" aria-label="Switch language"><span data-lang="th" class="on">TH</span>/<span data-lang="en">EN</span></button><a class="outline" href="https://github.com/appanandev-boop">GitHub ↗</a><button class="mob-btn" id="mob-menu-btn" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="mob-drawer"><i></i><i></i><i></i></button></nav></div>
+<div class="mob-backdrop" id="mob-backdrop" aria-hidden="true"></div>
+<div class="mob-drawer" id="mob-drawer" aria-label="เมนูมือถือ"><a href="#work" data-i18n="navWork">ผลงาน</a><a href="#about" data-i18n="navAbout">เกี่ยวกับผม</a><a href="#experience" data-i18n="navExp">ประสบการณ์</a><a href="#contact" data-i18n="navContact">ติดต่อ</a><button type="button" id="mob-open-cmd"><span data-i18n="navCmd">ค้นหาด่วน</span> <span>⌘K</span></button><a class="mob-gh" href="https://github.com/appanandev-boop" target="_blank" rel="noopener">GitHub ↗</a></div>
 <div class="sky">
 <div class="hero"><div class="intro">
 <div class="status-pill"><i></i><span>Web Developer &amp; Data Analyst · Healthcare Systems</span></div>
 <h1>Anan Dev<span>.</span></h1>
-<p>ไม่ใช่แค่เขียนโค้ดให้รันผ่าน แต่เปลี่ยนงานหลังบ้านที่ซับซ้อนและ Pain Point หน้างานโรงพยาบาล ให้เป็นระบบที่ลื่นไหล — ออกแบบครบตั้งแต่ Database, API, Automation ไปจนถึง Data Dashboard ที่วัดผลได้จริง</p>
-<div class="actions"><button class="primary" onclick="launch(0)">เปิด Workspace <span>↗</span></button><a class="outline" href="#work">ดูผลงาน ↓</a></div>
+<p data-i18n="heroLead">ไม่ใช่แค่เขียนโค้ดให้รันผ่าน แต่เปลี่ยนงานหลังบ้านที่ซับซ้อนและ Pain Point หน้างานโรงพยาบาล ให้เป็นระบบที่ลื่นไหล — ออกแบบครบตั้งแต่ Database, API, Automation ไปจนถึง Data Dashboard ที่วัดผลได้จริง</p>
+<div class="actions"><button class="primary" onclick="launch(0)"><span data-i18n="btnWorkspace">เปิด Workspace</span> <span>↗</span></button><a class="outline" href="#work" data-i18n="btnWork">ดูผลงาน ↓</a></div>
 <div class="print-contact"><span>Email: app.anan.dev@gmail.com</span><span>LINE ID: sauapp</span><span>GitHub: github.com/appanandev-boop</span><span>Portfolio: appanandev-boop.github.io</span></div>
+<!-- [AI-ANCHOR: HERO_STATS] Update stat2Val ('7 ระบบ') & i18nEN.stat2Val ('7 Systems') when adding projects -->
 <div class="hero-stats">
-<div><strong>7 ระบบ</strong><span>เว็บแอปและงานข้อมูล</span></div>
-<div><strong>Full-Stack<em>+</em></strong><span id="stack-rotator" class="stack-rotator">Web Apps · REST API</span></div>
-<div><strong>Live Demo</strong><span>ทดลองใช้งานได้ในหน้านี้</span></div>
+<div><strong data-i18n="stat1Val">8+ ปี</strong><span data-i18n="stat1Sub">สายงาน IT โรงพยาบาล</span></div>
+<div><strong data-i18n="stat2Val">7 ระบบ</strong><span data-i18n="stat2Sub">เว็บแอปและงานข้อมูล</span></div>
+<div><strong>Full-Stack<em>+</em></strong><span id="stack-rotator" class="stack-rotator">PHP · Python · SQL</span></div>
 </div>
 </div>
-<div class="art" aria-hidden="true"><svg viewBox="0 0 600 500">
-<defs>
-<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#4ddcc9" stop-opacity=".38"/><stop offset=".52" stop-color="#11334d" stop-opacity=".86"/><stop offset="1" stop-color="#4999ec" stop-opacity=".48"/></linearGradient>
-<linearGradient id="rim"><stop stop-color="#56bbff" stop-opacity=".8"/><stop offset=".5" stop-color="#194263"/><stop offset="1" stop-color="#6dfbdd" stop-opacity=".85"/></linearGradient>
-<pattern id="mesh" width="48" height="26" patternUnits="userSpaceOnUse"><path d="M0 13L24 0L48 13L24 26Z" fill="none" stroke="#9ae9ff" stroke-opacity=".18" stroke-width=".7"/></pattern>
-<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
-<path id="tile" d="M116 146L282 58Q300 48 318 58L484 146Q502 156 484 166L318 254Q300 264 282 254L116 166Q98 156 116 146Z"/>
-<g id="slab"><use href="#tile" y="7" fill="url(#rim)" stroke="#5cb8d4" stroke-opacity=".6" stroke-width=".8"/><use href="#tile" fill="url(#glass)" stroke="#a4f8fb" stroke-opacity=".75" stroke-width="1.1"/><use href="#tile" fill="url(#mesh)"/><path d="M132 169L168 188" stroke="#9efbe8" stroke-opacity=".85" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 6"/></g>
-<path id="beat" d="M72 308L148 348L192 325L214 337L232 327L249 367L264 282L281 362L303 351L334 367L440 311L528 358"/>
-</defs>
-<path d="M40 288L300 144L560 288L300 436Z" fill="url(#mesh)" opacity=".4"/>
-<g stroke="#5b8ca3" stroke-opacity=".45" stroke-dasharray="2 6" fill="none" stroke-width="1"><path d="M120 108V340M480 108V340M300 26V468M72 206L300 84L528 206"/></g>
-<g id="stack">
-<use href="#slab" y="156"/>
-<use href="#beat" fill="none" stroke="#77ffe2" stroke-width="4" opacity=".6" filter="url(#glow)"/>
-<use href="#beat" fill="none" stroke="#9efbe8" stroke-width="1.8"/>
-<use href="#beat" fill="none" stroke="white" stroke-width="2.6" class="pulse"/>
-<g class="float"><use href="#slab" y="78"/><g id="columns"></g></g>
-<g class="float" style="animation-delay:-2.2s"><use href="#slab"/>
-<g transform="translate(300 156) scale(1 .55)">
-<circle r="76" fill="none" stroke="#79efd1" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="6 6"/>
-<circle r="56" fill="#0d2a3d" fill-opacity=".55" stroke="#a6fff0" stroke-opacity=".65" stroke-width="1.5"/>
-<path id="cross" fill="#79efd1" fill-opacity=".22" stroke="#baffef" stroke-width="2.2" d="M-11 -36H11V-11H36V11H11V36H-11V11H-36V-11H-11Z"/>
-<path fill="#c4fff2" d="M-4 -24H4V-4H24V4H4V24H-4V4H-24V-4H-4Z" filter="url(#glow)" opacity=".85"/>
-<path fill="#eafffa" d="M-3.5 -22H3.5V-3.5H22V3.5H3.5V22H-3.5V3.5H-22V-3.5H-3.5Z"/>
-</g></g></g>
-<g fill="#87ffec"><circle cx="120" cy="108" r="3"/><circle cx="480" cy="340" r="3"/><circle cx="72" cy="308" r="3"/><circle cx="528" cy="358" r="3"/></g></svg></div></div></div>
-<section id="work"><h2>ผลงานที่คัดสรร</h2><p>เลือกดูวิธีแก้ปัญหาของแต่ละระบบ หรือทดลองใช้งานด้วยข้อมูลจำลอง</p><div class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>ปกปิดข้อมูลภายในองค์กรทุกหน้าจอ (Data Redacted)</span></div>
-<div class="flex spread tools"><div class="filters" id="filters"></div><div class="search-tools"><span id="project-count" role="status"></span><input type="search" id="query" aria-label="ค้นหาผลงาน" placeholder="ค้นหาผลงาน เช่น OPD"><button id="clear-query" hidden>ล้าง</button></div></div><div id="grid"></div><p id="empty" hidden>ไม่พบผลงาน ลองเปลี่ยนคำค้นหรือหมวดหมู่</p></section>
-<div class="about profile"><section id="about" aria-labelledby="profile-title">
-<div class="profile-lead"><p class="profile-name">เกี่ยวกับผม <span>／</span> ANAN DEV</p><h2 id="profile-title">งานหลังบ้าน<br><em>ใช้ง่ายขึ้น</em></h2><p>ตั้งแต่ระบบจองห้องประชุมไปจนถึงคิวหน้าแผนก ผมโฟกัสที่การรวบงานที่ต้องไล่เปิดหลายหน้าจอ ให้จบได้ในคลิกเดียวและมองเห็นภาพรวมทันที</p>
-<div class="pillars">
-<div class="pillar"><div class="pillar-head"><span>01</span>Domain-Driven Problem Solving</div><p>รับมือเงื่อนไขหน้างานโรงพยาบาลที่ซับซ้อน ตั้งแต่คิว OPD รอบตรวจสุขภาพ ไปจนถึงการนำเข้าข้อมูล SAP และสิทธิ์เอกสาร</p></div>
-<div class="pillar"><div class="pillar-head"><span>02</span>End-to-End Ownership &amp; Deploy</div><p>รับโจทย์แล้วทำจบได้เองตั้งแต่คุย Requirement ออกแบบฐานข้อมูล เขียนโค้ด ขึ้นเซิร์ฟเวอร์ (PHP/Python) ตั้งค่า Domain และ SSL</p></div>
-<div class="pillar"><div class="pillar-head"><span>03</span>Security &amp; Data Privacy First</div><p>ให้ความสำคัญกับสิทธิ์การเข้าถึงและความปลอดภัยข้อมูลเป็นหลัก ภาพตัวอย่างทุกหน้าจอในพอร์ตผ่านการ Redact ข้อมูลองค์กรแล้ว</p></div>
+<!-- [AI-ANCHOR: WORKFLOW_5_LAYERS] Edit 5-step workflow cards here (+ matching wf* keys in i18nEN & statusTH/EN) -->
+<div class="art" aria-label="End-to-End Development Workflow">
+<div class="wf-shell" id="wf-shell">
+<div class="wf-stage" id="wf-stage">
+<div class="wf-head">
+<span class="wf-head-l"><i></i><span data-i18n="wfHead">End-to-End Workflow</span></span>
+<span class="wf-pill">RQ → GO-LIVE</span>
+</div>
+<div class="wf-list" id="wf-list">
+<div class="wf-rail" aria-hidden="true"><div class="wf-rail-fill" id="wf-rail-fill"></div></div>
+<div class="wf-layer is-active" data-step="0" tabindex="0">
+<span class="wf-dot" aria-hidden="true"></span><span class="wf-conn" aria-hidden="true"></span><span class="wf-shine" aria-hidden="true"></span>
+<span class="wf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><b>01</b></span>
+<div class="wf-body"><strong data-i18n="wf1Title">สำรวจหน้างาน &amp; Requirement</strong><span data-i18n="wf1Sub">เข้าใจบริบทการทำงาน แกะ Pain Point จริง</span></div>
+<span class="wf-tag">User · Ops</span>
+</div>
+<div class="wf-layer" data-step="1" tabindex="0">
+<span class="wf-dot" aria-hidden="true"></span><span class="wf-conn" aria-hidden="true"></span><span class="wf-shine" aria-hidden="true"></span>
+<span class="wf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><b>02</b></span>
+<div class="wf-body"><strong data-i18n="wf2Title">กำหนด Scope &amp; ออกแบบระบบ</strong><span data-i18n="wf2Sub">วางขอบเขตงาน, Flow, โครงสร้าง DB และ UI</span></div>
+<span class="wf-tag">Spec · DB</span>
+</div>
+<div class="wf-layer" data-step="2" tabindex="0">
+<span class="wf-dot" aria-hidden="true"></span><span class="wf-conn" aria-hidden="true"></span><span class="wf-shine" aria-hidden="true"></span>
+<span class="wf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><b>03</b></span>
+<div class="wf-body"><strong data-i18n="wf3Title">พัฒนาระบบ</strong><span data-i18n="wf3Sub">สร้าง Web App, API, LINE &amp; SAP</span></div>
+<span class="wf-tag">Full-Stack</span>
+</div>
+<div class="wf-layer" data-step="3" tabindex="0">
+<span class="wf-dot" aria-hidden="true"></span><span class="wf-conn" aria-hidden="true"></span><span class="wf-shine" aria-hidden="true"></span>
+<span class="wf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><b>04</b></span>
+<div class="wf-body"><strong data-i18n="wf4Title">นำเสนอ &amp; ปรับแก้</strong><span data-i18n="wf4Sub">Demo ใช้งานจริง ปรับจูนตาม Feedback</span></div>
+<span class="wf-tag">Demo · UAT</span>
+</div>
+<div class="wf-layer" data-step="4" tabindex="0">
+<span class="wf-dot" aria-hidden="true"></span><span class="wf-conn" aria-hidden="true"></span><span class="wf-shine" aria-hidden="true"></span>
+<span class="wf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><polyline points="9 10 11 12 15 8"/></svg><b>05</b></span>
+<div class="wf-body"><strong data-i18n="wf5Title">ส่งมอบ &amp; คู่มือใช้งาน</strong><span data-i18n="wf5Sub">Deploy ขึ้นระบบจริง พร้อมคู่มือ</span></div>
+<span class="wf-tag">Go-Live · Docs</span>
+</div>
+</div>
+<div class="wf-progress" id="wf-progress" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i></div>
+<div class="wf-foot">
+<span class="wf-status"><i></i><span id="wf-status-text">01/05 · รับ Requirement หน้างาน</span></span>
+<div class="wf-foot-chips"><span>DB · API</span><span>LINE · SAP</span><span>SSL</span></div>
+</div>
+</div>
+</div>
+</div>
 </div></div>
-<div class="profile-body"><p>ผมออกแบบและพัฒนาระบบที่ใช้งานได้จริงในสภาพแวดล้อมโรงพยาบาล เริ่มตั้งแต่แกะคอขวดร่วมกับผู้ใช้งาน วางโครงสร้างฐานข้อมูลและ API ไปจนถึงสร้างหน้าจอและรายงานที่ช่วยให้ทีมตัดสินใจได้แม่นยำขึ้น</p>
+<section id="work"><h2 data-i18n="workTitle">ผลงานที่คัดสรร</h2><p data-i18n="workSub">เลือกดูวิธีแก้ปัญหาของแต่ละระบบ หรือทดลองใช้งานด้วยข้อมูลจำลอง</p><div class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="privacyText">ปกปิดข้อมูลภายในองค์กรทุกหน้าจอ (Data Redacted)</span></div>
+<div class="flex spread tools"><div class="filters" id="filters"></div><div class="search-tools"><span id="project-count" role="status"></span><input type="search" id="query" aria-label="ค้นหาผลงาน" placeholder="ค้นหาผลงาน เช่น OPD"><button id="clear-query" data-i18n="btnClear" hidden>ล้าง</button></div></div><div id="grid"></div><p id="empty" data-i18n="emptyText" hidden>ไม่พบผลงาน ลองเปลี่ยนคำค้นหรือหมวดหมู่</p></section>
+<div class="about profile"><section id="about" aria-labelledby="profile-title">
+<div class="profile-lead"><p class="profile-name" data-i18n-html="aboutEyebrow">เกี่ยวกับผม <span>／</span> ANAN DEV</p><h2 id="profile-title" data-i18n-html="aboutTitle">งานหลังบ้าน<br><em>ใช้ง่ายขึ้น</em></h2><p data-i18n="aboutLead">ตั้งแต่ระบบจองห้องประชุมไปจนถึงคิวหน้าแผนก ผมโฟกัสที่การรวบงานที่ต้องไล่เปิดหลายหน้าจอ ให้จบได้ในคลิกเดียวและมองเห็นภาพรวมทันที</p>
+<div class="pillars">
+<div class="pillar"><div class="pillar-head"><span>01</span>Domain-Driven Problem Solving</div><p data-i18n="pillar1">รับมือเงื่อนไขหน้างานโรงพยาบาลที่ซับซ้อน ตั้งแต่คิว OPD รอบตรวจสุขภาพ ไปจนถึงการนำเข้าข้อมูล SAP และสิทธิ์เอกสาร</p></div>
+<div class="pillar"><div class="pillar-head"><span>02</span>End-to-End Ownership &amp; Deploy</div><p data-i18n="pillar2">รับโจทย์แล้วทำจบได้เองตั้งแต่คุย Requirement ออกแบบฐานข้อมูล เขียนโค้ด ขึ้นเซิร์ฟเวอร์ (PHP/Python) ตั้งค่า Domain และ SSL</p></div>
+<div class="pillar"><div class="pillar-head"><span>03</span>Security &amp; Data Privacy First</div><p data-i18n="pillar3">ให้ความสำคัญกับสิทธิ์การเข้าถึงและความปลอดภัยข้อมูลเป็นหลัก ภาพตัวอย่างทุกหน้าจอในพอร์ตผ่านการ Redact ข้อมูลองค์กรแล้ว</p></div>
+</div></div>
+<div class="profile-body"><p data-i18n="aboutBody">ผมออกแบบและพัฒนาระบบที่ใช้งานได้จริงในสภาพแวดล้อมโรงพยาบาล เริ่มตั้งแต่แกะคอขวดร่วมกับผู้ใช้งาน วางโครงสร้างฐานข้อมูลและ API ไปจนถึงสร้างหน้าจอและรายงานที่ช่วยให้ทีมตัดสินใจได้แม่นยำขึ้น</p>
 <div class="profile-links">
-<a href="#booking-gallery"><span><b>ทำให้งานประจำวันง่ายขึ้น</b><small>เช็กห้องว่างและเริ่มจองจากปฏิทิน</small></span><span aria-hidden="true">↗</span></a>
-<a href="#it-gallery"><span><b>ทำให้งานที่ค้างอยู่เห็นได้ชัด</b><small>ติดตามใบงานตั้งแต่รับเรื่องจนถึงสรุปผล</small></span><span aria-hidden="true">↗</span></a>
-<a href="#health-gallery"><span><b>ทำให้ข้อมูลพร้อมใช้หน้างาน</b><small>จัดรอบตรวจและดูความคืบหน้าการลงทะเบียน</small></span><span aria-hidden="true">↗</span></a>
+<a href="#booking-gallery"><span><b data-i18n="link1Title">ทำให้งานประจำวันง่ายขึ้น</b><small data-i18n="link1Sub">เช็กห้องว่างและเริ่มจองจากปฏิทิน</small></span><span aria-hidden="true">↗</span></a>
+<a href="#it-gallery"><span><b data-i18n="link2Title">ทำให้งานที่ค้างอยู่เห็นได้ชัด</b><small data-i18n="link2Sub">ติดตามใบงานตั้งแต่รับเรื่องจนถึงสรุปผล</small></span><span aria-hidden="true">↗</span></a>
+<a href="#health-gallery"><span><b data-i18n="link3Title">ทำให้ข้อมูลพร้อมใช้หน้างาน</b><small data-i18n="link3Sub">จัดรอบตรวจและดูความคืบหน้าการลงทะเบียน</small></span><span aria-hidden="true">↗</span></a>
 </div>
-<div class="profile-skills" aria-labelledby="profile-skills-title"><h3 id="profile-skills-title">ทักษะและเครื่องมือ<span class="skill-hint">คลิกที่ป้ายเพื่อกรองผลงาน</span></h3><div class="profile-skill-grid"><div class="profile-skill-group"><h4>พัฒนาเว็บ</h4><ul class="skill-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>jQuery</li><li>PHP</li></ul></div><div class="profile-skill-group"><h4>ฐานข้อมูลและสคริปต์</h4><ul class="skill-list"><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Python</li></ul></div><div class="profile-skill-group"><h4>วิเคราะห์ข้อมูลและรายงาน</h4><ul class="skill-list"><li>Dashboard</li><li>KPI</li><li>รายงาน Excel</li></ul></div><div class="profile-skill-group"><h4>เชื่อมต่อระบบ เซิร์ฟเวอร์ และเผยแพร่</h4><ul class="skill-list"><li>LINE Messaging API</li><li>SMS</li><li>Omise</li><li>Server Setup (PHP / Python)</li><li>Domain &amp; SSL</li><li>Git</li><li>GitHub Pages</li></ul></div><div class="profile-skill-group ai-card"><h4><span class="ai-title">AI Coding &amp; Workflow</span><span class="ai-badge">AI-NATIVE</span></h4><p class="ai-note">ใช้ AI Coding Agents เร่งรอบพัฒนา วางโครงสร้าง รีแฟกเตอร์ และตรวจจับบั๊กให้ส่งมอบงานได้ไวขึ้น</p><ul class="skill-list"><li>Codex</li><li>Antigravity</li><li>AI-Assisted Dev</li><li>Agentic Workflow</li></ul></div></div></div><div class="flex" style="gap:10px"><button class="contact-btn" onclick="copyContact()">คัดลอกอีเมลติดต่อ ⎘</button><button onclick="window.print()">พิมพ์โปรไฟล์ / บันทึก PDF ↓</button></div></div></section></div>
+<div class="profile-skills" aria-labelledby="profile-skills-title"><h3 id="profile-skills-title" data-i18n-html="skillsTitle">ทักษะและเครื่องมือ<span class="skill-hint">คลิกที่ป้ายเพื่อกรองผลงาน</span></h3><!-- [AI-ANCHOR: SKILLS_GRID] Add/edit skill badges here (names also drive interactive project filtering) -->
+<div class="profile-skill-grid"><div class="profile-skill-group"><h4 data-i18n="sg1">พัฒนาเว็บ</h4><ul class="skill-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>jQuery</li><li>PHP</li></ul></div><div class="profile-skill-group"><h4 data-i18n="sg2">ฐานข้อมูลและสคริปต์</h4><ul class="skill-list"><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Python</li></ul></div><div class="profile-skill-group"><h4 data-i18n="sg3">วิเคราะห์ข้อมูลและรายงาน</h4><ul class="skill-list"><li>Dashboard</li><li>KPI</li><li>รายงาน Excel</li></ul></div><div class="profile-skill-group"><h4 data-i18n="sg4">เชื่อมต่อระบบ เซิร์ฟเวอร์ และเผยแพร่</h4><ul class="skill-list"><li>LINE Messaging API</li><li>SMS</li><li>Omise</li><li>Server Setup (PHP / Python)</li><li>Domain &amp; SSL</li><li>Git</li><li>GitHub Pages</li></ul></div><div class="profile-skill-group ai-card"><h4><span class="ai-title">AI Coding &amp; Workflow</span><span class="ai-badge">AI-NATIVE</span></h4><p class="ai-note" data-i18n="aiNote">ใช้ AI Coding Agents เร่งรอบพัฒนา วางโครงสร้าง รีแฟกเตอร์ และตรวจจับบั๊กให้ส่งมอบงานได้ไวขึ้น</p><ul class="skill-list"><li>Codex</li><li>Antigravity</li><li>AI-Assisted Dev</li><li>Agentic Workflow</li></ul></div><div class="profile-skill-group learn-card"><h4><span class="learn-title" data-i18n="learnTitle">กำลังศึกษาและต่อยอด</span><span class="learn-badge">LEARNING</span></h4><p class="learn-note" data-i18n="learnNote">กำลังศึกษาและทดลองเทคโนโลยีใหม่ๆ เพื่อต่อยอดประสิทธิภาพและความปลอดภัยของระบบในอนาคต</p><ul class="learn-list"><li class="rust-chip"><i></i>Rust</li><li>TypeScript</li></ul></div></div></div><div class="flex" style="gap:10px"><button class="contact-btn" onclick="copyContact()" data-i18n="btnCopyEmail">คัดลอกอีเมลติดต่อ ⎘</button><button onclick="window.print()" data-i18n="btnPrint">พิมพ์โปรไฟล์ / บันทึก PDF ↓</button></div></div></section></div>
+<!-- [AI-ANCHOR: EXPERIENCE_TIMELINE] Add/edit career roles & bullets here (+ matching exp* keys in i18nEN) -->
 <section class="exp-section" id="experience" aria-labelledby="exp-title">
-<div class="exp-head"><h2 id="exp-title">เส้นทางประสบการณ์</h2><span>8+ ปี ในสายงาน IT โรงพยาบาล</span></div>
+<div class="exp-head"><h2 id="exp-title" data-i18n="expTitle">เส้นทางประสบการณ์</h2><span data-i18n="expSpan">8+ ปี ในสายงาน IT โรงพยาบาล</span></div>
 <div class="timeline-list">
 <div class="exp-item current">
-<div class="exp-top"><div class="exp-role"><h3>Software Developer</h3><span class="exp-badge">PROMOTED</span></div><span class="exp-period">2565 – ปัจจุบัน (2022 – Present)</span></div>
-<p>ได้รับการโปรโมทจากสายงานซัพพอร์ตมาสู่ทีมพัฒนาเต็มตัว รับผิดชอบระบบแบบ <b>End-to-End</b> ตั้งแต่รับโจทย์จากหน้างานจนขึ้น Production และดูแลต่อเนื่อง</p>
+<div class="exp-top"><div class="exp-role"><h3>Software Developer</h3><span class="exp-badge">PROMOTED</span></div><span class="exp-period" data-i18n="exp1Period">2565 – ปัจจุบัน (2022 – Present)</span></div>
+<p data-i18n-html="exp1Lead">ได้รับการโปรโมทจากสายงานซัพพอร์ตมาสู่ทีมพัฒนาเต็มตัว รับผิดชอบระบบแบบ <b>End-to-End</b> ตั้งแต่รับโจทย์จากหน้างานจนขึ้น Production และดูแลต่อเนื่อง</p>
 <ul class="exp-list">
-<li><b>Requirement &amp; Architecture:</b> ลงพื้นที่แกะ Pain Point ร่วมกับแผนกต่างๆ ออกแบบ Flow การใช้งานและโครงสร้างฐานข้อมูล (MySQL / PostgreSQL / MongoDB)</li>
-<li><b>Full-Stack &amp; Integration:</b> พัฒนาเว็บแอปครบทั้งหน้าบ้าน-หลังบ้าน เชื่อมต่อ LINE Messaging API, SMS, Omise และนำเข้าข้อมูลจาก SAP</li>
-<li><b>Data Analytics &amp; Reporting:</b> ออกแบบ Dashboard, KPI วิเคราะห์เวลารอ OPD, ติดตามลูกหนี้ และส่งออกรายงาน Excel / PDF พร้อมใช้ตัดสินใจ</li>
-<li><b>Server, Deploy &amp; SSL:</b> ขึ้นเซิร์ฟเวอร์จริงด้วยตัวเอง ติดตั้ง PHP / Python, ตั้งค่า Domain, SSL (HTTPS) และดูแลระบบหลังเปิดใช้งานจริง</li>
+<li data-i18n-html="exp1b1"><b>Requirement &amp; Architecture:</b> ลงพื้นที่แกะ Pain Point ร่วมกับแผนกต่างๆ ออกแบบ Flow การใช้งานและโครงสร้างฐานข้อมูล (MySQL / PostgreSQL / MongoDB)</li>
+<li data-i18n-html="exp1b2"><b>Full-Stack &amp; Integration:</b> พัฒนาเว็บแอปครบทั้งหน้าบ้าน-หลังบ้าน เชื่อมต่อ LINE Messaging API, SMS, Omise และนำเข้าข้อมูลจาก SAP</li>
+<li data-i18n-html="exp1b3"><b>Data Analytics &amp; Reporting:</b> ออกแบบ Dashboard, KPI วิเคราะห์เวลารอ OPD, ติดตามลูกหนี้ และส่งออกรายงาน Excel / PDF พร้อมใช้ตัดสินใจ</li>
+<li data-i18n-html="exp1b4"><b>Server, Deploy &amp; SSL:</b> ขึ้นเซิร์ฟเวอร์จริงด้วยตัวเอง ติดตั้ง PHP / Python, ตั้งค่า Domain, SSL (HTTPS) และดูแลระบบหลังเปิดใช้งานจริง</li>
 </ul>
 <div class="e2e-flow" aria-label="ขอบเขตงาน End-to-End"><span class="e2e-step">Requirement</span><span class="e2e-arrow">→</span><span class="e2e-step">DB &amp; UI Design</span><span class="e2e-arrow">→</span><span class="e2e-step">Full-Stack &amp; API</span><span class="e2e-arrow">→</span><span class="e2e-step">Server &amp; SSL</span><span class="e2e-arrow">→</span><span class="e2e-step">Analytics &amp; Ops</span></div>
 </div>
 <div class="exp-item">
-<div class="exp-top"><div class="exp-role"><h3>IT Support</h3><span class="exp-badge" style="background:#14283a;color:#9ed4e8;border-color:#5388a855">IT SUPPORT</span></div><span class="exp-period">พ.ค. 2561 – 2565 (May 2018 – 2022 · 4 ปี)</span></div>
-<p>ดูแลระบบและซัพพอร์ตผู้ใช้งานหน้างานทุกแผนกในโรงพยาบาล เป็นรากฐานสำคัญที่ทำให้เข้าใจ Pain Point จริงก่อนต่อยอดมาพัฒนาระบบเอง</p>
+<div class="exp-top"><div class="exp-role"><h3>IT Support</h3><span class="exp-badge" style="background:#14283a;color:#9ed4e8;border-color:#5388a855">IT SUPPORT</span></div><span class="exp-period" data-i18n="exp2Period">พ.ค. 2561 – 2565 (May 2018 – 2022 · 4 ปี)</span></div>
+<p data-i18n="exp2Lead">ดูแลระบบและซัพพอร์ตผู้ใช้งานหน้างานทุกแผนกในโรงพยาบาล เป็นรากฐานสำคัญที่ทำให้เข้าใจ Pain Point จริงก่อนต่อยอดมาพัฒนาระบบเอง</p>
 <ul class="exp-list">
-<li><b>Application Support:</b> ซัพพอร์ตและแก้ปัญหาการใช้งานโปรแกรมหลักของโรงพยาบาล วิเคราะห์ต้นตอของปัญหาและลดงานซ้ำซ้อนให้ผู้ใช้หน้างาน</li>
-<li><b>Firewall &amp; System Monitoring:</b> เฝ้าระวังสถานะ Firewall เครือข่าย และเซิร์ฟเวอร์อย่างต่อเนื่อง เพื่อตรวจจับความผิดปกติและลด Downtime</li>
-<li><b>Capacity Planning &amp; Forecasting:</b> ติดตามอัตราการใช้ Disk คำนวณและพยากรณ์แนวโน้มก่อนพื้นที่เต็ม เพื่อวางแผนขยายทรัพยากรล่วงหน้าได้ตรงจังหวะ</li>
-<li><b>Bridge to Engineering:</b> เก็บข้อมูลปัญหาที่เกิดซ้ำจากหน้างานจริง มาต่อยอดเป็นโจทย์ในการออกแบบซอฟต์แวร์และ Automation ในบทบาท Developer</li>
+<li data-i18n-html="exp2b1"><b>Application Support:</b> ซัพพอร์ตและแก้ปัญหาการใช้งานโปรแกรมหลักของโรงพยาบาล วิเคราะห์ต้นตอของปัญหาและลดงานซ้ำซ้อนให้ผู้ใช้หน้างาน</li>
+<li data-i18n-html="exp2b2"><b>Firewall &amp; System Monitoring:</b> เฝ้าระวังสถานะ Firewall เครือข่าย และเซิร์ฟเวอร์อย่างต่อเนื่อง เพื่อตรวจจับความผิดปกติและลด Downtime</li>
+<li data-i18n-html="exp2b3"><b>Capacity Planning &amp; Forecasting:</b> ติดตามอัตราการใช้ Disk คำนวณและพยากรณ์แนวโน้มก่อนพื้นที่เต็ม เพื่อวางแผนขยายทรัพยากรล่วงหน้าได้ตรงจังหวะ</li>
+<li data-i18n-html="exp2b4"><b>Bridge to Engineering:</b> เก็บข้อมูลปัญหาที่เกิดซ้ำจากหน้างานจริง มาต่อยอดเป็นโจทย์ในการออกแบบซอฟต์แวร์และ Automation ในบทบาท Developer</li>
 </ul>
 </div>
 </div>
 </section>
-<div class="contact-wrap" id="contact"><div class="contact-card"><div><div class="contact-eyebrow">CONTACT</div><h2>พร้อมคุยเรื่องงานและโปรเจกต์ใหม่</h2><p>คลิกคัดลอกอีเมลหรือ LINE ID ด้านข้างเพื่อติดต่อได้ทันที</p></div><div class="contact-grid"><button class="c-pill" onclick="copyText('app.anan.dev@gmail.com','อีเมล')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span><small>Email · คลิกเพื่อคัดลอก</small><b>app.anan.dev@gmail.com</b></span></button><button class="c-pill" onclick="copyText('sauapp','LINE ID')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span><small>LINE ID · คลิกเพื่อคัดลอก</small><b>sauapp</b></span></button><a class="c-pill" href="https://github.com/appanandev-boop" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><small>GitHub</small><b>appanandev-boop ↗</b></span></a></div></div></div>
-<footer><b>Anan Dev</b><a href="https://github.com/appanandev-boop" target="_blank" rel="noopener">github.com/appanandev-boop ↗</a><a class="back-top" href="#">กลับด้านบน ↑</a></footer>
+<!-- [AI-ANCHOR: CONTACT_CARD] Update Email, LINE ID, or GitHub URL here -->
+<div class="contact-wrap" id="contact"><div class="contact-card"><div><div class="contact-eyebrow">CONTACT</div><h2 data-i18n="contactTitle">พร้อมคุยเรื่องงานและโปรเจกต์ใหม่</h2><p data-i18n="contactSub">คลิกคัดลอกอีเมลหรือ LINE ID ด้านข้างเพื่อติดต่อได้ทันที</p></div><div class="contact-grid"><button class="c-pill" onclick="copyText('app.anan.dev@gmail.com','อีเมล')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span><small data-i18n="emailHint">Email · คลิกเพื่อคัดลอก</small><b>app.anan.dev@gmail.com</b></span></button><button class="c-pill" onclick="copyText('sauapp','LINE ID')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span><small data-i18n="lineHint">LINE ID · คลิกเพื่อคัดลอก</small><b>sauapp</b></span></button><a class="c-pill" href="https://github.com/appanandev-boop" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><small>GitHub</small><b>appanandev-boop ↗</b></span></a></div></div></div>
+<footer><b>Anan Dev</b><a href="https://github.com/appanandev-boop" target="_blank" rel="noopener">github.com/appanandev-boop ↗</a><a class="back-top" href="#" data-i18n="backTop">กลับด้านบน ↑</a></footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<button id="mini" hidden>กลับเข้า Workspace ↑</button>
+<button id="mini" data-i18n="miniBtn" hidden>กลับเข้า Workspace ↑</button>
 <dialog id="desk" aria-labelledby="heading"><div class="bar flex spread"><b id="caption">Workspace</b><div class="flex"><button id="min" aria-label="ย่อหน้าต่าง">−</button><button id="max" aria-label="สลับขนาด">□</button><button aria-label="ปิด" onclick="desk.close()">×</button></div></div><div class="pane"><h2 id="heading"></h2><div id="bodyPanel"></div></div><div class="dock" id="dock"></div></dialog>
 <dialog id="cmd" aria-label="เมนูด่วน"><div class="cmd-head"><input id="cmd-input" placeholder="พิมพ์ชื่อระบบหรือคำสั่ง เช่น จองห้อง, OPD, พิมพ์ PDF..." autocomplete="off"><button style="padding:4px 9px;font-size:12px" onclick="cmd.close()">ESC</button></div><div class="cmd-list" id="cmd-list"></div></dialog>
+<button id="to-top" aria-label="กลับขึ้นด้านบน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
 <script>
 const $=id=>document.getElementById(id),desk=$('desk'),mini=$('mini'),query=$('query'),cmd=$('cmd')
-$('columns').innerHTML=[24,40,32,56,46,64].map((h,i)=>'<g transform="translate('+(232+i*27)+' '+(268-i*14)+')"><path fill="#53c5d6" fill-opacity=".85" d="M0 0v-'+h+'l10 -5.5v'+h+'Z"/><path fill="#2d6aa3" fill-opacity=".9" d="M0 0v-'+h+'l-10 -5.5v'+h+'Z"/><path fill="#b2ffec" d="M0 -'+h+'l10 -5.5 -10 -5.5 -10 5.5Z"/></g>').join('')
 const rotEl=$('stack-rotator')
 if(rotEl&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const stacks=['Web Apps · REST API','SQL · NoSQL · Python','Server · Domain & SSL','Dashboard · Data Analytics','AI Workflow · Codex · Antigravity']
@@ -373,6 +644,7 @@ skyEl.onpointermove=e=>{
  skyEl.style.setProperty('--hy',(e.clientY-r.top)+'px')
  $('stack').setAttribute('transform','translate('+((e.clientX/innerWidth-.5)*14)+' '+((e.clientY/innerHeight-.5)*10)+')')
 }}
+// [AI-ANCHOR: PROJECTS_TH] Master project list (TH). Keep index-aligned with `caseDetails` and `appsEN`!
 const apps=[
 ['เวลารอผู้ป่วยนอก','OPD','Waiting Time','งานข้อมูล','#8bc8cf','#087d81','ดูจำนวนคนที่รอพบแพทย์เกินเกณฑ์ และเปรียบเทียบเวลาแต่ละราย','ค่าเฉลี่ยเพียงค่าเดียวทำให้มองไม่เห็นว่ามีคนรอนานกว่าที่กำหนดกี่คน','คำนวณจากเวลาที่มาถึงแผนกถึงเวลาเริ่มพบแพทย์ ตัดเวลาที่ขาดหรือย้อนลำดับออก แล้วนับเฉพาะค่าที่มากกว่าเกณฑ์ เช่น 30 นาทีพอดีจะไม่ถูกนับในกลุ่มเกิน 30 นาที','รับบริการ|8 คน|เฉลี่ย|40.5 นาที|เกิน 30 นาที|5 คน'],
 ['จองห้องประชุม','จองห้อง','Room Booking','เว็บแอป','#9daffe','#435bc4','เช็กเวลาว่างและจองห้องประชุมจากตารางเดียวกัน','ผู้จองต้องรู้ว่าช่วงเวลาที่ต้องการยังว่างอยู่หรือไม่ ก่อนแจ้งผู้เข้าร่วม','แสดงห้องและช่วงเวลาพร้อมกัน รับการจองเมื่อช่องว่างเท่านั้น เดโมให้ลองจองซ้ำหรือยกเลิกการจองของตัวเอง','ห้องประชุม|3 ห้อง|ว่าง|10 ช่วง|จองแล้ว|5 ช่วง'],
@@ -389,6 +661,7 @@ $('grid').innerHTML=apps.map(([name,short,en,type,bg,c,desc,,,stats],i)=>{
 let s=stats.split('|')
 return '<article><button class="preview" aria-label="ทดลอง '+name+'" style="--bg:'+bg+';--c:'+c+'" onclick="launch('+i+')"><div class="screen" aria-hidden="true"><header><i></i>'+en+'<small>Anan Workspace</small></header><div class="mock"><div class="stats">'+[0,2,4].map(k=>'<span>'+s[k]+'<b>'+s[k+1]+'</b></span>').join('')+'</div><div class="plot">'+mock(i)+'</div></div></div></button><h3>'+name+'</h3><p>'+desc+'</p><button class="text accent" onclick="launch('+i+')">ทดลองใช้ ↗</button><button class="text" onclick="launch('+i+',true)">อ่านกรณีศึกษา →</button></article>'}).join('')
 const projectCards=Array.from($('grid').children)
+// [AI-ANCHOR: CASE_DETAILS] Tech stack & impact per project (same index as `apps`)
 const caseDetails=[
  {stack:['SQL','Python','Dashboard','KPI'],impact:'แยกเคสที่รอเกินเกณฑ์ออกจากค่าเฉลี่ยรวม ช่วยให้แผนกมองเห็นคอขวดและจัดลำดับการดูแลผู้ป่วยได้ชัดขึ้น'},
  {stack:['PHP','JavaScript','MySQL','LINE Messaging API'],impact:'รวมตารางห้องว่าง อุปกรณ์ และการแจ้งเตือน LINE ไว้จุดเดียว ลดการจองซ้ำซ้อนและการประสานงานหลายช่องทาง'},
@@ -784,4 +1057,249 @@ document.querySelector('.profile-links').addEventListener('click',event=>{
  event.preventDefault()
  launch(galleryIndex,true)
 })
+
+// [AI-ANCHOR: I18N_EN] English translations for all `[data-i18n]` / `[data-i18n-html]` elements
+const i18nEN={
+ navWork:'Work',navAbout:'About',navExp:'Experience',navContact:'Contact',navCmd:'Quick Search',
+ heroLead:"I don't just write code that runs—I turn complex hospital back-office workflows and frontline pain points into seamless systems, engineered end-to-end from Database, API, and Automation to measurable Data Dashboards.",
+ btnWorkspace:'Open Workspace',btnWork:'Explore Work ↓',
+ wfHead:'End-to-End Workflow',wf1Title:'On-Site Discovery & RQ',wf1Sub:'Understand workflows & uncover real pain points',wf2Title:'Scope & System Design',wf2Sub:'Define scope, workflow, DB schema & UI',wf3Title:'System Development',wf3Sub:'Build Web App, API, LINE & SAP',wf4Title:'Demo & Iterate',wf4Sub:'Run live demo & refine from feedback',wf5Title:'Deliver & Handover',wf5Sub:'Deploy to production with user manual',wfOwner:'5 Layers · Full Ownership',
+ stat1Val:'8+ Years',stat1Sub:'Hospital IT & Dev',stat2Val:'7 Systems',stat2Sub:'Web Apps & Data',
+ workTitle:'Selected Work',workSub:'Explore how each system solves real bottlenecks, or try the interactive simulations.',
+ privacyText:'All screenshots are redacted for organizational privacy (Data Redacted)',
+ btnClear:'Clear',emptyText:'No matching projects found. Try a different keyword or category.',
+ aboutEyebrow:'ABOUT ME <span>／</span> ANAN DEV',
+ aboutTitle:'Back-Office Ops<br><em>Made Effortless</em>',
+ aboutLead:'From meeting rooms to outpatient queues, I consolidate fragmented multi-screen workflows into single-view tools that give hospital staff instant answers.',
+ pillar1:'Experienced with complex hospital workflows—from OPD queues and annual health checks to SAP imports and document access control.',
+ pillar2:'Own projects end-to-end: requirement gathering, database & UI design, full-stack coding, server deployment (PHP/Python), Domain, and SSL.',
+ pillar3:'Security and data privacy come first. Every portfolio screenshot has been carefully redacted to protect organizational information.',
+ aboutBody:'I design and ship production systems for hospital environments—starting from uncovering frontline bottlenecks with users, architecting databases and APIs, to delivering clean interfaces and decision-ready reports.',
+ link1Title:'Simplify Daily Operations',link1Sub:'Check room availability and book directly from one calendar',
+ link2Title:'Make Pending Work Visible',link2Sub:'Track IT tickets from intake to resolution and Gantt milestones',
+ link3Title:'Keep Frontline Data Actionable',link3Sub:'Manage health-check rounds and live seat capacity',
+ skillsTitle:'Skills & Tools<span class="skill-hint">Click any tag to filter projects</span>',
+ sg1:'Web Development',sg2:'Databases & Scripting',sg3:'Data Analytics & Reporting',sg4:'Integration, Server & Deployment',
+ aiNote:'Using AI coding agents to accelerate architecture, development, refactoring, and debugging.',
+ learnTitle:'Currently Exploring',learnNote:'Actively learning modern languages and tooling to push system performance and reliability further.',
+ btnCopyEmail:'Copy Contact Email ⎘',btnPrint:'Print Profile / Save PDF ↓',
+ expTitle:'Experience',expSpan:'8+ Years in Hospital IT',
+ exp1Period:'2022 – Present',
+ exp1Lead:'Promoted internally from IT Support to full-time Software Developer—owning hospital systems <b>End-to-End</b> from frontline requirements to production deployment and ongoing operations.',
+ exp1b1:'<b>Requirement &amp; Architecture:</b> Collaborate with hospital departments to map pain points into clean workflows and database schemas (MySQL / PostgreSQL / MongoDB).',
+ exp1b2:'<b>Full-Stack &amp; Integration:</b> Build complete web applications integrated with LINE Messaging API, SMS, Omise, and SAP data imports.',
+ exp1b3:'<b>Data Analytics &amp; Reporting:</b> Deliver KPI dashboards, OPD waiting-time SLA analysis, receivables aging tracking, and Excel / PDF exports.',
+ exp1b4:'<b>Server, Deploy &amp; SSL:</b> Provision and manage live servers, configure PHP / Python runtimes, bind domains, set up SSL (HTTPS), and handle post-launch ops.',
+ exp2Period:'May 2018 – 2022 · 4 yrs',
+ exp2Lead:'Managed frontline hospital IT systems and application support across all departments—building deep insight into real user pain points before transitioning into software engineering.',
+ exp2b1:'<b>Application Support:</b> Supported core hospital software, diagnosed root causes, and reduced recurring workflow friction for frontline staff.',
+ exp2b2:'<b>Firewall &amp; System Monitoring:</b> Monitored firewalls, network infrastructure, and servers continuously to catch anomalies early and minimize downtime.',
+ exp2b3:'<b>Capacity Planning &amp; Forecasting:</b> Tracked disk utilization trends and forecasted exhaustion dates ahead of time to plan timely hardware and storage upgrades.',
+ exp2b4:'<b>Bridge to Engineering:</b> Translated recurring operational issues into real software and automation requirements upon moving into development.',
+ contactTitle:'Open for New Roles & Projects',contactSub:'Click to copy my email or LINE ID directly.',
+ emailHint:'Email · Click to copy',lineHint:'LINE ID · Click to copy',backTop:'Back to top ↑',miniBtn:'Return to Workspace ↑'
+}
+// [AI-ANCHOR: PROJECTS_EN] English translations per project (same index as `apps`)
+const appsEN=[
+ {name:'OPD Waiting Time Analytics',desc:'Spot patients waiting past SLA thresholds and compare individual visit wait times.',problem:'A single average hides how many patients actually waited longer than the target threshold.',solution:'Calculates wait time from department check-in to doctor consultation, filters out missing or reversed timestamps, and counts strict SLA breaches (> 30 min).',impact:'Separates SLA breach cases from raw averages so clinics can pinpoint bottlenecks and prioritize care.'},
+ {name:'Meeting Room Booking',desc:'Check room availability and reserve slots with equipment from a single unified calendar.',problem:'Requesters need immediate visibility into room availability before notifying attendees.',solution:'Displays all rooms and time slots together, prevents double-booking, and notifies staff via LINE.',impact:'Centralizes room schedules, equipment prep, and LINE confirmations—eliminating double bookings.'},
+ {name:'Receivables Aging Tracker',desc:'Segment unpaid balances by overdue aging buckets to prioritize financial follow-ups.',problem:'Total unpaid figures alone do not reveal which accounts are most overdue.',solution:'Splits overdue days into non-overlapping aging buckets (0–30, 31–60, >60 days), imports SAP files, and calculates share of total.',impact:'Automates aging segmentation with SAP .xlsx imports and instant audit exports for finance teams.'},
+ {name:'IT Service Desk & Project Gantt',desc:'Log IT tickets, track subtasks, and compare planned vs. actual timelines on a Gantt chart.',problem:'When multiple staff handle an issue, requesters lose visibility into current progress.',solution:'Tracks full ticket history, links subtasks to project schedules, and generates Before/After summaries for department leads.',impact:'Brings full ticket transparency with Gantt tracking and Before/After impact reports on one screen.'},
+ {name:'Annual Health Check System',desc:'Schedule checkup rounds and monitor live remaining seats before employee registration.',problem:'Each time slot has strict capacity; looking only at daily totals leads to morning bottlenecks.',solution:'Tracks registrations per slot in real time, enforces eligibility rules, and auto-closes full rounds.',impact:'Automates seat quotas and eligibility checks while exporting department-level Excel & PDF reports.'},
+ {name:'Asset Register',desc:'Search equipment location and live operational status before checkout.',problem:'Identical equipment models can be spread across departments or under maintenance.',solution:'Maps unique asset IDs to location and live status so staff instantly separate ready-to-use gear from repairs.',impact:'Instant lookup by asset code keeps ready, loaned, and under-repair hardware clearly separated.'},
+ {name:'Document X',desc:'Centralized hospital circulars and department documents with role-based permissions and LINE alerts.',problem:'Staff struggle to locate the latest approved circular and verify access permissions.',solution:'Organizes PDFs by category with an inline viewer, team-to-department mapping, and LINE push notifications.',impact:'Unifies organizational circulars with department-level RBAC and instant LINE distribution.'}
+]
+const thCache={text:{},html:{}}
+document.querySelectorAll('[data-i18n]').forEach(el=>thCache.text[el.dataset.i18n]=el.textContent)
+document.querySelectorAll('[data-i18n-html]').forEach(el=>thCache.html[el.dataset.i18nHtml]=el.innerHTML)
+const thAppsBackup=apps.map(a=>({name:a[0],desc:a[6],problem:a[7],solution:a[8]}))
+const thImpactsBackup=caseDetails.map(c=>c.impact)
+let currentLang=localStorage.getItem('anan_lang')==='en'?'en':'th'
+const origFilter=filter
+filter=function(){
+ origFilter()
+ if(currentLang==='en'){
+  const visible=projectCards.filter(c=>!c.hidden).length
+  $('project-count').textContent=visible+(visible===1?' project':' projects')+(activeSkill?' · Skill: '+activeSkill:'')
+ }
+}
+const origLaunch=launch
+launch=function(i,details=false){
+ origLaunch(i,details)
+ if(currentLang==='en'&&details){
+  const p=$('bodyPanel')
+  const hs=p.querySelectorAll('h3')
+  hs.forEach(h=>{if(h.textContent==='โจทย์ของผู้ใช้งาน')h.textContent='User Problem';if(h.textContent==='วิธีออกแบบ')h.textContent='Design & Approach'})
+  const imp=p.querySelector('.case-impact b')
+  if(imp)imp.textContent='Impact:'
+  const tryBtn=p.querySelector('button.primary')
+  if(tryBtn)tryBtn.textContent='Try with Mock Data ↗'
+ }
+}
+function applyLang(lang){
+ currentLang=lang
+ localStorage.setItem('anan_lang',lang)
+ document.documentElement.lang=lang
+ if(window.syncWorkflowLang)window.syncWorkflowLang()
+ document.querySelectorAll('#lang-toggle span').forEach(s=>s.classList.toggle('on',s.dataset.lang===lang))
+ document.querySelectorAll('[data-i18n]').forEach(el=>{
+  const k=el.dataset.i18n
+  el.textContent=lang==='en'?(i18nEN[k]||thCache.text[k]):thCache.text[k]
+ })
+ document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+  const k=el.dataset.i18nHtml
+  el.innerHTML=lang==='en'?(i18nEN[k]||thCache.html[k]):thCache.html[k]
+ })
+ query.placeholder=lang==='en'?'Search projects, e.g. OPD':'ค้นหาผลงาน เช่น OPD'
+ $('cmd-input').placeholder=lang==='en'?'Type a system or command, e.g. OPD, Booking, PDF...':'พิมพ์ชื่อระบบหรือคำสั่ง เช่น จองห้อง, OPD, พิมพ์ PDF...'
+ const filterLabels=lang==='en'?['All','Web Apps','Data & Analytics']:['ทั้งหมด','เว็บแอป','งานข้อมูล']
+ const filterKeys=['ทั้งหมด','เว็บแอป','งานข้อมูล']
+ Array.from($('filters').children).forEach((b,idx)=>{
+  b.textContent=filterLabels[idx]
+  b.onclick=()=>{cat=filterKeys[idx];filter()}
+  b.setAttribute('aria-pressed',cat===filterKeys[idx])
+ })
+ apps.forEach((a,idx)=>{
+  const src=lang==='en'?appsEN[idx]:thAppsBackup[idx]
+  a[0]=src.name;a[6]=src.desc;a[7]=src.problem;a[8]=src.solution
+  caseDetails[idx].impact=lang==='en'?appsEN[idx].impact:thImpactsBackup[idx]
+  const card=projectCards[idx]
+  if(card){
+   const h3=card.querySelector('h3'),p=card.querySelector('p')
+   if(h3)h3.textContent=src.name
+   if(p)p.textContent=src.desc
+   const btns=card.querySelectorAll('button.text')
+   if(idx===6&&btns[0])btns[0].textContent=lang==='en'?'View Guide ↗':'ดูวิธีใช้งาน ↗'
+   else{
+    if(btns[0])btns[0].textContent=lang==='en'?'Try Demo ↗':'ทดลองใช้ ↗'
+    if(btns[1])btns[1].textContent=lang==='en'?'Case Study →':'อ่านกรณีศึกษา →'
+   }
+  }
+ })
+ filter()
+}
+$('lang-toggle').onclick=()=>applyLang(currentLang==='th'?'en':'th')
+if(currentLang==='en')applyLang('en')
+
+
+// Interactive 5-Layer Workflow Engine (Auto-cycle + Hover/Click + 3D Tilt + Spotlight)
+;(function(){
+ const shell=$('wf-shell'),stage=$('wf-stage'),list=$('wf-list'),fill=$('wf-rail-fill'),statusEl=$('wf-status-text')
+ if(!shell||!list)return
+ const layers=Array.from(list.querySelectorAll('.wf-layer'))
+ const segs=Array.from($('wf-progress').children)
+ const statusTH=[
+  '01/05 · เข้าใจบริบทการทำงาน แกะ Pain Point จริง',
+  '02/05 · วางขอบเขตงาน, Flow, โครงสร้าง DB และ UI',
+  '03/05 · สร้าง Web App, API, LINE & SAP',
+  '04/05 · Demo ใช้งานจริง ปรับจูนตาม Feedback',
+  '05/05 · Deploy ขึ้นระบบจริง พร้อมคู่มือ'
+ ]
+ const statusEN=[
+  '01/05 · Understanding workflows & real pain points',
+  '02/05 · Defining scope, workflow, DB schema & UI',
+  '03/05 · Building Web App, API, LINE & SAP',
+  '04/05 · Running live demo & refining feedback',
+  '05/05 · Deploying to production with user manual'
+ ]
+ const railStops=[8,30,52,74,98]
+ let cur=0,paused=false,timer=null
+ function setStep(i){
+  cur=i
+  layers.forEach((el,idx)=>{
+   el.classList.toggle('is-active',idx===i)
+   el.classList.toggle('is-done',idx<i)
+  })
+  segs.forEach((s,idx)=>{
+   s.classList.toggle('active',idx===i)
+   s.classList.toggle('done',idx<i)
+  })
+  if(fill)fill.style.height=railStops[i]+'%'
+  if(statusEl){
+   const isEN=document.documentElement.lang==='en'
+   statusEl.textContent=(isEN?statusEN:statusTH)[i]
+  }
+ }
+ window.syncWorkflowLang=()=>setStep(cur)
+ layers.forEach((el,idx)=>{
+  el.addEventListener('mouseenter',()=>{paused=true;setStep(idx)})
+  el.addEventListener('click',()=>{paused=true;setStep(idx)})
+  el.addEventListener('focus',()=>{paused=true;setStep(idx)})
+ })
+ shell.addEventListener('mouseleave',()=>{
+  paused=false
+  shell.style.transform=''
+ })
+ shell.addEventListener('pointermove',e=>{
+  if(window.innerWidth<850)return
+  const r=shell.getBoundingClientRect()
+  const px=(e.clientX-r.left)/r.width
+  const py=(e.clientY-r.top)/r.height
+  stage.style.setProperty('--wx',(px*100).toFixed(1)+'%')
+  stage.style.setProperty('--wy',(py*100).toFixed(1)+'%')
+  const rx=((0.5-py)*7).toFixed(2)
+  const ry=((px-0.5)*8).toFixed(2)
+  shell.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`
+ })
+ setStep(0)
+ timer=setInterval(()=>{if(!paused)setStep((cur+1)%layers.length)},2400)
+})()
+
+
+// 60fps Mobile Drawer, Reading Progress Bar, Back-to-Top & GPU Scroll Reveal
+;(function(){
+ // Mobile Drawer
+ const mBtn=$('mob-menu-btn'),mDrawer=$('mob-drawer'),mDrop=$('mob-backdrop'),mCmd=$('mob-open-cmd')
+ function closeMob(){
+  if(!mDrawer)return
+  mDrawer.classList.remove('open');mDrop.classList.remove('open')
+  mBtn.setAttribute('aria-expanded','false')
+ }
+ if(mBtn&&mDrawer&&mDrop){
+  mBtn.addEventListener('click',()=>{
+   const open=!mDrawer.classList.contains('open')
+   mDrawer.classList.toggle('open',open);mDrop.classList.toggle('open',open)
+   mBtn.setAttribute('aria-expanded',String(open))
+  })
+  mDrop.addEventListener('click',closeMob)
+  mDrawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMob))
+  if(mCmd)mCmd.addEventListener('click',()=>{closeMob();if($('open-cmd'))$('open-cmd').click()})
+  window.addEventListener('keydown',e=>{if(e.key==='Escape')closeMob()})
+  window.addEventListener('resize',()=>{if(window.innerWidth>820)closeMob()},{passive:true})
+ }
+
+ // Top Reading Progress Bar + Back-to-Top (rAF throttled, passive scroll)
+ const bar=$('scroll-bar'),topBtn=$('to-top')
+ let ticking=false
+ function updateScroll(){
+  ticking=false
+  const h=document.documentElement.scrollHeight-window.innerHeight
+  const p=h>0?Math.min(1,Math.max(0,window.scrollY/h)):0
+  if(bar)bar.style.transform='scaleX('+p.toFixed(4)+')'
+  if(topBtn)topBtn.classList.toggle('show',window.scrollY>420)
+ }
+ window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(updateScroll)}},{passive:true})
+ updateScroll()
+ if(topBtn)topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))
+
+ // Silky GPU Scroll Reveal for all sections & cards
+ const targets=document.querySelectorAll('#work > h2, #work > p, .privacy-pill, .tools, #grid article, .pillar, .exp-head, .exp-item, .contact-card')
+ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const io=new IntersectionObserver(entries=>{
+   entries.forEach(en=>{
+    if(en.isIntersecting){
+     en.target.classList.add('sr-in')
+     io.unobserve(en.target)
+    }
+   })
+  },{threshold:0.06,rootMargin:'0px 0px -28px 0px'})
+  targets.forEach((el,idx)=>{
+   el.classList.add('sr-item')
+   if(el.matches('#grid article'))el.style.transitionDelay=((idx%2)*75)+'ms'
+   if(el.matches('.pillar'))el.style.transitionDelay=((idx%3)*65)+'ms'
+   io.observe(el)
+  })
+ }
+})()
+
 </script></body></html>
