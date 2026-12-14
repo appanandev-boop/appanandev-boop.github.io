@@ -27,7 +27,7 @@
      Note: Keep `stack` labels aligned with Skills cards so skill-to-project filtering works.
   3. [AI-ANCHOR: PROJECTS_EN] -> Append matching index object to `const appsEN = [...]`
      Schema: { name: 'EN Title', desc: '...', problem: '...', solution: '...', impact: '...' }
-  4. [AI-ANCHOR: HERO_STATS] -> Update project count text ('7 ระบบ' & i18nEN.stat2Val '7 Systems')
+  4. [AI-ANCHOR: HERO_STATS] -> Update project count text ('8 ระบบ' & i18nEN.stat2Val '8 Systems')
      to match the new total number of systems.
   5. (Optional Screenshots) -> Place redacted PNGs in a folder beside index.html
      (e.g. `MyApp-Redacted/01-home.png`) and attach a gallery following the
@@ -686,10 +686,10 @@ dialog[open]{animation:deskOpen .3s cubic-bezier(.22,1,.36,1)}
 <p data-i18n="heroLead">ไม่ใช่แค่เขียนโค้ดให้รันผ่าน แต่เปลี่ยนงานหลังบ้านที่ซับซ้อนและ Pain Point หน้างานโรงพยาบาล ให้เป็นระบบที่ลื่นไหล — ออกแบบครบตั้งแต่ Database, API, Automation ไปจนถึง Data Dashboard ที่วัดผลได้จริง</p>
 <div class="actions"><button class="primary" onclick="launch(0)"><span data-i18n="btnWorkspace">ทดลองเล่นเดโม</span> <span>↗</span></button><a class="outline" href="#work" data-i18n="btnWork">ดูผลงาน ↓</a></div>
 <div class="print-contact"><span>Email: app.anan.dev@gmail.com</span><span>LINE ID: sauapp</span><span>GitHub: github.com/appanandev-boop</span><span>Portfolio: appanandev-boop.github.io</span></div>
-<!-- [AI-ANCHOR: HERO_STATS] Update stat2Val ('7 ระบบ') & i18nEN.stat2Val ('7 Systems') when adding projects -->
+<!-- [AI-ANCHOR: HERO_STATS] Update stat2Val ('8 ระบบ') & i18nEN.stat2Val ('8 Systems') when adding projects -->
 <div class="hero-stats">
 <div><strong data-i18n="stat1Val">8+ ปี</strong><span data-i18n="stat1Sub">สายงาน IT โรงพยาบาล</span></div>
-<div><strong data-i18n="stat2Val">7 ระบบ</strong><span data-i18n="stat2Sub">เว็บแอปและงานข้อมูล</span></div>
+<div><strong data-i18n="stat2Val">8 ระบบ</strong><span data-i18n="stat2Sub">เว็บแอปและงานข้อมูล</span></div>
 <div><strong>Full-Stack<em>+</em></strong><span id="stack-rotator" class="stack-rotator">PHP · Python · SQL</span></div>
 </div>
 </div>
@@ -915,6 +915,7 @@ $('min').onclick=()=>{desk.close();mini.hidden=false}
 $('max').onclick=()=>desk.classList.toggle('big')
 mini.onclick=()=>launch(idx,study)
 function launch(i,details=false){
+if(i===7)details=true
 idx=i;study=details;mini.hidden=true
 $('caption').textContent=details?'Case Study':'Anan Workspace · Interactive Demo'
 $('heading').textContent=apps[i][0]
@@ -929,7 +930,7 @@ if(details){
   +'<div class="cs-box"><h3>โจทย์ของผู้ใช้งาน</h3><p>'+apps[i][7]+'</p></div>'
   +'<div class="cs-box sol"><h3>วิธีออกแบบ</h3><p>'+apps[i][8]+'</p></div>'
   +'</div>'
-  +'<button class="primary" onclick="launch(idx,false)">ทดลองเล่นเดโมเสมือนจริง ↗</button>'
+  +(i===7?'':'<button class="primary" onclick="launch(idx,false)">ทดลองเล่นเดโมเสมือนจริง ↗</button>')
 }else{
  const k=choice[i]||0
  let ui='',summary=''
@@ -1057,7 +1058,7 @@ if(details){
  panel.innerHTML='<p style="margin-bottom:8px">'+apps[i][6]+'</p>'+ui+'<output id="result">'+summary+'</output><div class="flex spread"><small>ข้อมูลจำลองในหน้านี้เท่านั้น · รีโหลดเพื่อล้างข้อมูล</small><button onclick="reset();launch(idx,false)">รีเซ็ตทุกเดโม</button></div>'
 }
 desk.onkeydown=null
-if(details&&(i===1||i===2||i===3||i===4||i===6))mountGallery(panel,i)
+if(details&&(i===1||i===2||i===3||i===4||i===6||i===7))mountGallery(panel,i)
 if(!desk.open)desk.showModal()
 desk.scrollTop=0
 }
@@ -1268,9 +1269,25 @@ for(const category of ['เว็บแอป','งานข้อมูล']){
   if(apps[index][3]===category)$('grid').append(card)
  }
 }
+const insatRows=[["เมนู","เริ่มจากเมนู INSAT","เลือกเมนูตามขั้นตอน ตั้งแต่สร้างรอบไปจนถึงส่งออกรายงาน","Menu","Start from the INSAT menu","Choose a task from round setup through reporting."],["รอบประเมิน","ตั้งช่วงประเมิน","เลือกรอบ กำหนดวันเริ่ม วันสิ้นสุด และสถานะก่อนบันทึก","Rounds","Set an assessment window","Choose a round and set its dates and status."],["ผู้ประเมิน","จัดรายชื่อผู้ประเมิน","เลือกรอบ ค้นหาพนักงาน แล้วตรวจแท็บที่เพิ่มแล้วก่อนเพิ่มรายชื่อ","Evaluators","Manage evaluators","Select a round, search for employees, and check the added list."],["หน่วยงาน","เปิดหน่วยงานที่รับการประเมิน","ขยายสายงานเพื่อดูแผนก และตรวจสวิตช์เปิดใช้งาน","Departments","Manage participating departments","Expand a division to find its departments and review their enabled status."],["เกณฑ์คะแนน","จัดหัวข้อและเกณฑ์ 1–5","เลือกรอบ ค้นหัวข้อ แล้วตรวจสถานะก่อนเพิ่มหรือคัดลอกจากรอบก่อน","Criteria","Manage topics and scoring criteria","Choose a round, search topics, and review their status."],["Excel","ส่งออกรายงาน Excel","เลือกรอบ สายงาน และแผนก แล้วดาวน์โหลดไฟล์สรุปคะแนนและความคิดเห็น","Excel","Export Excel reports","Filter by round, division, and department, then download scores and comments."],["Dashboard","กรองภาพรวมความคืบหน้า","เลือกรอบและสายงานเพื่อดูความคืบหน้าของกลุ่มที่ต้องการ","Dashboard","Filter assessment progress","Choose a round and division to review progress."],["ตาราง","ดูหัวตารางสรุป","มุมมองตารางแยกจำนวนผู้รับการประเมิน เสร็จแล้ว รอดำเนินการ และความคืบหน้า ภาพนี้แสดงหัวตาราง","Table","Read the summary columns","The table separates eligible participants, completed and pending evaluations, and progress. This image shows the column headers."]]
+function getInsatGallery(){return insatRows.map(([tab,title,caption,enTab,enTitle,enCaption],index)=>[
+ String(index+1).padStart(2,'0'),...(currentLang==='en'?[enTab,enTitle,enCaption]:[tab,title,caption])
+])}
+const insatCard=document.createElement('article')
+insatCard.id='insat'
+insatCard.innerHTML='<button class="preview" style="--bg:#143452" aria-label="เปิดแกลเลอรี INSAT"><img style="width:94%;display:block;margin:auto;border-radius:9px" alt="เมนูระบบประเมินผล INSAT" src="INSAT-Redacted/01.png"><span>ดูวิธีใช้ · 8 ภาพ ↗</span></button><h3></h3><p></p><button class="text accent">ดูวิธีใช้งาน ↗</button>'
+apps.push(["INSAT ระบบประเมินผลภายใน","INSAT","Internal Assessment · Dashboard · Excel","เว็บแอป","","","จัดรอบประเมิน ผู้ประเมิน หน่วยงาน และติดตามผลในระบบเดียว","เจ้าหน้าที่ HR ต้องรู้ว่ารอบไหนกำลังเปิด ใครต้องประเมิน และสายงานไหนยังดำเนินการไม่ครบ","แยกการตั้งค่ารอบ รายชื่อ หน่วยงาน และเกณฑ์คะแนน แล้วสรุปความคืบหน้าและส่งออก Excel"])
+caseDetails.push({stack:['Dashboard','รายงาน Excel'],impact:'รวมการตั้งค่า ติดตามความคืบหน้า และส่งออกรายงานของรอบประเมินไว้ในระบบเดียว'})
+for(const skill of ['Dashboard','รายงาน Excel'])if(skillMap[skill])skillMap[skill].push(7)
+insatCard.querySelector('h3').textContent=apps[7][0]
+insatCard.querySelector('p').textContent=apps[7][6]
+projectCards.push(insatCard)
+$('grid').insertBefore(insatCard,projectCards[0])
+insatCard.querySelectorAll('button').forEach(button=>button.onclick=()=>launch(7,true))
+filter()
 function mountGallery(panel,project){
- const gallery=project===2?debtGallery:project===6?documentGallery:project===4?healthGallery:project===3?itGallery:bookingGallery
- const photoURL=i=>(project===2?'Debt-Redacted/':project===6?'DocumentX-Redacted/':project===4?'Health-Redacted/':project===3?'IT-Redacted/':'Room-Booking-Redacted/')+gallery[i][0]+'.png'
+ const gallery=project===7?getInsatGallery():project===2?debtGallery:project===6?documentGallery:project===4?healthGallery:project===3?itGallery:bookingGallery
+ const photoURL=i=>(project===7?'INSAT-Redacted/':project===2?'Debt-Redacted/':project===6?'DocumentX-Redacted/':project===4?'Health-Redacted/':project===3?'IT-Redacted/':'Room-Booking-Redacted/')+gallery[i][0]+'.png'
  const root=document.createElement('div')
  root.className='shots'
  root.innerHTML='<div class="rail"></div><div class="stage"><img tabindex="0" role="button" alt=""></div><div class="flex spread"><button aria-label="ภาพก่อนหน้า">←</button><b aria-live="polite"></b><button aria-label="ภาพถัดไป">→</button><button>ขยายภาพ</button></div><div class="timeline" aria-hidden="true"><span></span></div><h3></h3><p></p><small>ภาพหน้าจอประกอบการใช้งาน · ปกปิดข้อมูลภายในแล้ว</small>'
@@ -1353,7 +1370,7 @@ const i18nEN={
  heroLead:"I don't just write code that runs—I turn complex hospital back-office workflows and frontline pain points into seamless systems, engineered end-to-end from Database, API, and Automation to measurable Data Dashboards.",
  btnWorkspace:'Try Live Demos',btnWork:'Explore Work ↓',
  wfHead:'End-to-End Workflow',wf1Title:'On-Site Discovery & RQ',wf1Sub:'Understand workflows & uncover real pain points',wf2Title:'Scope & System Design',wf2Sub:'Define scope, workflow, DB schema & UI',wf3Title:'System Development',wf3Sub:'Build Web App, API, LINE & SAP',wf4Title:'Demo & Iterate',wf4Sub:'Run live demo & refine from feedback',wf5Title:'Deliver & Handover',wf5Sub:'Deploy to production with user manual',wfOwner:'5 Layers · Full Ownership',
- stat1Val:'8+ Years',stat1Sub:'Hospital IT & Dev',stat2Val:'7 Systems',stat2Sub:'Web Apps & Data',
+ stat1Val:'8+ Years',stat1Sub:'Hospital IT & Dev',stat2Val:'8 Systems',stat2Sub:'Web Apps & Data',
  workTitle:'Selected Work',workSub:'Explore how each system solves real bottlenecks, or try the interactive simulations.',
  privacyText:'All screenshots are redacted for organizational privacy (Data Redacted)',
  btnClear:'Clear',emptyText:'No matching projects found. Try a different keyword or category.',
@@ -1401,6 +1418,7 @@ const appsEN=[
 const thCache={text:{},html:{}}
 document.querySelectorAll('[data-i18n]').forEach(el=>thCache.text[el.dataset.i18n]=el.textContent)
 document.querySelectorAll('[data-i18n-html]').forEach(el=>thCache.html[el.dataset.i18nHtml]=el.innerHTML)
+appsEN.push({"name":"INSAT Internal Assessment","desc":"Manage rounds, evaluators, departments, and progress in one place.","problem":"HR needs to know which rounds are open and which groups are still pending.","solution":"Configure rounds, evaluators, departments, and scoring criteria, then track results and export to Excel.","impact":"Brings assessment setup, follow-up, and reporting into one workflow."})
 const thAppsBackup=apps.map(a=>({name:a[0],desc:a[6],problem:a[7],solution:a[8]}))
 const thImpactsBackup=caseDetails.map(c=>c.impact)
 let currentLang=localStorage.getItem('anan_lang')==='en'?'en':'th'
@@ -1459,7 +1477,7 @@ function applyLang(lang){
    if(h3)h3.textContent=src.name
    if(p)p.textContent=src.desc
    const btns=card.querySelectorAll('button.text')
-   if(idx===6&&btns[0])btns[0].textContent=lang==='en'?'View Guide ↗':'ดูวิธีใช้งาน ↗'
+   if((idx===6||idx===7)&&btns[0])btns[0].textContent=lang==='en'?'View Guide ↗':'ดูวิธีใช้งาน ↗'
    else{
     if(btns[0])btns[0].textContent=lang==='en'?'Try Demo ↗':'ทดลองใช้ ↗'
     if(btns[1])btns[1].textContent=lang==='en'?'Case Study →':'อ่านกรณีศึกษา →'
@@ -1638,4 +1656,5 @@ if(currentLang==='en')applyLang('en')
   .catch(()=>{})
 })()
 
-</script></body></html>
+</script><script>if(location.hash==='#insat-gallery')requestAnimationFrame(()=>{insatCard.scrollIntoView();launch(7,true)})</script>
+</body></html>
