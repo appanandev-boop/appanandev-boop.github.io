@@ -104,6 +104,28 @@ dialog{color:inherit;background:#0d1b2a;border:1px solid #2e4359;border-radius:1
  .skill-list{gap:4px!important}
  .skill-list li,.ai-card .skill-list li{font-size:10px!important;padding:2px 7px!important;background:#f1f5f9!important;color:#0f172a!important;border:1px solid #cbd5e1!important;border-radius:4px!important}
  .ai-card .skill-list li{background:#ccfbf1!important;border-color:#5eead4!important;color:#115e59!important}
+ .skill-hint{display:none!important}
+ .exp-section{width:100%!important;margin:12px 0 0!important;padding:0!important;break-inside:avoid}
+ .exp-head{margin-bottom:8px!important}
+ .exp-head h2{font-size:15px!important;margin:0!important}
+ .exp-head span{font-size:10px!important;color:#0d9488!important}
+ .timeline-list{gap:7px!important;padding-left:14px!important}
+ .timeline-list::before{background:#0d9488!important;left:4px!important}
+ .timeline-list::after,.exp-item::after,.exp-badge::before{display:none!important}
+ .exp-item{padding:8px 11px!important;background:#f8fafc!important;border:1px solid #cbd5e1!important;border-radius:6px!important;break-inside:avoid}
+ .exp-item::before{left:-14px!important;top:13px!important;width:9px!important;height:9px!important;border-color:#0d9488!important;background:#fff!important}
+ .exp-item.current::before{background:#0d9488!important}
+ .exp-role h3{font-size:12px!important;color:#0f172a!important}
+ .exp-badge{background:#0d9488!important;color:#fff!important;border:0!important;font-size:9px!important}
+ .exp-period{font-size:10px!important;color:#475569!important}
+ .exp-item p{font-size:10.5px!important;color:#334155!important;line-height:1.45!important}
+ .exp-list{grid-template-columns:repeat(2,1fr)!important;gap:4px 12px!important;margin:6px 0 0!important}
+ .exp-list li{font-size:9.8px!important;color:#334155!important;line-height:1.4!important;padding-left:11px!important}
+ .exp-list li::before{background:#0d9488!important;width:4px!important;height:4px!important;top:6px!important}
+ .exp-list b{color:#0f172a!important}
+ .e2e-flow{margin-top:7px!important;padding-top:6px!important;border-top:1px solid #cbd5e1!important;gap:4px!important}
+ .e2e-step{font-size:9px!important;padding:2px 6px!important;background:#ecfdf5!important;color:#0f4c45!important;border:1px solid #99f6e4!important}
+ .e2e-arrow{color:#64748b!important;font-size:10px!important}
 }
 .shots{margin:14px 0 28px}.shots .stage{background:#071320;overflow:auto;border-radius:12px;touch-action:pan-y pinch-zoom}.stage img{width:100%;height:clamp(220px,43vh,440px);object-fit:contain;display:block;cursor:zoom-in}.stage.zoom{touch-action:auto}.stage.zoom img{width:auto;height:auto;min-width:100%;max-height:none;cursor:zoom-out}.shots .flex{gap:7px;margin:10px 0}.shots button{padding:7px 13px}.shots .rail{display:flex;gap:6px;margin:12px 0;overflow:auto}.rail button{white-space:nowrap;font-size:14px;flex:1}.rail button[aria-pressed=true]{color:#08121e;background:var(--mint)}.shots p{margin-bottom:8px}.shots h3{font-size:21px}:is(#room-booking,#it-projects,#health-check,#document-x,#debt-followup) .preview img{width:94%;display:block;margin:auto;border-radius:9px;transition:transform .3s}:is(#room-booking,#it-projects,#health-check,#document-x,#debt-followup) .preview:hover img{transform:scale(1.025)}:is(#room-booking,#it-projects,#health-check,#document-x,#debt-followup) .preview span{position:absolute;bottom:4%;right:4%;padding:5px 12px;background:#0c223be6;color:white;border-radius:8px;font-weight:600;font-size:13px;border:1px solid #ffffff1a}#room-booking{scroll-margin-top:84px}
 
@@ -136,7 +158,46 @@ article .text:hover{transform:translateX(4px)}
 .shots .timeline{height:4px;border-radius:6px;background:#24384c;overflow:hidden;margin:8px 0 16px}
 .shots .timeline span{display:block;height:100%;background:var(--mint);transform-origin:left;transition:transform .25s ease}
 .shots .stage:not(.zoom) img{object-fit:contain}
-.back-top{border:1px solid #34485c;border-radius:9px;padding:7px 13px}.contact-wrap{width:min(90%,1180px);margin:46px auto 0}
+.back-top{border:1px solid #34485c;border-radius:9px;padding:7px 13px}.case-meta{margin:0 0 18px;padding:14px 16px;border-radius:12px;background:#112336;border:1px solid #284158}
+.case-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.case-tags span{font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;background:#163847;color:#9ff4de;border:1px solid #79efd133}
+.case-impact{font-size:14px;color:#d6e9f7;line-height:1.6;margin:0!important}
+.case-impact b{color:var(--mint);margin-right:6px}
+.profile-skill-group li{cursor:pointer}
+.profile-skill-group li.active-skill{background:#1b4f58!important;border-color:var(--mint)!important;color:#fff!important;box-shadow:0 0 0 2px #79efd133}
+.skill-hint{font-size:12.5px;color:#7f9ab2;font-weight:400;margin-left:8px}
+.exp-section{width:min(90%,1180px);margin:52px auto 0;padding:0}
+.exp-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.exp-head h2{font-size:clamp(26px,2.6vw,36px)}
+.exp-head span{font-size:13.5px;color:var(--mint);font-weight:600}
+.timeline-list{position:relative;display:grid;gap:16px;padding-left:32px;overflow:visible}
+.timeline-list::before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,#79efd1aa,#2b455b 75%,#1b2f42)}
+.timeline-list::after{content:"";position:absolute;left:6.5px;bottom:14px;width:3px;height:48px;border-radius:99px;background:linear-gradient(180deg,transparent,#79efd1,#e6fff8,transparent);filter:drop-shadow(0 0 6px #79efd1);animation:timelineFlow 3.4s cubic-bezier(.4,0,.2,1) infinite;pointer-events:none}
+.exp-item{position:relative;padding:18px 20px;border-radius:13px;background:#0d1e2e;border:1px solid #263f54;transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .24s,background .24s,box-shadow .24s}
+.exp-item:hover{transform:translateX(4px);border-color:#79efd177;background:#112639;box-shadow:0 12px 28px #00000044}
+.exp-item::before{content:"";position:absolute;left:-30px;top:24px;width:12px;height:12px;border-radius:50%;background:#07111c;border:2.5px solid var(--mint);box-shadow:0 0 10px #79efd166;z-index:2;animation:nodeBlink 3s ease-in-out infinite}
+.exp-item::after{content:"";position:absolute;left:-18px;top:29px;width:18px;height:1.5px;background:linear-gradient(90deg,#79efd188,#2b455b);pointer-events:none}
+.exp-item.current::before{background:var(--mint);box-shadow:0 0 0 0 #79efd188,0 0 12px #79efd1;animation:radarPulse 2.2s ease-out infinite}
+.exp-item:hover::before{background:var(--mint)}
+.exp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.exp-role{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.exp-role h3{font-size:18px;margin:0;color:#f2f8ff}
+.exp-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:#12383e;color:var(--mint);border:1px solid #79efd155}
+.exp-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint);animation:dotPulse 1.8s ease-in-out infinite}
+@keyframes radarPulse{0%{box-shadow:0 0 0 0 #79efd199,0 0 12px #79efd1}70%{box-shadow:0 0 0 11px #79efd100,0 0 16px #79efd1}100%{box-shadow:0 0 0 0 #79efd100,0 0 12px #79efd1}}
+@keyframes nodeBlink{0%,100%{box-shadow:0 0 6px #79efd144;border-color:#79efd1aa}50%{box-shadow:0 0 14px #79efd1cc;border-color:#c4fff0}}
+@keyframes timelineFlow{0%{transform:translateY(0);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translateY(-195px);opacity:0}}
+.exp-period{font:600 12.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8fa8be}
+.exp-item p{font-size:14.5px;line-height:1.7;color:#b2c6da;margin:0}
+.exp-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px}
+.exp-list li{position:relative;padding-left:15px;font-size:13.5px;line-height:1.6;color:#9eb5ca}
+.exp-list li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 6px #79efd188}
+.exp-list b{color:#e6f5ff;font-weight:600}
+.e2e-flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff12}
+.e2e-step{font:600 11.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;padding:4px 9px;border-radius:6px;background:#122b3d;color:#a6f6e1;border:1px solid #79efd133}
+.e2e-arrow{color:#5e8199;font-size:12px}
+@media(max-width:720px){.exp-list{grid-template-columns:1fr}}
+.contact-wrap{width:min(90%,1180px);margin:46px auto 0}
 .contact-card{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:clamp(22px,3.2vw,32px);border-radius:16px;background:linear-gradient(135deg,#0f2335 0%,#0b1927 60%,#11293a 100%);border:1px solid #2b455b;box-shadow:0 16px 40px #00000044}
 .contact-eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mint);margin-bottom:6px}
 .contact-card h2{font-size:clamp(22px,2.4vw,30px);margin-bottom:6px;line-height:1.25}
@@ -262,7 +323,33 @@ article .text:hover{transform:translateX(4px)}
 <a href="#it-gallery"><span><b>ทำให้งานที่ค้างอยู่เห็นได้ชัด</b><small>ติดตามใบงานตั้งแต่รับเรื่องจนถึงสรุปผล</small></span><span aria-hidden="true">↗</span></a>
 <a href="#health-gallery"><span><b>ทำให้ข้อมูลพร้อมใช้หน้างาน</b><small>จัดรอบตรวจและดูความคืบหน้าการลงทะเบียน</small></span><span aria-hidden="true">↗</span></a>
 </div>
-<div class="profile-skills" aria-labelledby="profile-skills-title"><h3 id="profile-skills-title">ทักษะและเครื่องมือ</h3><div class="profile-skill-grid"><div class="profile-skill-group"><h4>พัฒนาเว็บ</h4><ul class="skill-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>jQuery</li><li>PHP</li></ul></div><div class="profile-skill-group"><h4>ฐานข้อมูลและสคริปต์</h4><ul class="skill-list"><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Python</li></ul></div><div class="profile-skill-group"><h4>วิเคราะห์ข้อมูลและรายงาน</h4><ul class="skill-list"><li>Dashboard</li><li>KPI</li><li>รายงาน Excel</li></ul></div><div class="profile-skill-group"><h4>เชื่อมต่อระบบ เซิร์ฟเวอร์ และเผยแพร่</h4><ul class="skill-list"><li>LINE Messaging API</li><li>SMS</li><li>Omise</li><li>Server Setup (PHP / Python)</li><li>Domain &amp; SSL</li><li>Git</li><li>GitHub Pages</li></ul></div><div class="profile-skill-group ai-card"><h4><span class="ai-title">AI Coding &amp; Workflow</span><span class="ai-badge">AI-NATIVE</span></h4><p class="ai-note">ใช้ AI Coding Agents เร่งรอบพัฒนา วางโครงสร้าง รีแฟกเตอร์ และตรวจจับบั๊กให้ส่งมอบงานได้ไวขึ้น</p><ul class="skill-list"><li>Codex</li><li>Antigravity</li><li>AI-Assisted Dev</li><li>Agentic Workflow</li></ul></div></div></div><div class="flex" style="gap:10px"><button class="contact-btn" onclick="copyContact()">คัดลอกอีเมลติดต่อ ⎘</button><button onclick="window.print()">พิมพ์โปรไฟล์ / บันทึก PDF ↓</button></div></div></section></div>
+<div class="profile-skills" aria-labelledby="profile-skills-title"><h3 id="profile-skills-title">ทักษะและเครื่องมือ<span class="skill-hint">คลิกที่ป้ายเพื่อกรองผลงาน</span></h3><div class="profile-skill-grid"><div class="profile-skill-group"><h4>พัฒนาเว็บ</h4><ul class="skill-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>jQuery</li><li>PHP</li></ul></div><div class="profile-skill-group"><h4>ฐานข้อมูลและสคริปต์</h4><ul class="skill-list"><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Python</li></ul></div><div class="profile-skill-group"><h4>วิเคราะห์ข้อมูลและรายงาน</h4><ul class="skill-list"><li>Dashboard</li><li>KPI</li><li>รายงาน Excel</li></ul></div><div class="profile-skill-group"><h4>เชื่อมต่อระบบ เซิร์ฟเวอร์ และเผยแพร่</h4><ul class="skill-list"><li>LINE Messaging API</li><li>SMS</li><li>Omise</li><li>Server Setup (PHP / Python)</li><li>Domain &amp; SSL</li><li>Git</li><li>GitHub Pages</li></ul></div><div class="profile-skill-group ai-card"><h4><span class="ai-title">AI Coding &amp; Workflow</span><span class="ai-badge">AI-NATIVE</span></h4><p class="ai-note">ใช้ AI Coding Agents เร่งรอบพัฒนา วางโครงสร้าง รีแฟกเตอร์ และตรวจจับบั๊กให้ส่งมอบงานได้ไวขึ้น</p><ul class="skill-list"><li>Codex</li><li>Antigravity</li><li>AI-Assisted Dev</li><li>Agentic Workflow</li></ul></div></div></div><div class="flex" style="gap:10px"><button class="contact-btn" onclick="copyContact()">คัดลอกอีเมลติดต่อ ⎘</button><button onclick="window.print()">พิมพ์โปรไฟล์ / บันทึก PDF ↓</button></div></div></section></div>
+<section class="exp-section" id="experience" aria-labelledby="exp-title">
+<div class="exp-head"><h2 id="exp-title">เส้นทางประสบการณ์</h2><span>8+ ปี ในสายงาน IT โรงพยาบาล</span></div>
+<div class="timeline-list">
+<div class="exp-item current">
+<div class="exp-top"><div class="exp-role"><h3>Software Developer</h3><span class="exp-badge">PROMOTED · END-TO-END</span></div><span class="exp-period">2565 – ปัจจุบัน (2022 – Present)</span></div>
+<p>ได้รับการโปรโมทจากสายงานซัพพอร์ตมาสู่ทีมพัฒนาเต็มตัว รับผิดชอบระบบแบบ <b>End-to-End</b> ตั้งแต่รับโจทย์จากหน้างานจนขึ้น Production และดูแลต่อเนื่อง</p>
+<ul class="exp-list">
+<li><b>Requirement &amp; Architecture:</b> ลงพื้นที่แกะ Pain Point ร่วมกับแผนกต่างๆ ออกแบบ Flow การใช้งานและโครงสร้างฐานข้อมูล (MySQL / PostgreSQL / MongoDB)</li>
+<li><b>Full-Stack &amp; Integration:</b> พัฒนาเว็บแอปครบทั้งหน้าบ้าน-หลังบ้าน เชื่อมต่อ LINE Messaging API, SMS, Omise และนำเข้าข้อมูลจาก SAP</li>
+<li><b>Data Analytics &amp; Reporting:</b> ออกแบบ Dashboard, KPI วิเคราะห์เวลารอ OPD, ติดตามลูกหนี้ และส่งออกรายงาน Excel / PDF พร้อมใช้ตัดสินใจ</li>
+<li><b>Server, Deploy &amp; SSL:</b> ขึ้นเซิร์ฟเวอร์จริงด้วยตัวเอง ติดตั้ง PHP / Python, ตั้งค่า Domain, SSL (HTTPS) และดูแลระบบหลังเปิดใช้งานจริง</li>
+</ul>
+<div class="e2e-flow" aria-label="ขอบเขตงาน End-to-End"><span class="e2e-step">Requirement</span><span class="e2e-arrow">→</span><span class="e2e-step">DB &amp; UI Design</span><span class="e2e-arrow">→</span><span class="e2e-step">Full-Stack &amp; API</span><span class="e2e-arrow">→</span><span class="e2e-step">Server &amp; SSL</span><span class="e2e-arrow">→</span><span class="e2e-step">Analytics &amp; Ops</span></div>
+</div>
+<div class="exp-item">
+<div class="exp-top"><div class="exp-role"><h3>IT Support</h3><span class="exp-badge" style="background:#14283a;color:#9ed4e8;border-color:#5388a855">APP SUPPORT · MONITORING</span></div><span class="exp-period">พ.ค. 2561 – 2565 (May 2018 – 2022 · 4 ปี)</span></div>
+<p>ดูแลระบบและซัพพอร์ตผู้ใช้งานหน้างานทุกแผนกในโรงพยาบาล เป็นรากฐานสำคัญที่ทำให้เข้าใจ Pain Point จริงก่อนต่อยอดมาพัฒนาระบบเอง</p>
+<ul class="exp-list">
+<li><b>Application Support:</b> ซัพพอร์ตและแก้ปัญหาการใช้งานโปรแกรมหลักของโรงพยาบาล วิเคราะห์ต้นตอของปัญหาและลดงานซ้ำซ้อนให้ผู้ใช้หน้างาน</li>
+<li><b>Firewall &amp; System Monitoring:</b> เฝ้าระวังสถานะ Firewall เครือข่าย และเซิร์ฟเวอร์อย่างต่อเนื่อง เพื่อตรวจจับความผิดปกติและลด Downtime</li>
+<li><b>Capacity Planning &amp; Forecasting:</b> ติดตามอัตราการใช้ Disk คำนวณและพยากรณ์แนวโน้มก่อนพื้นที่เต็ม เพื่อวางแผนขยายทรัพยากรล่วงหน้าได้ตรงจังหวะ</li>
+<li><b>Bridge to Engineering:</b> เก็บข้อมูลปัญหาที่เกิดซ้ำจากหน้างานจริง มาต่อยอดเป็นโจทย์ในการออกแบบซอฟต์แวร์และ Automation ในบทบาท Developer</li>
+</ul>
+</div>
+</div>
+</section>
 <div class="contact-wrap" id="contact"><div class="contact-card"><div><div class="contact-eyebrow">CONTACT</div><h2>พร้อมคุยเรื่องงานและโปรเจกต์ใหม่</h2><p>คลิกคัดลอกอีเมลหรือ LINE ID ด้านข้างเพื่อติดต่อได้ทันที</p></div><div class="contact-grid"><button class="c-pill" onclick="copyText('app.anan.dev@gmail.com','อีเมล')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span><small>Email · คลิกเพื่อคัดลอก</small><b>app.anan.dev@gmail.com</b></span></button><button class="c-pill" onclick="copyText('sauapp','LINE ID')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span><small>LINE ID · คลิกเพื่อคัดลอก</small><b>sauapp</b></span></button><a class="c-pill" href="https://github.com/appanandev-boop" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><small>GitHub</small><b>appanandev-boop ↗</b></span></a></div></div></div>
 <footer><b>Anan Dev</b><a href="https://github.com/appanandev-boop" target="_blank" rel="noopener">github.com/appanandev-boop ↗</a><a class="back-top" href="#">กลับด้านบน ↑</a></footer>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -302,22 +389,43 @@ $('grid').innerHTML=apps.map(([name,short,en,type,bg,c,desc,,,stats],i)=>{
 let s=stats.split('|')
 return '<article><button class="preview" aria-label="ทดลอง '+name+'" style="--bg:'+bg+';--c:'+c+'" onclick="launch('+i+')"><div class="screen" aria-hidden="true"><header><i></i>'+en+'<small>Anan Workspace</small></header><div class="mock"><div class="stats">'+[0,2,4].map(k=>'<span>'+s[k]+'<b>'+s[k+1]+'</b></span>').join('')+'</div><div class="plot">'+mock(i)+'</div></div></div></button><h3>'+name+'</h3><p>'+desc+'</p><button class="text accent" onclick="launch('+i+')">ทดลองใช้ ↗</button><button class="text" onclick="launch('+i+',true)">อ่านกรณีศึกษา →</button></article>'}).join('')
 const projectCards=Array.from($('grid').children)
-let cat='ทั้งหมด'
+const caseDetails=[
+ {stack:['SQL','Python','Dashboard','KPI'],impact:'แยกเคสที่รอเกินเกณฑ์ออกจากค่าเฉลี่ยรวม ช่วยให้แผนกมองเห็นคอขวดและจัดลำดับการดูแลผู้ป่วยได้ชัดขึ้น'},
+ {stack:['PHP','JavaScript','MySQL','LINE Messaging API'],impact:'รวมตารางห้องว่าง อุปกรณ์ และการแจ้งเตือน LINE ไว้จุดเดียว ลดการจองซ้ำซ้อนและการประสานงานหลายช่องทาง'},
+ {stack:['PHP','SQL','SAP Import (.xlsx)','Dashboard','รายงาน Excel'],impact:'จัดกลุ่มอายุหนี้อัตโนมัติ เชื่อมข้อมูลนำเข้าจาก SAP และส่งออกรายงานตรวจสอบได้ทันที ช่วยทีมการเงินจัดลำดับการติดตามได้แม่นยำ'},
+ {stack:['PHP','JavaScript','MySQL','Gantt Chart','Dashboard'],impact:'ติดตามสถานะใบงานตั้งแต่รับเรื่องจนปิดงาน พร้อม Gantt Chart และรายงาน Before/After ให้หัวหน้าแผนกตรวจสอบได้ในหน้าเดียว'},
+ {stack:['PHP','MySQL','รายงาน Excel','PDF'],impact:'คุมโควต้าที่นั่งและเงื่อนไขสิทธิ์ตรวจอัตโนมัติ ป้องกันคิวล้นรอบเช้า และส่งออกรายงานสรุปยอดแยกหน่วยงานได้ทันที'},
+ {stack:['PHP','JavaScript','SQL'],impact:'ค้นหาตำแหน่งและสถานะอุปกรณ์จากรหัสได้ทันที แยกอุปกรณ์พร้อมใช้ออกจากรายการส่งซ่อมหรือถูกยืมได้ชัดเจน'},
+ {stack:['PHP','MySQL','PDF Viewer','RBAC','LINE Messaging API'],impact:'รวมหนังสือเวียนและเอกสารองค์กรไว้ศูนย์กลางเดียว คุมสิทธิ์การมองเห็นระดับทีม/แผนก และแจ้งเตือนผ่าน LINE ได้ทันที'}
+]
+const skillMap={
+ 'HTML':[1,3,4,5,6],'CSS':[1,3,4,5,6],'JavaScript':[1,3,4,5,6],'jQuery':[1,3,4,5,6],'PHP':[1,2,3,4,5,6],
+ 'SQL':[0,1,2,3,4,5,6],'MySQL':[1,2,3,4,5,6],'PostgreSQL':[0,2],'MongoDB':[3,6],'Python':[0,2],
+ 'Dashboard':[0,2,3],'KPI':[0,2,3],'รายงาน Excel':[2,4],
+ 'LINE Messaging API':[1,6],'SMS':[4],'Omise':[2],'Server Setup (PHP / Python)':[1,2,3,4,5,6],'Domain & SSL':[1,2,3,4,5,6],
+ 'Git':[0,1,2,3,4,5,6],'GitHub Pages':[0,1,2,3,4,5,6],
+ 'Codex':[0,1,2,3,4,5,6],'Antigravity':[0,1,2,3,4,5,6],'AI-Assisted Dev':[0,1,2,3,4,5,6],'Agentic Workflow':[0,1,2,3,4,5,6]
+}
+let cat='ทั้งหมด',activeSkill=''
 function filter(){
 let count=0
 const term=query.value.trim().toLowerCase()
+const allowed=activeSkill?(skillMap[activeSkill]||[]):null
 for(const [index,card] of projectCards.entries()){
  const project=apps[index]
- card.hidden=(cat!=='ทั้งหมด'&&cat!==project[3])||!project.join(' ').toLowerCase().includes(term)
+ const matchSkill=!allowed||allowed.includes(index)
+ card.hidden=!matchSkill||(cat!=='ทั้งหมด'&&cat!==project[3])||!project.join(' ').toLowerCase().includes(term)
  if(!card.hidden)count++
 }
 $('empty').hidden=count>0
-$('project-count').textContent=count+' ผลงาน'
-$('clear-query').hidden=!query.value
-for(let b of $('filters').children)b.setAttribute('aria-pressed',cat===b.textContent)}
+$('project-count').textContent=count+' ผลงาน'+(activeSkill?' · ทักษะ: '+activeSkill:'')
+$('clear-query').hidden=!query.value&&!activeSkill
+for(let b of $('filters').children)b.setAttribute('aria-pressed',cat===b.textContent)
+document.querySelectorAll('.profile-skill-group li').forEach(li=>li.classList.toggle('active-skill',li.textContent.trim()===activeSkill))
+}
 for(let t of ['ทั้งหมด','เว็บแอป','งานข้อมูล']){let b=document.createElement('button');b.textContent=t;b.onclick=()=>{cat=t;filter()};$('filters').append(b)}
 query.oninput=filter
-$('clear-query').onclick=()=>{query.value='';filter();query.focus()}
+$('clear-query').onclick=()=>{query.value='';activeSkill='';filter();query.focus()}
 filter()
 let scrollFrame=0
 const profileEl=document.querySelector('.profile'),reduceMotion=matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -340,14 +448,27 @@ if(profileEl&&matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preferen
  profileEl.onpointermove=e=>{const r=profileEl.getBoundingClientRect();profileEl.style.setProperty('--bg-x',(((e.clientX-r.left)/r.width-.5)*28).toFixed(1)+'px')}
  profileEl.onpointerleave=()=>profileEl.style.setProperty('--bg-x','0px')
 }
-document.querySelectorAll('.profile-skill-group li').forEach((li,i)=>li.style.setProperty('--i',i))
+document.querySelectorAll('.profile-skill-group li').forEach((li,i)=>{
+ li.style.setProperty('--i',i)
+ li.title='คลิกเพื่อดูผลงานที่เกี่ยวข้อง'
+ li.onclick=()=>{
+  const name=li.textContent.trim()
+  activeSkill=activeSkill===name?'':name
+  cat='ทั้งหมด';query.value='';filter()
+  if(activeSkill){
+   const n=(skillMap[activeSkill]||[]).length
+   $('work').scrollIntoView({behavior:'smooth'})
+   showToast('กรองผลงานที่ใช้ '+activeSkill+' ('+n+' ระบบ)')
+  }else showToast('แสดงผลงานทั้งหมดแล้ว')
+ }
+})
 document.querySelectorAll('.profile-skill-group').forEach(card=>{
  card.onpointermove=e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')}
 })
 if('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-preference)').matches){
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:.3,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:550,delay:Number(e.target.dataset.delay||0),easing:'ease-out',fill:'backwards'});reveal.unobserve(e.target)}}))
 document.querySelectorAll('article').forEach(el=>reveal.observe(el))
-document.querySelectorAll('.profile-skill-group,.pillar').forEach((el,i)=>{el.dataset.delay=(i%5)*80;reveal.observe(el)})}
+document.querySelectorAll('.profile-skill-group,.pillar,.exp-item').forEach((el,i)=>{el.dataset.delay=(i%5)*80;reveal.observe(el)})}
 let room,booking,jobs,seats,idx,study,choice
 function reset(){room=0;booking=[1,3,6,10,14];jobs=[0,1,2];seats=[7,10,4];choice=[1,0,0,0,0,0]}reset()
 $('min').onclick=()=>{desk.close();mini.hidden=false}
@@ -360,7 +481,7 @@ $('caption').textContent=details?'Case Study':'Anan Workspace'
 $('heading').textContent=apps[i][0]
 $('dock').innerHTML=apps.map((a,k)=>'<button aria-pressed="'+(k===i)+'" onclick="launch('+k+','+details+')">'+a[1]+'</button>').join('')
 let panel=$('bodyPanel')
-if(details)panel.innerHTML='<p>'+apps[i][2]+'</p><h3>โจทย์ของผู้ใช้งาน</h3><p>'+apps[i][7]+'</p><h3>วิธีออกแบบ</h3><p>'+apps[i][8]+'</p>'+(i===6?'':'<button class="primary" onclick="launch(idx)">ทดลองด้วยข้อมูลจำลอง ↗</button>')
+if(details){const cd=caseDetails[i];panel.innerHTML='<p>'+apps[i][2]+'</p><div class="case-meta"><div class="case-tags">'+cd.stack.map(t=>'<span>'+t+'</span>').join('')+'</div><p class="case-impact"><b>ผลลัพธ์:</b>'+cd.impact+'</p></div><h3>โจทย์ของผู้ใช้งาน</h3><p>'+apps[i][7]+'</p><h3>วิธีออกแบบ</h3><p>'+apps[i][8]+'</p>'+(i===6?'':'<button class="primary" onclick="launch(idx)">ทดลองด้วยข้อมูลจำลอง ↗</button>')}
 else{
 panel.innerHTML='<p>'+apps[i][6]+'</p><div class="controls" id="controls"></div><output id="result"></output><div class="flex spread"><small>ข้อมูลจำลองในหน้านี้เท่านั้น · รีโหลดเพื่อล้างข้อมูล</small><button onclick="reset();launch(idx)">รีเซ็ตทุกเดโม</button></div>'
 let ctrl=$('controls'),out=$('result'),k=choice[i]
@@ -619,6 +740,7 @@ const cmdItems=[
  ...apps.map((a,i)=>({title:a[0],sub:a[2]+' · '+a[3],run:()=>{cmd.close();launch(i,i===6)}})),
  {title:'เปิด Anan Workspace',sub:'ทดลองใช้งานระบบจำลอง',run:()=>{cmd.close();launch(0)}},
  {title:'เกี่ยวกับผม และทักษะ',sub:'เลื่อนไปส่วนโปรไฟล์',run:()=>{cmd.close();$('about').scrollIntoView()}},
+ {title:'เส้นทางประสบการณ์ (8+ ปี)',sub:'IT Support → Software Developer',run:()=>{cmd.close();$('experience').scrollIntoView()}},
  {title:'พิมพ์โปรไฟล์ / บันทึก PDF',sub:'คำสั่งพิมพ์หน้าเว็บ',run:()=>{cmd.close();window.print()}}
 ]
 function renderCmd(q=''){
