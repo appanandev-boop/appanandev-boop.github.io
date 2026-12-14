@@ -10,7 +10,7 @@ dialog{color:inherit;background:#0e1d2d;border:1px solid #354961;border-radius:1
 @media(max-width:720px){nav{height:70px;gap:15px;font-size:14px}.logo{font-size:18px;gap:6px}.logo svg{width:30px}nav .outline{padding:6px 9px}nav .aboutLink{display:none}.hero{display:flex;flex-direction:column;padding:44px 0 18px;align-items:start}h1{font-size:15vw}.art{width:min(95%,400px);align-self:center}.art svg{width:100%;margin:0}.actions{margin-top:24px;font-size:14px}.sky{background:#08121e}#grid{grid-template-columns:1fr;gap:34px}section{padding:38px 0}.tools input{width:100%}.filters button{padding:9px 13px}.about p{font-size:17px}.dock{padding:8px}.dock button{padding:6px 9px}.bar{padding:10px}.bar .flex{gap:5px}.bar b{font-size:14px}.preview{aspect-ratio:1.7}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{*{background:white!important;color:black!important}nav,.actions,.art,.preview,button,.tools,dialog,#work>p{display:none!important}.hero,section,.about section,footer{display:block;padding:10px 0;width:100%}h1,h2{font-size:30px}h3,.intro p,.about p{font-size:16px}body{font-size:13px}#grid{gap:5px}.meta{margin-top:8px}.skills{margin:6px 0}article[hidden]{display:block}}
-.shots{margin:14px 0 28px}.shots .stage{background:#071320;overflow:auto;border-radius:12px;touch-action:pan-y pinch-zoom}.stage img{width:100%;height:clamp(220px,43vh,440px);object-fit:contain;display:block;cursor:zoom-in}.stage.zoom{touch-action:auto}.stage.zoom img{width:auto;height:auto;min-width:100%;max-height:none;cursor:zoom-out}.shots .flex{gap:7px;margin:10px 0}.shots button{padding:7px 13px}.shots .rail{display:flex;gap:6px;margin:12px 0;overflow:auto}.rail button{white-space:nowrap;font-size:14px;flex:1}.rail button[aria-pressed=true]{color:#08121e;background:var(--mint)}.shots p{margin-bottom:8px}.shots h3{font-size:21px}#room-booking .preview img{width:94%;display:block;margin:auto;border-radius:9px;transition:transform .3s}#room-booking .preview:hover img{transform:scale(1.025)}#room-booking .preview span{position:absolute;bottom:4%;right:4%;padding:6px 14px;background:#0c223b;color:white;border-radius:9px;font-weight:600}#room-booking{scroll-margin-top:20px}
+.shots{margin:14px 0 28px}.shots .stage{background:#071320;overflow:auto;border-radius:12px;touch-action:pan-y pinch-zoom}.stage img{width:100%;height:clamp(220px,43vh,440px);object-fit:contain;display:block;cursor:zoom-in}.stage.zoom{touch-action:auto}.stage.zoom img{width:auto;height:auto;min-width:100%;max-height:none;cursor:zoom-out}.shots .flex{gap:7px;margin:10px 0}.shots button{padding:7px 13px}.shots .rail{display:flex;gap:6px;margin:12px 0;overflow:auto}.rail button{white-space:nowrap;font-size:14px;flex:1}.rail button[aria-pressed=true]{color:#08121e;background:var(--mint)}.shots p{margin-bottom:8px}.shots h3{font-size:21px}:is(#room-booking,#it-projects) .preview img{width:94%;display:block;margin:auto;border-radius:9px;transition:transform .3s}:is(#room-booking,#it-projects) .preview:hover img{transform:scale(1.025)}:is(#room-booking,#it-projects) .preview span{position:absolute;bottom:4%;right:4%;padding:6px 14px;background:#0c223b;color:white;border-radius:9px;font-weight:600}#room-booking{scroll-margin-top:20px}
 </style></head>
 <body><div class="sky"><nav><a class="logo" href="#"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#79efd1" d="M1 36L17 4H27L11 36ZM15 36L24 18L29 28L25 36Z"/><path fill="#fff" d="M29 7L44 36H33L24 17Z"/></svg>Anan Dev</a><a href="#work">ผลงาน</a><a class="aboutLink" href="#about">เกี่ยวกับผม</a><a class="outline" href="https://github.com/appanandev-boop">GitHub ↗</a></nav>
 <div class="hero"><div class="intro"><div class="role">Web Developer & Data Analyst</div><h1>Anan Dev<span>.</span></h1>
@@ -48,7 +48,7 @@ const apps=[
 ['เวลารอผู้ป่วยนอก','OPD','Waiting Time','งานข้อมูล','#8bc8cf','#087d81','ดูจำนวนคนที่รอพบแพทย์เกินเกณฑ์ และเปรียบเทียบเวลาแต่ละราย','ค่าเฉลี่ยเพียงค่าเดียวทำให้มองไม่เห็นว่ามีคนรอนานกว่าที่กำหนดกี่คน','คำนวณจากเวลาที่มาถึงแผนกถึงเวลาเริ่มพบแพทย์ ตัดเวลาที่ขาดหรือย้อนลำดับออก แล้วนับเฉพาะค่าที่มากกว่าเกณฑ์ เช่น 30 นาทีพอดีจะไม่ถูกนับในกลุ่มเกิน 30 นาที','รับบริการ|8 คน|เฉลี่ย|40.5 นาที|เกิน 30 นาที|5 คน'],
 ['จองห้องประชุม','จองห้อง','Room Booking','เว็บแอป','#9daffe','#435bc4','เช็กเวลาว่างและจองห้องประชุมจากตารางเดียวกัน','ผู้จองต้องรู้ว่าช่วงเวลาที่ต้องการยังว่างอยู่หรือไม่ ก่อนแจ้งผู้เข้าร่วม','แสดงห้องและช่วงเวลาพร้อมกัน รับการจองเมื่อช่องว่างเท่านั้น เดโมให้ลองจองซ้ำหรือยกเลิกการจองของตัวเอง','ห้องประชุม|3 ห้อง|ว่าง|10 ช่วง|จองแล้ว|5 ช่วง'],
 ['ติดตามยอดลูกหนี้','ลูกหนี้','Receivables','งานข้อมูล','#d3b796','#99552d','แยกยอดค้างตามอายุหนี้เพื่อวางลำดับการติดตาม','ยอดค้างรวมไม่บอกว่าส่วนไหนค้างนานที่สุด ทีมการเงินจึงต้องไล่ดูทีละรายการ','แบ่งจำนวนวันที่ค้างเป็นสามช่วงที่ไม่ซ้อนกัน แล้วรวมยอดในแต่ละกลุ่มเพื่อเทียบกับยอดทั้งหมด','ยอดคงค้าง|25,700|31–60 วัน|5,500|เกิน 60 วัน|8,200'],
-['แจ้งปัญหาไอที','งานไอที','IT Service Desk','เว็บแอป','#93bade','#28629c','ติดตามใบงานตั้งแต่แจ้งปัญหาจนถึงปิดงาน','เมื่อหลายคนดูแลปัญหาเดียวกัน ผู้แจ้งอาจไม่ทราบว่าทีมรับเรื่องไปแล้วหรือยัง','เก็บสถานะรายใบงานและแสดงลำดับขั้นที่ผ่านไป เพื่อให้ผู้รับช่วงต่อเห็นว่าควรเริ่มจากจุดใด','ใบงาน|3 งาน|รอรับเรื่อง|1 งาน|กำลังแก้ไข|1 งาน'],
+['แจ้งปัญหาและติดตามโครงการไอที','งานไอที','IT Service Desk · Gantt · Portfolio','เว็บแอป','#93bade','#28629c','แจ้งปัญหา แบ่งงานย่อย และเปรียบเทียบแผนกับเวลาทำจริงใน Gantt Chart','เมื่อหลายคนดูแลปัญหาเดียวกัน ผู้แจ้งอาจไม่ทราบว่าทีมรับเรื่องไปแล้วหรือยัง','แสดงประวัติของงานแต่ละรายการ เชื่อมงานย่อยกับแผนโครงการ และสรุปผลก่อนกับหลังพัฒนาให้หัวหน้าแผนกตรวจสอบได้ เดโมจำลองเฉพาะการเปลี่ยนสถานะใบงาน','ใบงาน|3 งาน|รอรับเรื่อง|1 งาน|กำลังแก้ไข|1 งาน'],
 ['ตรวจสุขภาพประจำปี','รอบตรวจ','Health Check','เว็บแอป','#9ed7be','#197353','จัดรอบตรวจและดูจำนวนที่นั่งคงเหลือก่อนลงทะเบียน','แต่ละรอบรองรับคนได้จำกัด การดูจำนวนรวมทั้งวันอาจทำให้จัดคนเกินความจุในช่วงเช้า','แยกจำนวนผู้ลงทะเบียนตามรอบ คำนวณที่นั่งคงเหลือทุกครั้ง และปิดรับเมื่อครบจำนวน','ความจุ|30 คน|ลงทะเบียน|21 คน|คงเหลือ|9 คน'],
 ['ทะเบียนทรัพย์สิน','ทรัพย์สิน','Asset Register','เว็บแอป','#c5c2e1','#60518d','ค้นหาตำแหน่งอุปกรณ์และตรวจสถานะก่อนเบิกใช้','อุปกรณ์ชนิดเดียวกันอาจอยู่คนละแผนก หรืออยู่ระหว่างซ่อม','ใช้รหัสประจำอุปกรณ์ค้นหาสถานที่และสถานะร่วมกัน เพื่อให้แยกอุปกรณ์ที่พร้อมใช้จากรายการที่ยังนำไปใช้ไม่ได้','อุปกรณ์|3 ชิ้น|พร้อมใช้|1 ชิ้น|ส่งซ่อม|1 ชิ้น']]
 const waits=[12,22,30,36,48,60,72,84],tickets=['เครื่องพิมพ์','เครือข่าย','จอภาพ'],steps=['รอรับเรื่อง','รับเรื่องแล้ว','กำลังแก้ไข','ปิดงานแล้ว'],assets=['PC-01','PR-02','NB-03'],equipment=['คอมพิวเตอร์ • ห้องประชุม • พร้อมใช้','เครื่องพิมพ์ • สำนักงาน • ส่งซ่อม','โน้ตบุ๊ก • ฝ่ายไอที • ถูกยืม'],rounds=['08:00','10:00','13:00'],hours=['09','10','11','13','14']
@@ -95,26 +95,44 @@ if(i===4){pick(rounds);ctrl.append(document.createElement('br'));act('ลงท�
 if(i===5){pick(assets);out.textContent=equipment[k]}
 }
 desk.onkeydown=null
-if(details&&i===1)mountGallery(panel)
+if(details&&(i===1||i===3))mountGallery(panel,i)
 if(!desk.open)desk.showModal()
 desk.scrollTop=0
 }
 
 const bookingCard=$('grid').children[1],cover=bookingCard.querySelector('.preview')
 bookingCard.id='room-booking'
-const gallery=[
+const bookingGallery=[
 ['01-calendar','ปฏิทิน','ดูเวลาว่างจากปฏิทิน','เลือกเดือนจากลูกศร แล้วเลือกรายเดือน รายสัปดาห์ หรือรายวัน ใช้ช่องสีด้านซ้ายเพื่อแสดงเฉพาะห้องที่สนใจ วางเมาส์บนรายการเพื่อดูตัวอย่าง หรือคลิกเพื่ออ่านรายละเอียด'],
 ['02-list','รายการ','ค้นหารายการจอง','เปิดแท็บ “ข้อมูลตาราง” เลือกวันนี้ พรุ่งนี้ หรือระบุวันที่ จากนั้นกรองตามห้องหรือค้นหาด้วยหัวข้อประชุม ชื่อห้อง หรือผู้จอง แล้วเลือก “ดูรายละเอียด” บนรายการที่ต้องการ'],
 ['03-management','จัดการ','ตรวจสอบและจัดการการจอง','เลือก “เฉพาะของฉัน” เพื่อดูรายการที่จองไว้ ตรวจสอบผู้เข้าร่วมและไฟล์แนบก่อนเลือกแก้ไข ยกเลิก หรือเสร็จสิ้นตามสิทธิ์ หากต้องการสร้างรายการใหม่ ให้กด “จองห้องประชุม” แล้วเลือกห้อง'],
 ['04-equipment','จองห้อง','เลือกอุปกรณ์และช่วงเวลา','ระบุผู้เข้าประชุมและเลือกอุปกรณ์ที่ต้องใช้ สีบนป้ายบอกผู้รับผิดชอบจัดเตรียม เลือกวันที่และทำเครื่องหมายช่วงเวลาครั้งละ 30 นาที ตรวจสอบช่วงเวลาที่เลือกก่อนกด “บันทึกการจอง”'],
 ['05-notification','แจ้งเตือน','ตรวจสอบข้อความยืนยันใน LINE','เมื่อได้รับข้อความ ให้ตรวจสถานะการยืนยัน วัน เวลา ห้อง และอุปกรณ์ที่ต้องจัดเตรียม กด “เปิดปฏิทินออนไลน์” ในข้อความเพื่อดูตารางอีกครั้ง']
 ]
-const photoURL=i=>'Room-Booking-Redacted/'+gallery[i][0]+'.png'
+const photoURL=i=>'Room-Booking-Redacted/'+bookingGallery[i][0]+'.png'
 cover.setAttribute('aria-label','เปิดแกลเลอรีจองห้องประชุม 5 ภาพ')
 cover.style.background='#143452'
 cover.innerHTML='<img alt="ปฏิทินจองห้องประชุม" src="'+photoURL(0)+'"><span>ดูวิธีใช้ · 5 ภาพ ↗</span>'
 cover.onclick=()=>launch(1,true)
-function mountGallery(panel){
+const itGallery=[
+['01-dashboard','ภาพรวม','ดูงานที่ต้องติดตาม','เลือกช่วงวันที่ หน่วยงาน และระดับความสำคัญ ตรวจสัญญาณเตือนงานเกินกำหนดหรืองานที่ไม่ได้อัปเดต แล้วกดตัวเลขบนการ์ดเพื่อดูรายการที่เกี่ยวข้อง'],
+['02-form','แจ้งงาน','สร้างรายการแจ้งปัญหา','เลือกประเภทงาน ระบุหัวข้อและอธิบายปัญหา วางภาพประกอบด้วย Ctrl+V เลือกแผนก ความสำคัญ กำหนดส่ง และผู้รับผิดชอบ ตรวจรายการด้านขวาก่อนกดบันทึกงาน'],
+['03-queue','ติดตาม','ค้นหาและเปิดงาน','เลือกสถานะที่ต้องการติดตาม ค้นด้วยรหัสงาน หัวข้อ หรือผู้รับผิดชอบ สลับมุมมองรายการกับการ์ด แล้วกด “เปิดงาน” เพื่อดูรายละเอียด'],
+['07-operation','ดำเนินงาน','ตรวจประวัติและวางแผนงาน','อ่านประวัติทางซ้ายและตรวจกรอบเวลาทางขวา สำหรับโครงการพัฒนา ให้ระบุสถานะและเหตุผล บันทึกสภาพปัญหาเดิมกับผลที่ได้ แล้วแบ่งงานเป็นระยะหรืองานย่อย'],
+['08-update','งานย่อย','อัปเดตความคืบหน้า','เลือกผู้รับงานและสถานะล่าสุด เขียนหมายเหตุหรือแนบภาพ หากต้องปรับกำหนดส่ง ให้เปิด “เลื่อนกำหนดงานย่อย” และตรวจข้อมูลก่อนบันทึกการอัปเดต'],
+['04-performance','สรุปผล','ตรวจผลการทำงานของแผนก','เลือกปี เดือน และหน่วยงาน กดการ์ดสถานะเพื่อดูรายการในกลุ่มนั้น เลือกงานจากตารางเพื่ออ่านรายละเอียดและดูความคืบหน้าของงานย่อย'],
+['05-gantt','Gantt','เทียบแผนกับระยะเวลาที่ทำจริง','เลือกปี สายงาน ผู้รับผิดชอบ หรือสถานะ อ่านแถบกรอบแผนตั้งต้นเทียบกับแถบสีของแต่ละโครงการตามแนวเดือน ใช้เส้นวันนี้เพื่อดูว่างานอยู่ช่วงใดของแผน'],
+['06-summary','รายงาน','เปรียบเทียบก่อนและหลังพัฒนา','เลือกปีและสายงาน กรองสถานะหรือค้นหาชื่อโครงการ อ่านคอลัมน์ Before และ After คู่กันเพื่อตรวจว่าผลลัพธ์ตอบโจทย์เดิมอย่างไร แล้วเลือกพิมพ์รายงาน']
+]
+const itCard=$('grid').children[3],itCover=itCard.querySelector('.preview')
+itCard.id='it-projects'
+itCover.setAttribute('aria-label','เปิดแกลเลอรีแจ้งปัญหาและติดตามโครงการ 8 ภาพ')
+itCover.style.background='#143452'
+itCover.innerHTML='<img alt="ภาพรวมงานของหัวหน้าแผนก" src="IT-Redacted/01-dashboard.png"><span>ดูวิธีใช้ · 8 ภาพ ↗</span>'
+itCover.onclick=()=>launch(3,true)
+function mountGallery(panel,project){
+ const gallery=project===3?itGallery:bookingGallery
+ const photoURL=i=>(project===3?'IT-Redacted/':'Room-Booking-Redacted/')+gallery[i][0]+'.png'
  const root=document.createElement('div')
  root.className='shots'
  root.innerHTML='<div class="rail"></div><div class="stage"><img tabindex="0" role="button" alt=""></div><div class="flex spread"><button aria-label="ภาพก่อนหน้า">←</button><b aria-live="polite"></b><button aria-label="ภาพถัดไป">→</button><button>ขยายภาพ</button></div><h3></h3><p></p><small>ภาพหน้าจอประกอบการใช้งาน · ปกปิดข้อมูลภายในแล้ว</small>'
@@ -143,4 +161,5 @@ function mountGallery(panel){
 }
 if(location.hash==='#room-booking')requestAnimationFrame(()=>bookingCard.scrollIntoView())
 if(location.hash==='#booking-gallery')requestAnimationFrame(()=>{bookingCard.scrollIntoView();launch(1,true)})
+if(location.hash==='#it-gallery')requestAnimationFrame(()=>{itCard.scrollIntoView();launch(3,true)})
 </script></body></html>
