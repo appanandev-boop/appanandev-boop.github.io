@@ -11,6 +11,41 @@ dialog{color:inherit;background:#0e1d2d;border:1px solid #354961;border-radius:1
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{*{background:white!important;color:black!important}nav,.actions,.art,.preview,button,.tools,dialog,#work>p{display:none!important}.hero,section,.about section,footer{display:block;padding:10px 0;width:100%}h1,h2{font-size:30px}h3,.intro p,.about p{font-size:16px}body{font-size:13px}#grid{gap:5px}.meta{margin-top:8px}.skills{margin:6px 0}article[hidden]{display:block}}
 .shots{margin:14px 0 28px}.shots .stage{background:#071320;overflow:auto;border-radius:12px;touch-action:pan-y pinch-zoom}.stage img{width:100%;height:clamp(220px,43vh,440px);object-fit:contain;display:block;cursor:zoom-in}.stage.zoom{touch-action:auto}.stage.zoom img{width:auto;height:auto;min-width:100%;max-height:none;cursor:zoom-out}.shots .flex{gap:7px;margin:10px 0}.shots button{padding:7px 13px}.shots .rail{display:flex;gap:6px;margin:12px 0;overflow:auto}.rail button{white-space:nowrap;font-size:14px;flex:1}.rail button[aria-pressed=true]{color:#08121e;background:var(--mint)}.shots p{margin-bottom:8px}.shots h3{font-size:21px}:is(#room-booking,#it-projects,#health-check,#document-x,#debt-followup) .preview img{width:94%;display:block;margin:auto;border-radius:9px;transition:transform .3s}:is(#room-booking,#it-projects,#health-check,#document-x,#debt-followup) .preview:hover img{transform:scale(1.025)}:is(#room-booking,#it-projects,#health-check,#document-x,#debt-followup) .preview span{position:absolute;bottom:4%;right:4%;padding:6px 14px;background:#0c223b;color:white;border-radius:9px;font-weight:600}#room-booking{scroll-margin-top:20px}
+
+/* Portfolio navigation, project feedback and gallery controls */
+:root{--scroll-progress:0%}
+body::before{content:"";position:fixed;inset:0 auto auto 0;width:var(--scroll-progress);height:3px;background:#79efd1;z-index:10;pointer-events:none}
+nav{position:relative}
+nav a:not(.logo,.outline){position:relative}
+nav a:not(.logo,.outline)::after{content:"";position:absolute;inset:auto 0 -5px;height:2px;background:var(--mint);transform:scaleX(0);transform-origin:left;transition:transform .24s}
+nav a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+button:active:not(:disabled){transform:scale(.97)}
+.preview{isolation:isolate;transition:transform .26s ease,outline-color .26s;outline:1px solid #ffffff22;outline-offset:-1px}
+.preview::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#fff2 48%,transparent 66%);transform:translateX(-105%);pointer-events:none}
+@media(hover:hover) and (pointer:fine){.preview:hover{transform:translateY(-4px);outline-color:#79efd1}.preview:hover::after{animation:glint .65s ease-out}.art:hover svg{filter:brightness(1.12)}}
+@keyframes glint{to{transform:translateX(105%)}}
+.tools input:focus{border-color:var(--mint);background:#13273b}
+.tools #project-count{color:var(--dim);font-size:14px;white-space:nowrap}
+.search-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.search-tools input{width:min(245px,100%)}
+.search-tools button{padding:9px 13px}
+[hidden]{display:none!important}
+article .text:hover{transform:translateX(4px)}
+#desk .dock{position:sticky;bottom:0;z-index:1;border-top:1px solid #31475b}
+#desk .bar{position:sticky;top:0;z-index:2}
+.shots .rail{scrollbar-width:thin;padding:4px 3px 8px}
+.shots .rail button{min-width:88px;text-align:left;padding:5px;border:1px solid #40576c}
+.shots .rail img{display:block;width:100%;height:46px;object-fit:cover;border-radius:5px;margin-bottom:4px;background:#0c1725}
+.shots .rail span{display:block;padding:0 3px}
+.shots .stage{border:1px solid #30475b}
+.shots .timeline{height:4px;border-radius:6px;background:#283c50;overflow:hidden;margin:8px 0 16px}
+.shots .timeline span{display:block;height:100%;background:var(--mint);transform-origin:left;transition:transform .25s ease}
+.shots .stage:not(.zoom) img{object-fit:contain}
+.back-top{border:1px solid #405366;border-radius:10px;padding:8px 14px}
+.skill-list{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px;padding:0;list-style:none}
+.skill-list li{background:#183246;color:#a5f2de;padding:5px 11px;border-radius:8px}
+@media(max-width:720px){.search-tools{width:100%}.search-tools input{flex:1;min-width:100px}.shots .rail button{min-width:80px}.shots .stage img{height:clamp(155px,35vh,350px)}.shots .stage.zoom img{height:auto}.tools #project-count{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
 <body><div class="sky"><nav><a class="logo" href="#"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#79efd1" d="M1 36L17 4H27L11 36ZM15 36L24 18L29 28L25 36Z"/><path fill="#fff" d="M29 7L44 36H33L24 17Z"/></svg>Anan Dev</a><a href="#work">ผลงาน</a><a class="aboutLink" href="#about">เกี่ยวกับผม</a><a class="outline" href="https://github.com/appanandev-boop">GitHub ↗</a></nav>
 <div class="hero"><div class="intro"><div class="role">Web Developer & Data Analyst</div><h1>Anan Dev<span>.</span></h1>
@@ -33,10 +68,10 @@ dialog{color:inherit;background:#0e1d2d;border:1px solid #354961;border-radius:1
 <g class="float" style="animation-delay:-2s"><use href="#slab"/><g transform="translate(300 150) scale(1.25 .77) skewX(-12)"><path id="cross" fill="#54ccbb" d="M-28 -84H28V-28H84V28H28V84H-28V28H-84V-28H-28Z"/><use href="#cross" x="-10" y="-10" filter="url(#glow)"/><path fill="#baffef" stroke="white" stroke-width="2" transform="translate(-10 -10)" d="M-28 -84H28V-28H84V28H28V84H-28V28H-84V-28H-28Z"/></g></g></g>
 <g fill="#87ffec"><circle cx="100" cy="95" r="4"/><circle cx="500" cy="345" r="4"/><circle cx="45" cy="304" r="4"/><circle cx="555" cy="362" r="4"/></g></svg></div></div></div>
 <section id="work"><h2>ผลงานที่คัดสรร</h2><p>เลือกดูวิธีแก้ปัญหาของแต่ละระบบ หรือทดลองใช้งานด้วยข้อมูลจำลอง</p>
-<div class="flex spread tools"><div class="filters" id="filters"></div><input type="search" id="query" aria-label="ค้นหาผลงาน" placeholder="ค้นหาผลงาน เช่น OPD"></div><div id="grid"></div><p id="empty" hidden>ไม่พบผลงาน ลองเปลี่ยนคำค้นหรือหมวดหมู่</p></section>
+<div class="flex spread tools"><div class="filters" id="filters"></div><div class="search-tools"><span id="project-count" role="status"></span><input type="search" id="query" aria-label="ค้นหาผลงาน" placeholder="ค้นหาผลงาน เช่น OPD"><button id="clear-query" hidden>ล้าง</button></div></div><div id="grid"></div><p id="empty" hidden>ไม่พบผลงาน ลองเปลี่ยนคำค้นหรือหมวดหมู่</p></section>
 <div class="about"><section id="about"><h2>เกี่ยวกับผม</h2><div><p>ผมออกแบบระบบจากคำถามที่เจ้าหน้าที่ต้องตอบระหว่างทำงาน เช่น รอบตรวจไหนยังว่าง หรือมีผู้รับบริการกี่คนที่รอเกินเกณฑ์ จากนั้นจึงออกแบบฟอร์ม ฐานข้อมูล และรายงานให้ตอบคำถามนั้นได้ในหน้าเดียว</p>
-<div class="skills">PHP · JavaScript · jQuery · Python · MySQL · MongoDB</div><button onclick="window.print()">พิมพ์โปรไฟล์ / บันทึก PDF ↓</button></div></section></div>
-<footer><b>Anan Dev</b><a href="https://github.com/appanandev-boop">github.com/appanandev-boop ↗</a><a href="#">กลับด้านบน ↑</a></footer>
+<ul class="skill-list" aria-label="เทคโนโลยีที่ใช้"><li>PHP</li><li>JavaScript</li><li>jQuery</li><li>Python</li><li>MySQL</li><li>MongoDB</li></ul><button onclick="window.print()">พิมพ์โปรไฟล์ / บันทึก PDF ↓</button></div></section></div>
+<footer><b>Anan Dev</b><a href="https://github.com/appanandev-boop">github.com/appanandev-boop ↗</a><a class="back-top" href="#">กลับด้านบน ↑</a></footer>
 <button id="mini" hidden>กลับเข้า Workspace ↑</button>
 <dialog id="desk" aria-labelledby="heading"><div class="bar flex spread"><b id="caption">Workspace</b><div class="flex"><button id="min" aria-label="ย่อหน้าต่าง">−</button><button id="max" aria-label="สลับขนาด">□</button><button aria-label="ปิด" onclick="desk.close()">×</button></div></div><div class="pane"><h2 id="heading"></h2><div id="bodyPanel"></div></div><div class="dock" id="dock"></div></dialog>
 <script>
@@ -64,9 +99,24 @@ function filter(){
 let count=0
 Array.from($('grid').children).forEach((el,i)=>{el.hidden=(cat!=='ทั้งหมด'&&cat!==apps[i][3])||!apps[i].join(' ').toLowerCase().includes(query.value.trim().toLowerCase());if(!el.hidden)count++})
 $('empty').hidden=count>0
+$('project-count').textContent=count+' ผลงาน'
+$('clear-query').hidden=!query.value
 for(let b of $('filters').children)b.setAttribute('aria-pressed',cat===b.textContent)}
 for(let t of ['ทั้งหมด','เว็บแอป','งานข้อมูล']){let b=document.createElement('button');b.textContent=t;b.onclick=()=>{cat=t;filter()};$('filters').append(b)}
-query.oninput=filter;filter()
+query.oninput=filter
+$('clear-query').onclick=()=>{query.value='';filter();query.focus()}
+filter()
+let scrollFrame=0
+function updateProgress(){
+ scrollFrame=0
+ const scrollable=document.documentElement.scrollHeight-innerHeight
+ const progress=scrollable>0?Math.max(0,Math.min(100,scrollY/scrollable*100)):0
+ document.documentElement.style.setProperty('--scroll-progress',progress+'%')
+}
+function queueProgress(){if(!scrollFrame)scrollFrame=requestAnimationFrame(updateProgress)}
+addEventListener('scroll',queueProgress,{passive:true})
+addEventListener('resize',queueProgress)
+new ResizeObserver(queueProgress).observe(document.body)
 if('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-preference)').matches){
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:.3,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:550,easing:'ease-out'});reveal.unobserve(e.target)}}))
 document.querySelectorAll('article').forEach(el=>reveal.observe(el))}
@@ -305,17 +355,18 @@ function mountGallery(panel,project){
  const photoURL=i=>(project===2?'Debt-Redacted/':project===6?'DocumentX-Redacted/':project===4?'Health-Redacted/':project===3?'IT-Redacted/':'Room-Booking-Redacted/')+gallery[i][0]+'.png'
  const root=document.createElement('div')
  root.className='shots'
- root.innerHTML='<div class="rail"></div><div class="stage"><img tabindex="0" role="button" alt=""></div><div class="flex spread"><button aria-label="ภาพก่อนหน้า">←</button><b aria-live="polite"></b><button aria-label="ภาพถัดไป">→</button><button>ขยายภาพ</button></div><h3></h3><p></p><small>ภาพหน้าจอประกอบการใช้งาน · ปกปิดข้อมูลภายในแล้ว</small>'
+ root.innerHTML='<div class="rail"></div><div class="stage"><img tabindex="0" role="button" alt=""></div><div class="flex spread"><button aria-label="ภาพก่อนหน้า">←</button><b aria-live="polite"></b><button aria-label="ภาพถัดไป">→</button><button>ขยายภาพ</button></div><div class="timeline" aria-hidden="true"><span></span></div><h3></h3><p></p><small>ภาพหน้าจอประกอบการใช้งาน · ปกปิดข้อมูลภายในแล้ว</small>'
  panel.prepend(root)
  const [prev,next,zoom]=root.querySelectorAll('button'),img=root.querySelector('img'),stage=img.parentElement,rail=root.querySelector('.rail')
  let pos=0,x,y
- const tabs=gallery.map((item,j)=>{const b=document.createElement('button');b.textContent=item[1];b.onclick=()=>show(j);rail.append(b);return b})
+ const tabs=gallery.map((item,j)=>{const b=document.createElement('button');const thumbnail=document.createElement('img');thumbnail.src=photoURL(j);thumbnail.alt='';thumbnail.loading='lazy';const label=document.createElement('span');label.textContent=item[1];b.append(thumbnail,label);b.onclick=()=>show(j);rail.append(b);return b})
  function scale(on){stage.classList.toggle('zoom',on);zoom.textContent=on?'ย่อภาพ':'ขยายภาพ';img.setAttribute('aria-label',zoom.textContent+' '+img.alt);stage.scrollTop=stage.scrollLeft=0}
  function show(n){
  pos=(n+gallery.length)%gallery.length
  const item=gallery[pos]
  img.src=photoURL(pos);img.alt=item[2];scale(false)
  root.querySelector('b').textContent=(pos+1)+' / '+gallery.length
+ root.querySelector('.timeline span').style.transform='scaleX('+((pos+1)/gallery.length)+')'
  root.querySelector('h3').textContent=item[2];root.querySelector('p').textContent=item[3]
  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',pos===j))
  rail.scrollLeft=tabs[pos].offsetLeft-tabs[0].offsetLeft-(rail.clientWidth-tabs[pos].offsetWidth)/2
